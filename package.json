@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "KantoVault NZ — Authenticated Vintage Pokémon Sealed Vault for New Zealand Collectors",
+  "description": "KantoVault NZ — Building Block Construction Sets for New Zealand Builders",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
