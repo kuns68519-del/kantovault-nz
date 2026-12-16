@@ -135,7 +135,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
           merchantReturnDays: STORE_CONFIG.returns.windowDays,
           returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/FreeReturn',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+          merchantReturnLink: `${STORE_CONFIG.domain}/shipping-returns`,
         },
       },
     };
@@ -383,7 +384,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
               from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unopened sets can be
-              returned within {STORE_CONFIG.returns.windowDays} days for a full refund.{' '}
+              returned by mail within {STORE_CONFIG.returns.windowDays} days for a full refund
+              (customer covers change-of-mind return postage; NZ$0 restocking fee).{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {

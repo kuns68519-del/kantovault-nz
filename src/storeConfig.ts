@@ -11,7 +11,7 @@ export const STORE_CONFIG = {
     country: 'New Zealand',
     countryCode: 'NZ',
   },
-  hours: 'Monday – Friday, 9:00 AM – 5:00 PM NZST',
+  hours: 'Monday – Friday, 9:00 AM – 5:00 PM NZT',
   shipping: {
     freeThresholdNzd: 100,
     flatRateNzd: 10,
@@ -26,6 +26,7 @@ export const STORE_CONFIG = {
   returns: {
     windowDays: 30,
     condition: 'Unopened and in original sealed retail packaging',
+    returnShippingResponsibility: 'Customer responsibility for change-of-mind returns; free for faulty or damaged items',
     restockingFeeNzd: 0,
     refundDays: '3–5 business days',
   },

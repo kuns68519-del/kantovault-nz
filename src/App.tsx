@@ -19,7 +19,7 @@ type PriceTier = 'all' | 'under-60' | '60-150' | 'over-150';
 const CART_STORAGE_KEY = 'kantovault_nz_cart_v2';
 const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v2';
 
-const POLICY_SLUGS: PolicySlug[] = ['/shipping-returns', '/privacy', '/terms', '/contact'];
+const POLICY_SLUGS: PolicySlug[] = ['/about', '/shipping-returns', '/privacy', '/terms', '/contact'];
 
 function normalizePath(raw: string): string {
   const clean = raw.replace(/\/+$/, '');
@@ -271,12 +271,14 @@ export function App() {
   };
 
   // Match route
+  const isHome = currentPath === '/';
   const matchedProduct = currentPath.startsWith('/product/')
     ? PRODUCTS.find((p) => p.id === currentPath.slice('/product/'.length))
     : undefined;
   const matchedPolicy = POLICY_SLUGS.includes(currentPath as PolicySlug)
     ? (currentPath as PolicySlug)
     : null;
+  const isNotFound = !isHome && !matchedProduct && !matchedPolicy;
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#111318]">
@@ -305,6 +307,35 @@ export function App() {
           />
         ) : matchedPolicy ? (
           <PolicyPages path={matchedPolicy} onNavigate={navigate} />
+        ) : isNotFound ? (
+          <section className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#9B6D16]">
+              Error 404
+            </span>
+            <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318] sm:text-4xl">
+              Page Not Found
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our full collection
+              of {PRODUCTS.length} building-block sets or visit our Contact page for assistance.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
+              >
+                Return to Brick Collection
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/contact')}
+                className="rounded-full border border-[#D8D3C8] bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:border-[#C9922B]"
+              >
+                Contact Support
+              </button>
+            </div>
+          </section>
         ) : (
           <>
             <Hero
@@ -537,6 +568,7 @@ export function App() {
         isOpen={isCheckoutOpen}
         items={cart}
         onClose={() => setIsCheckoutOpen(false)}
+        onNavigate={navigate}
         onOrderComplete={handleOrderComplete}
       />
 

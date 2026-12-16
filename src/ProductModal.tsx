@@ -121,8 +121,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <span className="rounded-full bg-[#C9922B]/15 px-3 py-1 text-[11px] font-bold text-[#8F6311]">
                 {product.badge}
               </span>
-              <span className="rounded-full border border-[#DC2626]/25 bg-[#DC2626]/8 px-3 py-1 text-[11px] font-semibold text-[#B91C1C]">
-                Only {product.stock} left in stock
+              <span className="rounded-full border border-[#16A34A]/30 bg-[#16A34A]/10 px-3 py-1 text-[11px] font-semibold text-[#15803D]">
+                In Stock in Auckland ({product.stock} available)
               </span>
             </div>
 

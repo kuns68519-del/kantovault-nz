@@ -26,14 +26,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2D323E] bg-[#191C24]">
                 <svg viewBox="0 0 64 64" className="h-5 w-5" aria-hidden="true">
-                  <circle cx="32" cy="32" r="20" fill="none" stroke="#C9922B" strokeWidth="3.5" />
-                  <path
-                    d="M12 32h13a7 7 0 0 0 14 0h13"
-                    fill="none"
-                    stroke="#C9922B"
-                    strokeWidth="3.5"
-                  />
-                  <circle cx="32" cy="32" r="5" fill="#C9922B" />
+                  <rect x="12" y="24" width="40" height="26" rx="4" fill="none" stroke="#C9922B" strokeWidth="3.5" />
+                  <rect x="18" y="15" width="11" height="9" rx="2" fill="#C9922B" />
+                  <rect x="35" y="15" width="11" height="9" rx="2" fill="#C9922B" />
+                  <line x1="32" y1="24" x2="32" y2="50" stroke="#C9922B" strokeWidth="2.5" opacity="0.65" />
                 </svg>
               </div>
               <span className="font-serif text-lg font-semibold text-white">
@@ -95,6 +91,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             <ul className="mt-3 space-y-2 text-xs">
               <li>
                 <a
+                  href="/about"
+                  onClick={(e) => handleLinkClick(e, '/about')}
+                  className="text-[#9CA3AF] transition-colors hover:text-[#E5B85B]"
+                >
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a
                   href="/shipping-returns"
                   onClick={(e) => handleLinkClick(e, '/shipping-returns')}
                   className="text-[#9CA3AF] transition-colors hover:text-[#E5B85B]"
@@ -127,16 +132,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
                   className="text-[#9CA3AF] transition-colors hover:text-[#E5B85B]"
                 >
                   Contact Auckland Studio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/merchant-feed.xml"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono text-[11px] text-[#9CA3AF] transition-colors hover:text-[#E5B85B]"
-                >
-                  Google Merchant XML Feed
                 </a>
               </li>
             </ul>

@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Award,
+  Banknote,
   CheckCircle2,
   Clock,
   FileText,
   Mail,
   MapPin,
-  RefreshCw,
+  PackageCheck,
   ShieldCheck,
   Truck,
 } from 'lucide-react';
 import { STORE_CONFIG } from './storeConfig';
 
-export type PolicySlug = '/shipping-returns' | '/privacy' | '/terms' | '/contact';
+export type PolicySlug = '/about' | '/shipping-returns' | '/privacy' | '/terms' | '/contact';
 
 interface PolicyPagesProps {
   path: PolicySlug;
@@ -20,6 +22,7 @@ interface PolicyPagesProps {
 }
 
 const TABS: { path: PolicySlug; label: string; title: string }[] = [
+  { path: '/about', label: 'About Us', title: 'About KantoVault NZ' },
   { path: '/shipping-returns', label: 'Shipping & Returns', title: 'Shipping & Returns Policy' },
   { path: '/privacy', label: 'Privacy Policy', title: 'Privacy Policy (NZ Privacy Act 2020)' },
   { path: '/terms', label: 'Terms of Service', title: 'Terms of Service' },
@@ -95,6 +98,117 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
       {/* Main Content Card */}
       <div className="mt-6 rounded-3xl border border-[#ECEAE4] bg-white p-6 shadow-xs sm:p-10">
+        {path === '/about' && (
+          <article className="space-y-8 text-sm leading-relaxed text-[#4B5563]">
+            <header>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+                <Award className="h-4 w-4" />
+                Auckland Brick Studio
+              </div>
+              <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+                About {STORE_CONFIG.storeName}
+              </h1>
+              <p className="mt-2 text-xs text-[#6B7280]">
+                {STORE_CONFIG.legalName} • {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
+                {STORE_CONFIG.address.postcode}, {STORE_CONFIG.address.country}
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <p>
+                <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an
+                independent New Zealand retailer dedicated to building-block construction sets for
+                builders of all ages — from colourful 4+ starter tubs and city vehicles to
+                multi-thousand-piece architectural landmarks, space craft, and fantasy display
+                models.
+              </p>
+              <p>
+                Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
+                clear New Zealand Dollar (NZD) pricing inclusive of 15% GST, zero overseas customs
+                surprises, protective outer cartons, and pay-on-arrival delivery or studio pickup
+                options designed for Kiwi households.
+              </p>
+            </section>
+
+            <section className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+                <PackageCheck className="h-5 w-5 text-[#C9922B]" />
+                <div className="mt-2 font-semibold text-[#111318]">Protective Packing</div>
+                <p className="mt-1 text-xs">
+                  Every sealed set is inspected before dispatch and cushioned inside double-walled
+                  shipping cartons.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+                <Truck className="h-5 w-5 text-[#C9922B]" />
+                <div className="mt-2 font-semibold text-[#111318]">Nationwide NZ Courier</div>
+                <p className="mt-1 text-xs">
+                  Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via{' '}
+                  {STORE_CONFIG.shipping.carrier}, free on orders NZ$
+                  {STORE_CONFIG.shipping.freeThresholdNzd}+.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+                <Banknote className="h-5 w-5 text-[#C9922B]" />
+                <div className="mt-2 font-semibold text-[#111318]">Pay on Arrival or Pickup</div>
+                <p className="mt-1 text-xs">
+                  Order with confidence using Cash on Delivery across New Zealand or Cash / EFTPOS
+                  at our Auckland studio.
+                </p>
+              </div>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                Our Standards &amp; Consumer Protection
+              </h2>
+              <p>
+                All sets listed on {STORE_CONFIG.domain} are brand new in sealed retail packaging
+                and backed by our{' '}
+                <a
+                  href="/shipping-returns"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      onNavigate('/shipping-returns');
+                    }
+                  }}
+                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                >
+                  30-day return policy
+                </a>{' '}
+                as well as your full statutory rights under the{' '}
+                <strong>New Zealand Consumer Guarantees Act 1993</strong> and{' '}
+                <strong>Fair Trading Act 1986</strong>.
+              </p>
+              <p>
+                Have a question about piece counts, age recommendations, or studio collection? Visit
+                our{' '}
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      onNavigate('/contact');
+                    }
+                  }}
+                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                >
+                  Contact page
+                </a>{' '}
+                or email{' '}
+                <a
+                  href={`mailto:${STORE_CONFIG.supportEmail}`}
+                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                >
+                  {STORE_CONFIG.supportEmail}
+                </a>
+                .
+              </p>
+            </section>
+          </article>
+        )}
+
         {path === '/shipping-returns' && (
           <article className="space-y-8 text-sm leading-relaxed text-[#4B5563]">
             <header>
@@ -150,7 +264,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>{STORE_CONFIG.shipping.cutoffTime}</strong> Monday–Friday are dispatched the
                 same business day (0–1 business day handling). Delivery via{' '}
                 <strong>{STORE_CONFIG.shipping.carrier}</strong> takes 1–2 business days for North
-                Island urban addresses and 2–3 business days for South Island and rural deliveries.
+                Island urban addresses and 2–3 business days for South Island and rural deliveries
+                (1–4 business days total including handling).
               </p>
               <ul className="list-disc space-y-1.5 pl-5">
                 <li>
@@ -164,7 +279,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <li>
                   <strong>Auckland Studio Pickup:</strong> Free pickup by appointment at{' '}
                   {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
-                  {STORE_CONFIG.address.postcode}.
+                  {STORE_CONFIG.address.postcode} ({STORE_CONFIG.hours}).
                 </li>
               </ul>
             </section>
@@ -174,10 +289,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 2. 30-Day Change-of-Mind Returns &amp; Exchanges
               </h2>
               <p>
-                You may return any unopened building-block set within{' '}
+                You may return any unopened building-block set by mail within{' '}
                 <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery for a full
                 refund or exchange, provided the retail box remains{' '}
-                {STORE_CONFIG.returns.condition.toLowerCase()}. There is no restocking fee.
+                {STORE_CONFIG.returns.condition.toLowerCase()}. There is <strong>NZ$0</strong>{' '}
+                restocking fee. For change-of-mind returns, return courier postage is the
+                customer&apos;s responsibility.
               </p>
               <p>
                 To initiate a return, email{' '}
@@ -187,8 +304,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>{' '}
-                with your order reference (`KV-NZ-2026-XXXX`). Return parcels should be addressed
-                to:
+                with your order reference (
+                <code className="rounded bg-[#F4F2EC] px-1.5 py-0.5 font-mono text-xs text-[#111318]">
+                  KV-NZ-2026-XXXX
+                </code>
+                ). Return parcels should be sent via tracked mail to:
               </p>
               <div className="rounded-xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 font-mono text-xs text-[#111318]">
                 {STORE_CONFIG.legalName} — Returns
@@ -202,16 +322,33 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-3">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Damaged, Missing Parts, &amp; NZ Consumer Guarantees Act
+                3. Damaged, Missing Parts, Refunds &amp; NZ Consumer Guarantees Act
               </h2>
               <p>
                 Every customer is fully protected under the{' '}
                 <strong>New Zealand Consumer Guarantees Act 1993</strong>. If a parcel arrives
                 damaged in transit, an item is faulty, or a bag is missing parts, contact us within
                 14 days with photos and we will cover return shipping and supply replacement parts,
-                a replacement set, or a full refund. Approved refunds are processed within{' '}
-                <strong>{STORE_CONFIG.returns.refundDays}</strong> back to your original payment
-                method or NZ bank account.
+                a replacement set, or a full refund.
+              </p>
+              <p>
+                Once your return is received and inspected at our Auckland studio, approved refunds
+                are processed within <strong>{STORE_CONFIG.returns.refundDays}</strong> via direct
+                New Zealand bank transfer (or refunded directly to your EFTPOS card for in-studio
+                pickup orders).
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                4. Payment on Delivery &amp; Studio Pickup
+              </h2>
+              <p>
+                We accept <strong>Cash on Delivery (Pay on Arrival)</strong> for tracked courier
+                deliveries across New Zealand and{' '}
+                <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at our Grey Lynn
+                studio. No online prepayment or payment surcharge is added at checkout, and a full
+                NZ GST Tax Invoice is issued with every order.
               </p>
             </section>
           </article>
@@ -228,7 +365,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Privacy Policy
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
-                Effective Date: November 2026 • {STORE_CONFIG.legalName}
+                Last Updated: December 2026 • {STORE_CONFIG.legalName}
               </p>
             </header>
 
@@ -260,9 +397,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 3. Browser Storage &amp; Preferences
               </h2>
               <p>
-                Our storefront uses browser `localStorage` strictly to remember items in your Vault
-                Bag and Watchlist between page views. No third-party ad-tracking pixels are active
-                by default.
+                Our storefront uses browser{' '}
+                <code className="rounded bg-[#F4F2EC] px-1.5 py-0.5 font-mono text-xs text-[#111318]">
+                  localStorage
+                </code>{' '}
+                strictly to remember items in your Vault Bag and Watchlist between page views. No
+                third-party ad-tracking pixels are active by default.
               </p>
             </section>
 
@@ -281,7 +421,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.supportEmail}
                 </a>{' '}
                 or write to {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
-                {STORE_CONFIG.address.postcode}.
+                {STORE_CONFIG.address.postcode}, {STORE_CONFIG.address.country}.
               </p>
             </section>
           </article>
@@ -298,7 +438,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Terms of Service
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
-                Governing Law: New Zealand • {STORE_CONFIG.legalName}
+                Last Updated: December 2026 • Governing Law: New Zealand • {STORE_CONFIG.legalName}
               </p>
             </header>
 
@@ -309,20 +449,25 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <p>
                 All prices listed on {STORE_CONFIG.domain} are in{' '}
                 <strong>New Zealand Dollars (NZD)</strong> and are inclusive of 15% New Zealand
-                Goods and Services Tax (GST). Shipping fees are shown clearly before order
+                Goods and Services Tax (GST). Shipping fees (free for orders NZ$
+                {STORE_CONFIG.shipping.freeThresholdNzd}+ or flat NZ$
+                {STORE_CONFIG.shipping.flatRateNzd}.00 under NZ$
+                {STORE_CONFIG.shipping.freeThresholdNzd}) are shown clearly before order
                 confirmation.
               </p>
             </section>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                2. Orders &amp; Payment
+                2. Orders, Cash on Delivery &amp; Studio Pickup
               </h2>
               <p>
                 Orders can be placed using <strong>Cash on Delivery (Pay on Arrival)</strong>{' '}
-                anywhere in New Zealand or <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong>.
-                Payment is collected upon delivery or collection, and a GST Tax Invoice is issued
-                with every order.
+                anywhere in New Zealand or{' '}
+                <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at{' '}
+                {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
+                {STORE_CONFIG.address.postcode}. Payment is collected upon delivery or collection,
+                with no extra COD surcharge, and a GST Tax Invoice is issued with every order.
               </p>
             </section>
 
@@ -333,7 +478,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <p>
                 Building-block sets contain small parts and are not suitable for children under 3
                 years old. Please observe the recommended age range printed on each product listing
-                (`4+` through `18+`).
+                (4+ through 18+).
               </p>
             </section>
 
@@ -363,8 +508,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                  Questions about a set, bulk classroom orders, or Auckland pickup? Reach our local
-                  team directly.
+                  Questions about a set, bulk classroom orders, delivery scheduling, or Auckland
+                  studio pickup? Reach our local team directly.
                 </p>
               </div>
 
@@ -400,19 +545,13 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 text-xs text-[#4B5563]">
                 <div className="flex items-center gap-1.5 font-semibold text-[#111318]">
-                  <RefreshCw className="h-3.5 w-3.5 text-[#C9922B]" />
-                  Merchant Product Feed
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
+                  Customer Support &amp; Studio Pickup
                 </div>
-                <p className="mt-1">
-                  XML feed endpoint:{' '}
-                  <a
-                    href="/merchant-feed.xml"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono font-semibold text-[#9B6D16] underline"
-                  >
-                    /merchant-feed.xml
-                  </a>
+                <p className="mt-1 leading-relaxed">
+                  We answer all email inquiries within <strong>1 business day</strong>. Studio
+                  pickup orders can be collected by appointment during our weekday hours in Grey
+                  Lynn, Auckland.
                 </p>
               </div>
             </div>

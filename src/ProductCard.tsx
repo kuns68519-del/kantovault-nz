@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Check, Eye, Heart, Plus, ShieldCheck } from 'lucide-react';
 import { Product } from './types';
 import { formatNzd } from './products';
@@ -24,29 +24,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLElement>(null);
   const imgWrapRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const [usingFallback, setUsingFallback] = useState(false);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -88,10 +68,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       onClick={() => onNavigate(productHref)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ animationDelay: `${(index % 4) * 80}ms` }}
-      className={`tilt-card group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white hover:-translate-y-0.5 hover:border-[#C9922B]/55 hover:shadow-[0_24px_50px_-20px_rgba(201,146,43,0.45)] ${
-        visible ? 'animate-card-in' : 'opacity-0'
-      }`}
+      style={{ animationDelay: `${(index % 4) * 60}ms` }}
+      className="tilt-card animate-card-in group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white hover:-translate-y-0.5 hover:border-[#C9922B]/55 hover:shadow-[0_24px_50px_-20px_rgba(201,146,43,0.45)]"
     >
       {/* Top Badges Row */}
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
@@ -135,7 +113,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <img
                 src={product.imageUrl}
                 alt={product.name}
-                loading="lazy"
+                width={600}
+                height={600}
+                loading={index < 8 ? 'eager' : 'lazy'}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
                   const img = e.currentTarget;

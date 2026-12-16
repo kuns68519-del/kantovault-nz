@@ -65,9 +65,10 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111318] shadow-sm transition-transform duration-200 group-hover:scale-105">
             <svg viewBox="0 0 64 64" className="h-6 w-6" aria-hidden="true">
-              <circle cx="32" cy="32" r="20" fill="none" stroke="#C9922B" strokeWidth="3.5" />
-              <path d="M12 32h13a7 7 0 0 0 14 0h13" fill="none" stroke="#C9922B" strokeWidth="3.5" />
-              <circle cx="32" cy="32" r="5" fill="#C9922B" />
+              <rect x="12" y="24" width="40" height="26" rx="4" fill="none" stroke="#C9922B" strokeWidth="3.5" />
+              <rect x="18" y="15" width="11" height="9" rx="2" fill="#C9922B" />
+              <rect x="35" y="15" width="11" height="9" rx="2" fill="#C9922B" />
+              <line x1="32" y1="24" x2="32" y2="50" stroke="#C9922B" strokeWidth="2.5" opacity="0.65" />
             </svg>
           </div>
           <div className="flex flex-col">
@@ -108,6 +109,18 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Architecture
           </button>
+          <a
+            href="/about"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey) {
+                e.preventDefault();
+                onNavigate('/about');
+              }
+            }}
+            className="transition-colors hover:text-[#111318]"
+          >
+            About Us
+          </a>
           <a
             href="/shipping-returns"
             onClick={(e) => {

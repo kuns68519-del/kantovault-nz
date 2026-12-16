@@ -42,6 +42,9 @@ export interface OrderSummary {
   orderNumber: string;
   customerName: string;
   email: string;
+  phone: string;
+  deliveryAddress: string;
+  deliveryNotes?: string;
   region: string;
   courierMethod: string;
   paymentMethod: string;

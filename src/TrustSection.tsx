@@ -10,12 +10,12 @@ const PILLARS = [
   {
     icon: RefreshCw,
     title: '30-Day Easy Returns',
-    body: 'Changed your mind on a gift or project? Return any unopened set within 30 days for a straightforward refund or swap.',
+    body: 'Return any unopened set by mail within 30 days with NZ$0 restocking fee (customer covers change-of-mind return postage; free for faulty items).',
   },
   {
     icon: Lock,
     title: 'Cash on Delivery & Pickup',
-    body: 'Pay smoothly in New Zealand Dollars via Cash on Delivery on arrival or Cash / EFTPOS at our Auckland Studio, with 15% GST included.',
+    body: 'Pay smoothly in NZD with zero COD surcharge via Cash on Delivery on arrival or Cash / EFTPOS at our Auckland Studio, 15% GST included.',
   },
   {
     icon: PackageCheck,

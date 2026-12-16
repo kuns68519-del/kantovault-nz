@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { CartItem } from './types';
 import { PRODUCTS, formatNzd } from './products';
+import { STORE_CONFIG } from './storeConfig';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -12,8 +13,8 @@ interface CartDrawerProps {
   onProceedToCheckout: () => void;
 }
 
-const FREE_SHIPPING_THRESHOLD = 100;
-const FLAT_COURIER_NZD = 10;
+const FREE_SHIPPING_THRESHOLD = STORE_CONFIG.shipping.freeThresholdNzd;
+const FLAT_COURIER_NZD = STORE_CONFIG.shipping.flatRateNzd;
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
   isOpen,
@@ -191,7 +192,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <div className="flex justify-between text-[#4B5563]">
                 <span>Tracked NZ Courier</span>
-                <span className="font-mono font-semibold text-[#15803D]">
+                <span
+                  className={`font-mono font-semibold ${
+                    shipping === 0 ? 'text-[#15803D]' : 'text-[#111318]'
+                  }`}
+                >
                   {shipping === 0 ? 'FREE' : formatNzd(shipping)}
                 </span>
               </div>
