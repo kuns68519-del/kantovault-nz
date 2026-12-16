@@ -59,8 +59,8 @@ function kantovaultGmcSeoPlugin(): Plugin {
           {
             '@type': 'Organization',
             '@id': `${base}/#organization`,
-            name: STORE_CONFIG.legalName,
-            alternateName: STORE_CONFIG.storeName,
+            name: STORE_CONFIG.storeName,
+            alternateName: STORE_CONFIG.legalName,
             url: `${base}/`,
             email: STORE_CONFIG.supportEmail,
             address: {
@@ -94,7 +94,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="${escapeHtml(STORE_CONFIG.storeName)}" />`,
         `<meta property="og:title" content="${escapeHtml(STORE_CONFIG.storeName)} — Building Blocks & Giant Plush Toys NZ" />`,
-        `<meta property="og:description" content="Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — NZD pricing (15% GST included) and fast tracked dispatch from Auckland." />`,
+        `<meta property="og:description" content="Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — transparent NZD pricing and fast tracked dispatch from Auckland." />`,
         `<meta property="og:url" content="${escapeHtml(base)}/" />`,
         `<meta property="og:image" content="${escapeHtml(base)}/catalog/kv-tb-201-tan-1.jpg" />`,
         `<script id="org-jsonld" type="application/ld+json">${JSON.stringify(orgJsonLd).replace(/</g, '\\u003c')}</script>`,
@@ -104,7 +104,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         templatePath,
         injectHead(
           `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`,
-          `Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — NZD pricing (15% GST included) and fast tracked dispatch from Auckland.`,
+          `Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — transparent NZD pricing and fast tracked dispatch from Auckland.`,
           `${base}/`,
           homeExtraHead
         ),
@@ -112,6 +112,52 @@ function kantovaultGmcSeoPlugin(): Plugin {
       );
 
       // 1. Static crawlable HTML + JSON-LD for every product landing page
+      const buildOffer = (offerUrl: string, priceNzd: number, shippingRate: string) => ({
+        '@type': 'Offer',
+        url: offerUrl,
+        priceCurrency: STORE_CONFIG.shipping.currency,
+        price: `${priceNzd}.00`,
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: STORE_CONFIG.storeName },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: shippingRate,
+            currency: STORE_CONFIG.shipping.currency,
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: STORE_CONFIG.address.countryCode,
+          },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: {
+              '@type': 'QuantitativeValue',
+              minValue: STORE_CONFIG.shipping.handlingDaysMin,
+              maxValue: STORE_CONFIG.shipping.handlingDaysMax,
+              unitCode: 'DAY',
+            },
+            transitTime: {
+              '@type': 'QuantitativeValue',
+              minValue: STORE_CONFIG.shipping.transitDaysMin,
+              maxValue: STORE_CONFIG.shipping.transitDaysMax,
+              unitCode: 'DAY',
+            },
+          },
+        },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: STORE_CONFIG.address.countryCode,
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: STORE_CONFIG.returns.windowDays,
+          returnMethod: 'https://schema.org/ReturnByMail',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+          merchantReturnLink: `${base}/shipping-returns`,
+        },
+      });
+
       for (const product of PRODUCTS) {
         const canonicalUrl = `${base}/product/${product.id}`;
         const feedImages = product.feedGallery.map((img) => `${base}${img}`);
@@ -120,63 +166,47 @@ function kantovaultGmcSeoPlugin(): Plugin {
             ? '0.00'
             : STORE_CONFIG.shipping.flatRateNzd.toFixed(2);
 
-        const jsonLd = {
-          '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: product.name,
-          sku: product.sku,
-          mpn: product.sku,
-          color: product.color,
-          image: feedImages,
-          description: product.description,
-          brand: { '@type': 'Brand', name: 'KantoVault' },
-          category: product.googleCategory,
-          offers: {
-            '@type': 'Offer',
-            url: canonicalUrl,
-            priceCurrency: STORE_CONFIG.shipping.currency,
-            price: `${product.priceNzd}.00`,
-            availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
-            seller: { '@type': 'Organization', name: STORE_CONFIG.legalName },
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingRate: {
-                '@type': 'MonetaryAmount',
-                value: shippingRate,
-                currency: STORE_CONFIG.shipping.currency,
-              },
-              shippingDestination: {
-                '@type': 'DefinedRegion',
-                addressCountry: STORE_CONFIG.address.countryCode,
-              },
-              deliveryTime: {
-                '@type': 'ShippingDeliveryTime',
-                handlingTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: STORE_CONFIG.shipping.handlingDaysMin,
-                  maxValue: STORE_CONFIG.shipping.handlingDaysMax,
-                  unitCode: 'DAY',
-                },
-                transitTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: STORE_CONFIG.shipping.transitDaysMin,
-                  maxValue: STORE_CONFIG.shipping.transitDaysMax,
-                  unitCode: 'DAY',
-                },
-              },
-            },
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: STORE_CONFIG.address.countryCode,
-              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-              merchantReturnDays: STORE_CONFIG.returns.windowDays,
-              returnMethod: 'https://schema.org/ReturnByMail',
-              returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-              merchantReturnLink: `${base}/shipping-returns`,
-            },
-          },
-        };
+        const jsonLd =
+          product.variants && product.variants.length > 0
+            ? {
+                '@context': 'https://schema.org',
+                '@type': 'ProductGroup',
+                name: product.name,
+                description: product.description,
+                url: canonicalUrl,
+                productGroupID: product.id,
+                variesBy: ['https://schema.org/color'],
+                brand: { '@type': 'Brand', name: 'KantoVault' },
+                hasVariant: product.variants.map((v) => ({
+                  '@type': 'Product',
+                  name: `${product.name} — ${v.name}`,
+                  sku: v.sku,
+                  mpn: v.sku,
+                  color: v.name,
+                  image: v.feedGallery.map((img) => `${base}${img}`),
+                  description: product.description,
+                  brand: { '@type': 'Brand', name: 'KantoVault' },
+                  category: product.googleCategory,
+                  offers: buildOffer(
+                    `${base}/product/${product.id}?color=${v.id}`,
+                    product.priceNzd,
+                    shippingRate
+                  ),
+                })),
+              }
+            : {
+                '@context': 'https://schema.org',
+                '@type': 'Product',
+                name: product.name,
+                sku: product.sku,
+                mpn: product.sku,
+                color: product.color,
+                image: feedImages,
+                description: product.description,
+                brand: { '@type': 'Brand', name: 'KantoVault' },
+                category: product.googleCategory,
+                offers: buildOffer(canonicalUrl, product.priceNzd, shippingRate),
+              };
 
         const ogAndLd = [
           `<meta property="og:type" content="product" />`,
@@ -211,7 +241,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'shipping-returns',
           title: `Shipping & Returns Policy — ${STORE_CONFIG.storeName}`,
-          description: `New Zealand courier rates (free over NZ$${STORE_CONFIG.shipping.freeThresholdNzd}), 1–3 business day delivery from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused sealed toys.`,
+          description: `New Zealand courier rates (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+), 1–3 business day delivery from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused items in original packaging.`,
         },
         {
           slug: 'privacy',
@@ -221,7 +251,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'terms',
           title: `Terms of Service — ${STORE_CONFIG.storeName}`,
-          description: `Terms of Service, NZD pricing inclusive of 15% GST, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
+          description: `Terms of Service, transparent NZD pricing, Cash on Delivery & Studio Pickup terms, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
         },
         {
           slug: 'contact',
