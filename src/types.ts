@@ -74,4 +74,5 @@ export interface OrderSummary {
   shippingNzd: number;
   totalNzd: number;
   placedAt: string;
+  estimatedDelivery?: string;
 }

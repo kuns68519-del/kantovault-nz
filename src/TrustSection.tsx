@@ -5,22 +5,22 @@ const PILLARS = [
   {
     icon: Truck,
     title: 'Fast Auckland Dispatch',
-    body: 'Orders placed before 2:00 PM NZT ship same day from our Auckland studio via tracked NZ courier—free on orders over NZ$100.',
+    body: 'Orders placed before 2:00 PM NZT ship same business day from our Auckland studio via Tracked NZ Courier—free on orders NZ$100+.',
   },
   {
     icon: RefreshCw,
     title: '30-Day Easy Returns',
-    body: 'Return any unopened set by mail within 30 days with NZ$0 restocking fee (customer covers change-of-mind return postage; free for faulty items).',
+    body: 'Return any unused item in original retail packaging by mail within 30 days with NZ$0 restocking fee (customer covers change-of-mind return postage; free for faulty items).',
   },
   {
     icon: Lock,
     title: 'Cash on Delivery & Pickup',
-    body: 'Pay smoothly in NZD with zero COD surcharge via Cash on Delivery on arrival or Cash / EFTPOS at our Auckland Studio, 15% GST included.',
+    body: 'Pay smoothly in NZD with zero COD surcharge via Cash on Delivery on arrival or Cash / EFTPOS at our Auckland Studio.',
   },
   {
     icon: PackageCheck,
     title: 'Gift-Ready Packing',
-    body: 'Every retail box is cushioned inside sturdy double-walled outer cartons so corners stay crisp from Auckland to your doorstep.',
+    body: 'Every building-block set and giant plush toy is cushioned inside sturdy double-walled outer cartons from Auckland to your doorstep.',
   },
 ];
 
@@ -35,11 +35,11 @@ const FAQS = [
   },
   {
     q: 'How fast is delivery across New Zealand?',
-    a: 'Tracked courier delivery takes 1–3 business days nationwide across North and South Islands, and shipping is free on all orders over NZ$100 (NZ$10 flat rate under NZ$100).',
+    a: 'Tracked courier delivery takes 1–3 business days nationwide across North and South Islands (1–4 business days total including handling), and shipping is free on all orders NZ$100+ (NZ$10 flat rate under NZ$100).',
   },
   {
-    q: 'Are GST and duties included?',
-    a: 'Yes. All stock is held in Auckland, NZD prices include 15% GST, and there are zero overseas import fees or customs delays.',
+    q: 'Are there any hidden fees or overseas import duties?',
+    a: 'No. All stock is held locally in Auckland, all prices are listed in New Zealand Dollars (NZD), and there are zero COD surcharges or overseas customs fees.',
   },
 ];
 
@@ -94,7 +94,7 @@ export const TrustSection: React.FC = () => {
           {/* FAQ Accordion */}
           <div className="lg:col-span-7">
             <h3 className="font-serif text-2xl font-semibold text-[#111318]">
-              Builder Questions
+              Frequently Asked Questions
             </h3>
             <div className="mt-4 divide-y divide-[#ECEAE4] rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8]">
               {FAQS.map((item, idx) => {
@@ -128,13 +128,13 @@ export const TrustSection: React.FC = () => {
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C9922B]/20 px-3 py-1 font-mono text-[11px] font-semibold text-[#E5B85B]">
                   <Mail className="h-3.5 w-3.5" />
-                  NEW SET DROPS
+                  NEW ARRIVALS
                 </span>
                 <h3 className="mt-4 font-serif text-2xl font-semibold">
                   Be first to hear about new arrivals and restocks.
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
-                  Get Auckland restock updates when popular building-block tubs and giant plush
+                  Get Auckland restock updates when popular building-block packs and giant plush
                   teddy bear colours arrive in stock.
                 </p>
               </div>
@@ -142,8 +142,8 @@ export const TrustSection: React.FC = () => {
               <form onSubmit={handleSubscribe} className="mt-6">
                 {subscribed ? (
                   <div className="rounded-2xl border border-[#16A34A]/40 bg-[#16A34A]/15 px-4 py-3 text-xs font-medium text-[#86EFAC]">
-                    You&apos;re on the KantoVault NZ update list. We&apos;ll email you when new sets
-                    land in Auckland.
+                    You&apos;re on the KantoVault NZ update list. We&apos;ll email you when new
+                    toys and restocks land in Auckland.
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -152,7 +152,7 @@ export const TrustSection: React.FC = () => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="builder@email.co.nz"
+                      placeholder="name@example.co.nz"
                       className="flex-1 rounded-full border border-[#2D323E] bg-[#1A1E27] px-4 py-3 text-xs text-white placeholder-[#7C8290] focus:border-[#C9922B] focus:outline-none"
                     />
                     <button

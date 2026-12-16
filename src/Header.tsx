@@ -44,9 +44,9 @@ export const Header: React.FC<HeaderProps> = ({
             Aotearoa&apos;s Toy &amp; Gift Store
           </span>
           <span className="hidden text-[#5B5F6B] sm:inline">•</span>
-          <span>Free NZ Shipping Over NZ$100</span>
+          <span>Free NZ Shipping on Orders NZ$100+</span>
           <span className="hidden text-[#5B5F6B] md:inline">•</span>
-          <span className="hidden md:inline">All Prices in NZD Incl. 15% GST</span>
+          <span className="hidden md:inline">All Prices in NZD • No Hidden Fees</span>
         </div>
       </div>
 

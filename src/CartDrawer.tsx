@@ -29,7 +29,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const subtotal = items.reduce((sum, item) => sum + item.product.priceNzd * item.quantity, 0);
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_COURIER_NZD;
   const total = subtotal + shipping;
-  const gstIncluded = Math.round((total * 3) / 23);
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
@@ -68,7 +67,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
             {subtotal === 0 ? (
-              <span>Free tracked NZ shipping on orders over NZ${FREE_SHIPPING_THRESHOLD}</span>
+              <span>Free tracked NZ shipping on orders NZ${FREE_SHIPPING_THRESHOLD}+</span>
             ) : remainingForFree === 0 ? (
               <span className="font-semibold text-[#15803D]">
                 Unlocked: Free Tracked NZ Courier
@@ -211,8 +210,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </span>
               </div>
               <div className="flex justify-between text-[#6B7280]">
-                <span>15% NZ GST (included)</span>
-                <span className="font-mono">{formatNzd(gstIncluded)}</span>
+                <span>Import Duties &amp; COD Fee</span>
+                <span className="font-mono text-[#15803D]">NZ$0</span>
               </div>
               <div className="flex justify-between border-t border-[#F0EDE6] pt-2.5 text-sm font-bold text-[#111318]">
                 <span>Total (NZD)</span>
@@ -231,7 +230,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
-              <span>30-Day Easy Returns on Unused Sealed Items</span>
+              <span>30-Day Returns • NZ$0 Restocking Fee</span>
             </div>
           </div>
         )}

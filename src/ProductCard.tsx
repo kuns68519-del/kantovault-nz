@@ -203,7 +203,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="font-mono text-lg font-bold tracking-tight text-[#111318]">
               {formatNzd(product.priceNzd)}
             </div>
-            <div className="text-[10px] font-medium text-[#6B7280]">NZD • GST incl.</div>
+            <div className="text-[10px] font-medium text-[#6B7280]">NZD • Local Stock</div>
           </div>
 
           <button

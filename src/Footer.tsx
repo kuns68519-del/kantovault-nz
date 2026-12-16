@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             </div>
             <div className="mt-4 flex items-center gap-2 text-[11px] text-[#9CA3AF]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#C9922B]" />
-              <span>All prices in New Zealand Dollars (NZD) inclusive of 15% GST.</span>
+              <span>All prices in New Zealand Dollars (NZD) with no extra import duties or COD fees.</span>
             </div>
           </div>
         </div>

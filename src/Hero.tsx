@@ -52,8 +52,8 @@ export const Hero: React.FC<HeroProps> = ({
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
             Educational building-block sets for young builders alongside oversized 91–100 cm plush
-            teddy bears — priced in NZD (15% GST included) and shipped across New Zealand from
-            Auckland.
+            teddy bears — priced transparently in NZD with no hidden import duties and shipped
+            across New Zealand from Auckland.
           </p>
 
           {/* Dual CTAs */}
@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = ({
                     <div className="font-mono text-2xl font-bold text-[#111318]">
                       {formatNzd(activeProduct.priceNzd)}
                     </div>
-                    <div className="text-[11px] text-[#6B7280]">NZD • GST Included</div>
+                    <div className="text-[11px] text-[#6B7280]">NZD • No Hidden Fees</div>
                   </div>
                   <button
                     type="button"

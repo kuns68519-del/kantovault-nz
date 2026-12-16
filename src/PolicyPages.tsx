@@ -122,9 +122,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               </p>
               <p>
                 Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
-                clear New Zealand Dollar (NZD) pricing inclusive of 15% GST, zero overseas customs
-                surprises, protective cartons, and pay-on-arrival delivery or studio pickup options
-                designed for Kiwi households.
+                clear New Zealand Dollar (NZD) pricing with zero hidden checkout fees or overseas
+                customs delays, protective cartons, and pay-on-arrival delivery or studio pickup
+                options designed for Kiwi households.
               </p>
             </section>
 
@@ -133,8 +133,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <PackageCheck className="h-5 w-5 text-[#C9922B]" />
                 <div className="mt-2 font-semibold text-[#111318]">Protective Packing</div>
                 <p className="mt-1 text-xs">
-                  Every sealed set is inspected before dispatch and cushioned inside double-walled
-                  shipping cartons.
+                  Every building-block set and plush toy is inspected before dispatch and cushioned
+                  inside double-walled shipping cartons.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
@@ -248,7 +248,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.returns.windowDays} Days
                 </div>
                 <p className="mt-1 text-xs">
-                  Zero restocking fees on unopened sets in original sealed packaging.
+                  Zero restocking fees on unused items in original retail packaging.
                 </p>
               </div>
             </section>
@@ -325,9 +325,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <p>
                 Every customer is fully protected under the{' '}
                 <strong>New Zealand Consumer Guarantees Act 1993</strong>. If a parcel arrives
-                damaged in transit, an item is faulty, or a bag is missing parts, contact us within
-                14 days with photos and we will cover return shipping and supply replacement parts,
-                a replacement set, or a full refund.
+                damaged in transit, an item is faulty, or a building-block pack is missing parts,
+                contact us within <strong>30 days</strong> with photos and we will cover return
+                shipping and supply replacement parts, a replacement item, or a full refund.
               </p>
               <p>
                 Once your return is received and inspected at our Auckland studio, approved refunds
@@ -342,11 +342,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 4. Payment on Delivery &amp; Studio Pickup
               </h2>
               <p>
-                We accept <strong>Cash on Delivery (Pay on Arrival)</strong> for tracked courier
-                deliveries across New Zealand and{' '}
+                We accept <strong>Cash on Delivery (Pay on Arrival)</strong> for{' '}
+                <strong>{STORE_CONFIG.shipping.carrier}</strong> deliveries across New Zealand and{' '}
                 <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at our Grey Lynn
-                studio. No online prepayment or payment surcharge is added at checkout, and a full
-                NZ GST Tax Invoice is issued with every order.
+                studio. No online prepayment or COD surcharge is added at checkout, and a detailed
+                NZD Order Receipt is issued with every order.
               </p>
             </section>
           </article>
@@ -383,8 +383,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 2. How We Use &amp; Share Your Data
               </h2>
               <p>
-                We use your contact and address details solely to issue tax invoices, answer
-                support inquiries, and book tracked courier deliveries with New Zealand courier
+                We use your contact and address details solely to issue order receipts, answer
+                support inquiries, and book tracked deliveries with our New Zealand courier
                 partners ({STORE_CONFIG.shipping.carrier}). We never sell, rent, or trade your
                 personal details to third-party marketers.
               </p>
@@ -442,12 +442,13 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                1. Pricing, Currency &amp; GST
+                1. Pricing &amp; Currency
               </h2>
               <p>
                 All prices listed on {STORE_CONFIG.domain} are in{' '}
-                <strong>New Zealand Dollars (NZD)</strong> and are inclusive of 15% New Zealand
-                Goods and Services Tax (GST). Shipping fees (free for orders NZ$
+                <strong>New Zealand Dollars (NZD)</strong> with no hidden overseas import duties or
+                payment surcharges. {STORE_CONFIG.storeName} is not registered for New Zealand GST,
+                so no GST is charged on any order. Shipping fees (free for orders NZ$
                 {STORE_CONFIG.shipping.freeThresholdNzd}+ or flat NZ$
                 {STORE_CONFIG.shipping.flatRateNzd}.00 under NZ$
                 {STORE_CONFIG.shipping.freeThresholdNzd}) are shown clearly before order
@@ -465,7 +466,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at{' '}
                 {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
                 {STORE_CONFIG.address.postcode}. Payment is collected upon delivery or collection,
-                with no extra COD surcharge, and a GST Tax Invoice is issued with every order.
+                with no extra COD surcharge, and an NZD Order Receipt is issued with every order.
               </p>
             </section>
 
@@ -562,17 +563,31 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                     Inquiry Received
                   </h2>
                   <p className="mt-2 max-w-md text-sm text-[#4B5563]">
-                    Reference <strong className="font-mono">{submittedRef}</strong> has been logged
-                    for our Auckland team. We reply within 1 business day during{' '}
-                    {STORE_CONFIG.hours}.
+                    Reference <strong className="font-mono">{submittedRef}</strong> is ready. For
+                    immediate email delivery to our Auckland team, click below or email{' '}
+                    <a
+                      href={`mailto:${STORE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${subject} (${submittedRef})`)}`}
+                      className="font-semibold text-[#9B6D16] underline"
+                    >
+                      {STORE_CONFIG.supportEmail}
+                    </a>{' '}
+                    directly — we reply within 1 business day ({STORE_CONFIG.hours}).
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedRef(null)}
-                    className="mt-5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#C9922B] hover:text-[#111318]"
-                  >
-                    Send Another Message
-                  </button>
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <a
+                      href={`mailto:${STORE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${subject} (${submittedRef})`)}`}
+                      className="rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#C9922B] hover:text-[#111318]"
+                    >
+                      Email Support Directly
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSubmittedRef(null)}
+                      className="rounded-full border border-[#D8D3C8] bg-white px-5 py-2.5 text-xs font-semibold text-[#111318] hover:border-[#C9922B]"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form

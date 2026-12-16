@@ -166,7 +166,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 {formatNzd(product.priceNzd)}
               </span>
               <span className="text-xs font-medium text-[#6B7280]">
-                NZD • 15% GST Included
+                NZD • No Hidden Fees
               </span>
             </div>
 
@@ -227,8 +227,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
               <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
               <span>
-                Ships from our <strong>Auckland studio</strong> via tracked NZ courier (Free over
-                NZ$100, otherwise NZ$10).
+                Ships from our <strong>Auckland studio</strong> via tracked NZ courier (Free on
+                orders NZ$100+, otherwise NZ$10).
               </span>
             </div>
 

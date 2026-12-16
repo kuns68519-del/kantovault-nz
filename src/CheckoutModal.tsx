@@ -39,6 +39,29 @@ const NZ_REGIONS = [
   'Southland',
 ];
 
+function addBusinessDays(start: Date, businessDays: number): Date {
+  const result = new Date(start.getTime());
+  let added = 0;
+  while (added < businessDays) {
+    result.setDate(result.getDate() + 1);
+    const day = result.getDay();
+    if (day !== 0 && day !== 6) added += 1;
+  }
+  return result;
+}
+
+function getEstimatedDeliveryRange(isPickup: boolean): string {
+  const now = new Date();
+  const fmt = (d: Date) =>
+    d.toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' });
+  if (isPickup) {
+    return `Ready by ${fmt(addBusinessDays(now, 1))} (by appointment)`;
+  }
+  const minDate = addBusinessDays(now, 1);
+  const maxDate = addBusinessDays(now, 4);
+  return `${fmt(minDate)} – ${fmt(maxDate)} (1–4 business days)`;
+}
+
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   items,
@@ -73,7 +96,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       ? 0
       : STORE_CONFIG.shipping.flatRateNzd;
   const total = subtotal + shipping;
-  const gstIncluded = Math.round((total * 3) / 23);
+  const estimatedDelivery = getEstimatedDeliveryRange(isPickup);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,6 +123,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         dateStyle: 'medium',
         timeStyle: 'short',
       }),
+      estimatedDelivery,
     };
     setConfirmation(summary);
     onOrderComplete(summary);
@@ -168,7 +192,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             }`}
           >
             <span className="font-mono">3</span>
-            <span>GST Tax Invoice</span>
+            <span>Order Receipt</span>
           </span>
         </div>
 
@@ -188,20 +212,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </h2>
               <p className="mx-auto mt-2 max-w-lg text-sm text-[#4B5563]">
                 Order <strong className="font-mono text-[#111318]">{confirmation.orderNumber}</strong>{' '}
-                is logged with {STORE_CONFIG.legalName} ({confirmation.placedAt}) for{' '}
+                is logged with {STORE_CONFIG.storeName} ({confirmation.placedAt}) for{' '}
                 <strong>{confirmation.region}</strong>.
               </p>
             </div>
 
-            {/* GST Tax Invoice Card */}
+            {/* Order Confirmation & Receipt Card */}
             <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[#ECEAE4] bg-white p-6 text-xs shadow-2xs">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3F1EC] pb-4">
                 <div>
                   <div className="font-serif text-base font-semibold text-[#111318]">
-                    NZ GST Tax Invoice &amp; Order Summary
+                    Order Confirmation &amp; Receipt (NZD)
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#6B7280]">
-                    {STORE_CONFIG.legalName} • {STORE_CONFIG.address.street},{' '}
+                    {STORE_CONFIG.storeName} • {STORE_CONFIG.address.street},{' '}
                     {STORE_CONFIG.address.city} {STORE_CONFIG.address.postcode}
                   </div>
                 </div>
@@ -267,6 +291,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <span className="font-semibold text-[#111318]">{confirmation.paymentMethod}</span>
                 </div>
                 <div className="flex justify-between text-[#4B5563]">
+                  <span>Estimated Delivery</span>
+                  <span className="font-semibold text-[#111318]">
+                    {confirmation.estimatedDelivery ?? estimatedDelivery}
+                  </span>
+                </div>
+                <div className="flex justify-between text-[#4B5563]">
                   <span>Shipping</span>
                   <span
                     className={`font-mono font-semibold ${
@@ -277,16 +307,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   </span>
                 </div>
                 <div className="flex justify-between text-[#6B7280]">
-                  <span>15% NZ GST (included)</span>
-                  <span className="font-mono">
-                    {formatNzd(Math.round((confirmation.totalNzd * 3) / 23))}
-                  </span>
+                  <span>COD / Import Surcharge</span>
+                  <span className="font-mono text-[#15803D]">NZ$0</span>
                 </div>
                 <div className="flex justify-between border-t border-[#F3F1EC] pt-3 text-sm font-bold text-[#111318]">
                   <span>
                     {confirmation.paymentMethod.includes('Pickup')
-                      ? 'Total Payable on Pickup (NZD Incl. GST)'
-                      : 'Total Payable on Delivery (NZD Incl. GST)'}
+                      ? 'Total Payable on Pickup (NZD)'
+                      : 'Total Payable on Delivery (NZD)'}
                   </span>
                   <span className="font-mono">{formatNzd(confirmation.totalNzd)}</span>
                 </div>
@@ -299,8 +327,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     Auckland Studio Collection Instructions
                   </div>
                   <p className="mt-1.5 leading-relaxed">
-                    Pay <strong>{formatNzd(confirmation.totalNzd)}</strong> (NZD, GST incl.) via
-                    Cash or EFTPOS upon collection at{' '}
+                    Pay <strong>{formatNzd(confirmation.totalNzd)}</strong> (NZD) via Cash or
+                    EFTPOS upon collection at{' '}
                     <strong>
                       {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
                       {STORE_CONFIG.address.postcode}
@@ -327,12 +355,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       Monday–Friday are packed in double-walled cartons for same-day dispatch.
                     </li>
                     <li>
-                      Your parcel travels via <strong>{STORE_CONFIG.shipping.carrier}</strong> (1–3
-                      business days nationwide).
+                      Your parcel travels via <strong>{STORE_CONFIG.shipping.carrier}</strong>{' '}
+                      (estimated arrival:{' '}
+                      <strong>{confirmation.estimatedDelivery ?? estimatedDelivery}</strong>).
                     </li>
                     <li>
-                      Pay <strong>{formatNzd(confirmation.totalNzd)}</strong> (NZD, GST incl., zero
-                      COD surcharge) in cash on arrival. Keep order reference{' '}
+                      Pay <strong>{formatNzd(confirmation.totalNzd)}</strong> (NZD, zero COD
+                      surcharge) in cash on arrival. Keep order reference{' '}
                       <strong className="font-mono">{confirmation.orderNumber}</strong> handy.
                     </li>
                   </ol>
@@ -347,7 +376,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 className="inline-flex items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-5 py-3 text-xs font-semibold text-[#111318] transition-colors hover:border-[#C9922B]"
               >
                 <Printer className="h-4 w-4 text-[#C9922B]" />
-                Print / Save GST Tax Invoice
+                Print / Save Order Receipt
               </button>
               <button
                 type="button"
@@ -482,7 +511,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </div>
                     <div>
                       <label className="block text-[11px] font-medium text-[#4B5563]">
-                        Email Address (for GST Invoice)
+                        Email Address (for Order Receipt)
                       </label>
                       <input
                         type="email"
@@ -684,8 +713,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <span className="font-mono font-semibold text-[#15803D]">NZ$0</span>
                     </div>
                     <div className="flex justify-between text-[#6B7280]">
-                      <span>15% NZ GST (included)</span>
-                      <span className="font-mono">{formatNzd(gstIncluded)}</span>
+                      <span>Estimated Arrival</span>
+                      <span className="text-right font-medium text-[#111318]">
+                        {estimatedDelivery}
+                      </span>
                     </div>
                     <div className="flex justify-between border-t border-[#F0EDE6] pt-2.5 text-sm font-bold text-[#111318]">
                       <span>{isPickup ? 'Due at Pickup (NZD)' : 'Due on Delivery (NZD)'}</span>
@@ -702,8 +733,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         : 'Pay Cash on Delivery — NZ$0 Charged Online'}
                     </div>
                     <p className="mt-1">
-                      Includes NZ GST Tax Invoice, tracked delivery from Auckland, and 30-day
-                      returns on unopened sets.
+                      Includes NZD Order Receipt, tracked delivery from Auckland, and 30-day
+                      returns on unused items in original packaging.
                     </p>
                   </div>
 

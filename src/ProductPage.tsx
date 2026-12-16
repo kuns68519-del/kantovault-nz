@@ -130,7 +130,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         itemCondition: 'https://schema.org/NewCondition',
         seller: {
           '@type': 'Organization',
-          name: STORE_CONFIG.legalName,
+          name: STORE_CONFIG.storeName,
         },
         shippingDetails: {
           '@type': 'OfferShippingDetails',
@@ -287,11 +287,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <RefreshCw className="h-4 w-4 text-[#C9922B]" />
               <div className="mt-2 font-semibold text-[#111318]">30-Day Returns</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused sealed items</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused original packaging</div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">15% GST Included</div>
+              <div className="mt-2 font-semibold text-[#111318]">Local NZ Pricing</div>
               <div className="mt-0.5 text-[11px] text-[#6B7280]">No import duties</div>
             </div>
           </div>
@@ -319,7 +319,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <span className="font-mono text-3xl font-bold text-[#111318]">
               {formatNzd(product.priceNzd)}.00 NZD
             </span>
-            <span className="text-xs font-medium text-[#6B7280]">15% GST included</span>
+            <span className="text-xs font-medium text-[#6B7280]">No GST charged • No hidden fees</span>
           </div>
 
           <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#374151]">
@@ -331,7 +331,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             ) : (
               <span>
                 NZ${STORE_CONFIG.shipping.flatRateNzd} Tracked NZ Courier —{' '}
-                <strong>Free on orders over NZ${STORE_CONFIG.shipping.freeThresholdNzd}</strong>
+                <strong>Free on orders NZ${STORE_CONFIG.shipping.freeThresholdNzd}+</strong>
               </span>
             )}
           </div>
@@ -482,9 +482,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="font-semibold text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
-              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unused sealed items
-              can be returned by mail within {STORE_CONFIG.returns.windowDays} days for a full
-              refund (customer covers change-of-mind return postage; NZ$0 restocking fee).{' '}
+              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unused items in
+              original retail packaging can be returned by mail within{' '}
+              {STORE_CONFIG.returns.windowDays} days for a full refund (customer covers
+              change-of-mind return postage; NZ$0 restocking fee).{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {
