@@ -93,18 +93,18 @@ function kantovaultGmcSeoPlugin(): Plugin {
       const homeExtraHead = [
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="${escapeHtml(STORE_CONFIG.storeName)}" />`,
-        `<meta property="og:title" content="${escapeHtml(STORE_CONFIG.storeName)} — Building Block Sets for Builders of All Ages" />`,
-        `<meta property="og:description" content="Explore ${PRODUCTS.length} building-brick construction sets shipped across New Zealand from Auckland — starter kits, city vehicles, architecture landmarks, space models, and bulk brick tubs." />`,
+        `<meta property="og:title" content="${escapeHtml(STORE_CONFIG.storeName)} — Building Blocks & Giant Plush Toys NZ" />`,
+        `<meta property="og:description" content="Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — NZD pricing (15% GST included) and fast tracked dispatch from Auckland." />`,
         `<meta property="og:url" content="${escapeHtml(base)}/" />`,
-        `<meta property="og:image" content="${escapeHtml(base)}/catalog/bb-1028.webp" />`,
+        `<meta property="og:image" content="${escapeHtml(base)}/catalog/kv-tb-201-tan-1.jpg" />`,
         `<script id="org-jsonld" type="application/ld+json">${JSON.stringify(orgJsonLd).replace(/</g, '\\u003c')}</script>`,
       ].join('\n    ');
 
       fs.writeFileSync(
         templatePath,
         injectHead(
-          `${STORE_CONFIG.storeName} — Building Block Sets for Builders of All Ages`,
-          `Explore ${PRODUCTS.length} building-brick construction sets shipped across New Zealand from Auckland — starter kits, city vehicles, architecture landmarks, space models, and bulk brick tubs.`,
+          `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`,
+          `Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — NZD pricing (15% GST included) and fast tracked dispatch from Auckland.`,
           `${base}/`,
           homeExtraHead
         ),
@@ -114,7 +114,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
       // 1. Static crawlable HTML + JSON-LD for every product landing page
       for (const product of PRODUCTS) {
         const canonicalUrl = `${base}/product/${product.id}`;
-        const fullImageUrl = `${base}${product.imageUrl}`;
+        const feedImages = product.feedGallery.map((img) => `${base}${img}`);
         const shippingRate =
           product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd
             ? '0.00'
@@ -126,10 +126,11 @@ function kantovaultGmcSeoPlugin(): Plugin {
           name: product.name,
           sku: product.sku,
           mpn: product.sku,
-          image: [fullImageUrl],
+          color: product.color,
+          image: feedImages,
           description: product.description,
           brand: { '@type': 'Brand', name: 'KantoVault' },
-          category: `Toys & Games > Toys > Building Toys > ${product.category}`,
+          category: product.googleCategory,
           offers: {
             '@type': 'Offer',
             url: canonicalUrl,
@@ -182,14 +183,14 @@ function kantovaultGmcSeoPlugin(): Plugin {
           `<meta property="og:title" content="${escapeHtml(product.name)} — ${escapeHtml(STORE_CONFIG.storeName)}" />`,
           `<meta property="og:description" content="${escapeHtml(product.description)}" />`,
           `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-          `<meta property="og:image" content="${escapeHtml(fullImageUrl)}" />`,
+          `<meta property="og:image" content="${escapeHtml(feedImages[0])}" />`,
           `<meta property="product:price:amount" content="${product.priceNzd}.00" />`,
           `<meta property="product:price:currency" content="NZD" />`,
           `<script id="product-jsonld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`,
         ].join('\n    ');
 
         const pageHtml = injectHead(
-          `${product.name} (${product.pieces.toLocaleString('en-NZ')} pcs) — ${STORE_CONFIG.storeName}`,
+          `${product.name} — ${STORE_CONFIG.storeName}`,
           product.description,
           canonicalUrl,
           ogAndLd
@@ -205,12 +206,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — our building-block range, local NZ dispatch, packing standards, and customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — our building-block sets, giant plush teddy bears, local NZ dispatch, and customer care.`,
         },
         {
           slug: 'shipping-returns',
           title: `Shipping & Returns Policy — ${STORE_CONFIG.storeName}`,
-          description: `New Zealand courier rates (free over NZ$${STORE_CONFIG.shipping.freeThresholdNzd}), 1–3 business day delivery from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unopened building-block sets.`,
+          description: `New Zealand courier rates (free over NZ$${STORE_CONFIG.shipping.freeThresholdNzd}), 1–3 business day delivery from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused sealed toys.`,
         },
         {
           slug: 'privacy',
@@ -241,40 +242,83 @@ function kantovaultGmcSeoPlugin(): Plugin {
       }
 
       // 3. Google Merchant Center RSS 2.0 XML Product Feed (/merchant-feed.xml)
-      const feedItems = PRODUCTS.map((p) => {
+      const feedItems: string[] = [];
+      for (const p of PRODUCTS) {
         const shippingFee =
           p.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd
             ? '0.00'
             : STORE_CONFIG.shipping.flatRateNzd.toFixed(2);
-        return `    <item>
-      <g:id>${escapeXml(p.id)}</g:id>
-      <g:title>${escapeXml(`${p.name} (${p.pieces.toLocaleString('en-NZ')} Pieces, Ages ${p.age})`)}</g:title>
+
+        if (p.variants && p.variants.length > 0) {
+          for (const v of p.variants) {
+            const extraImgs = v.feedGallery
+              .slice(1)
+              .map(
+                (img) => `      <g:additional_image_link>${escapeXml(`${base}${img}`)}</g:additional_image_link>`
+              )
+              .join('\n');
+
+            feedItems.push(`    <item>
+      <g:id>${escapeXml(`${p.id}-${v.id}`)}</g:id>
+      <g:item_group_id>${escapeXml(p.id)}</g:item_group_id>
+      <g:title>${escapeXml(`${p.name} — ${v.name}`)}</g:title>
       <g:description>${escapeXml(p.description)}</g:description>
-      <g:link>${escapeXml(`${base}/product/${p.id}`)}</g:link>
-      <g:image_link>${escapeXml(`${base}${p.imageUrl}`)}</g:image_link>
+      <g:link>${escapeXml(`${base}/product/${p.id}?color=${v.id}`)}</g:link>
+      <g:image_link>${escapeXml(`${base}${v.feedGallery[0]}`)}</g:image_link>${extraImgs ? `\n${extraImgs}` : ''}
       <g:availability>in_stock</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
       <g:brand>KantoVault</g:brand>
-      <g:mpn>${escapeXml(p.sku)}</g:mpn>
+      <g:mpn>${escapeXml(v.sku)}</g:mpn>
+      <g:color>${escapeXml(v.name)}</g:color>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Toys &amp; Games &gt; Toys &gt; Building Toys</g:google_product_category>
+      <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
       <g:shipping>
         <g:country>NZ</g:country>
         <g:service>Tracked NZ Courier</g:service>
         <g:price>${shippingFee} NZD</g:price>
       </g:shipping>
-    </item>`;
-      }).join('\n');
+    </item>`);
+          }
+        } else {
+          const extraImgs = p.feedGallery
+            .slice(1)
+            .map(
+              (img) => `      <g:additional_image_link>${escapeXml(`${base}${img}`)}</g:additional_image_link>`
+            )
+            .join('\n');
+
+          feedItems.push(`    <item>
+      <g:id>${escapeXml(p.id)}</g:id>
+      <g:title>${escapeXml(p.name)}</g:title>
+      <g:description>${escapeXml(p.description)}</g:description>
+      <g:link>${escapeXml(`${base}/product/${p.id}`)}</g:link>
+      <g:image_link>${escapeXml(`${base}${p.feedGallery[0]}`)}</g:image_link>${extraImgs ? `\n${extraImgs}` : ''}
+      <g:availability>in_stock</g:availability>
+      <g:price>${p.priceNzd}.00 NZD</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>KantoVault</g:brand>
+      <g:mpn>${escapeXml(p.sku)}</g:mpn>${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
+      <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
+      <g:shipping>
+        <g:country>NZ</g:country>
+        <g:service>Tracked NZ Courier</g:service>
+        <g:price>${shippingFee} NZD</g:price>
+      </g:shipping>
+    </item>`);
+        }
+      }
 
       const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Building-block construction sets shipped nationwide in New Zealand from Auckland.</description>
-${feedItems}
+    <description>Educational building-block sets and giant plush teddy bears shipped nationwide in New Zealand from Auckland.</description>
+${feedItems.join('\n')}
   </channel>
 </rss>
 `;

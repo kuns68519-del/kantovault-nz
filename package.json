@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "KantoVault NZ — Building Block Construction Sets for New Zealand Builders",
+  "description": "KantoVault NZ — Educational Building Blocks & Giant Plush Toys for New Zealand",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
