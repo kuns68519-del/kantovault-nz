@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Check, Eye, Heart, Plus, ShieldCheck } from 'lucide-react';
-import { Product } from './types';
+import { Product, ProductVariant } from './types';
 import { formatNzd } from './products';
 
 interface ProductCardProps {
@@ -10,7 +10,7 @@ interface ProductCardProps {
   onNavigate: (path: string) => void;
   onToggleWatchlist: (id: string) => void;
   onInspect: (product: Product) => void;
-  onAddToCart: (product: Product, sourceEl: HTMLElement | null) => void;
+  onAddToCart: (product: Product, sourceEl: HTMLElement | null, variant?: ProductVariant) => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -24,9 +24,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLElement>(null);
   const imgWrapRef = useRef<HTMLDivElement>(null);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | undefined>(
+    product.variants?.[0]
+  );
   const [justAdded, setJustAdded] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
-  const [usingFallback, setUsingFallback] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -35,8 +37,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     const rect = el.getBoundingClientRect();
     const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-    el.style.setProperty('--ry', `${((px - 0.5) * 14).toFixed(2)}deg`);
-    el.style.setProperty('--rx', `${((0.5 - py) * 10).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 10).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - py) * 8).toFixed(2)}deg`);
     el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
     el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
   };
@@ -49,11 +51,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     el.style.setProperty('--ry', '0deg');
   };
 
-  const productHref = `/product/${product.id}`;
-  const isFeaturedBadge =
-    product.badge === 'Best Seller' ||
-    product.badge === 'Limited Run' ||
-    product.badge === 'Staff Pick';
+  const activeImageUrl = selectedVariant ? selectedVariant.imageUrl : product.imageUrl;
+  const productHref = selectedVariant
+    ? `/product/${product.id}?color=${selectedVariant.id}`
+    : `/product/${product.id}`;
+
+  const isFeaturedBadge = product.badge === '4 Colours' || product.badge === 'Gift Edition';
 
   const handleOpenProductPage = (e: React.MouseEvent) => {
     if (!e.metaKey && !e.ctrlKey) {
@@ -75,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded-md bg-[#F4F2EC] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#374151]">
-            {product.pieces.toLocaleString('en-NZ')} pcs
+            {product.specPill}
           </span>
           <span
             className={`rounded-md px-2 py-0.5 text-[10px] font-bold tracking-wide ${
@@ -105,39 +108,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <a
         href={productHref}
         onClick={handleOpenProductPage}
-        className="relative mx-4 mt-2 block aspect-square overflow-hidden rounded-xl border border-[#F5F3EE] bg-[#F4F1EA]"
+        className="relative mx-4 mt-2 block aspect-square overflow-hidden rounded-xl border border-[#F0EDE6] bg-white p-3"
       >
         <div ref={imgWrapRef} className="flex h-full w-full items-center justify-center">
           {!imgFailed ? (
-            <>
-              <img
-                src={product.imageUrl}
-                alt={product.name}
-                width={600}
-                height={600}
-                loading={index < 8 ? 'eager' : 'lazy'}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (!usingFallback && product.fallbackImageUrl !== product.imageUrl) {
-                    setUsingFallback(true);
-                    img.src = product.fallbackImageUrl;
-                  } else {
-                    setImgFailed(true);
-                  }
-                }}
-                className={
-                  usingFallback
-                    ? 'h-full w-full bg-white object-contain p-5 transition-transform duration-700 group-hover:scale-110'
-                    : 'h-full w-full object-cover transition-transform duration-700 group-hover:scale-110'
-                }
-              />
-              <span
-                aria-hidden="true"
-                className="holo-sheen pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-            </>
+            <img
+              src={activeImageUrl}
+              alt={selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name}
+              width={600}
+              height={600}
+              loading={index < 6 ? 'eager' : 'lazy'}
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            />
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-[#9B6D16]">
               <ShieldCheck className="h-10 w-10 opacity-70" />
@@ -157,7 +141,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#111318]/88 px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity duration-200 hover:bg-[#111318] group-hover:opacity-100"
         >
           <Eye className="h-3 w-3 text-[#E5B85B]" />
-          Inspect
+          Quick View
         </button>
       </a>
 
@@ -165,14 +149,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
         <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#9B6D16]">
           <span className="truncate">{product.setName}</span>
-          {product.stock === 1 ? (
-            <span className="inline-flex shrink-0 items-center gap-1 text-[#B91C1C]">
-              <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
-              Last one
-            </span>
-          ) : (
-            <span className="shrink-0 text-[#6B7280]">{product.stock} left</span>
-          )}
+          <span className="shrink-0 text-[#15803D]">In Stock</span>
         </div>
 
         <h3 className="mt-1 line-clamp-2 min-h-[2.6rem] text-sm font-semibold leading-snug text-[#111318] transition-colors group-hover:text-[#8F6311]">
@@ -184,6 +161,41 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <p className="mt-1 line-clamp-1 text-xs text-[#6B7280]">
           {product.category} • Ages {product.age}
         </p>
+
+        {/* Interactive Colour Swatches (for multi-colour products) */}
+        {product.variants && product.variants.length > 0 && (
+          <div
+            className="mt-2.5 flex items-center gap-1.5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {product.variants.map((variant) => {
+              const isSelected = selectedVariant?.id === variant.id;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  title={variant.name}
+                  aria-label={`Select ${variant.name}`}
+                  onClick={() => {
+                    setSelectedVariant(variant);
+                    setImgFailed(false);
+                  }}
+                  className={`h-5 w-5 rounded-full border transition-all ${
+                    isSelected
+                      ? 'scale-110 border-[#111318] ring-2 ring-[#C9922B]/60 ring-offset-1'
+                      : 'border-[#D1D5DB] hover:scale-105'
+                  }`}
+                  style={{ backgroundColor: variant.hex }}
+                />
+              );
+            })}
+            {selectedVariant && (
+              <span className="ml-1 truncate text-[11px] font-medium text-[#4B5563]">
+                {selectedVariant.name}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Bottom Pricing + CTA Row */}
         <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F3F1EC] pt-3.5">
@@ -199,7 +211,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              onAddToCart(product, imgWrapRef.current);
+              onAddToCart(product, imgWrapRef.current, selectedVariant);
               setJustAdded(true);
               window.setTimeout(() => setJustAdded(false), 1400);
             }}

@@ -46,13 +46,14 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#111318] sm:text-5xl lg:text-[54px]">
-            Build Something Remarkable.{' '}
-            <span className="italic text-[#9B6D16]">Brick Sets for Every Age.</span>
+            Creative Play &amp; Cuddles.{' '}
+            <span className="italic text-[#9B6D16]">Blocks &amp; Giant Plush Bears.</span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-            {PRODUCTS.length} building-block sets, from 5+ starter kits to 2,000+ piece display
-            models, shipped from Auckland.
+            Educational building-block sets for young builders alongside oversized 91–100 cm plush
+            teddy bears — priced in NZD (15% GST included) and shipped across New Zealand from
+            Auckland.
           </p>
 
           {/* Dual CTAs */}
@@ -62,29 +63,29 @@ export const Hero: React.FC<HeroProps> = ({
               onClick={onExploreAll}
               className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1F242D] active:scale-[0.99]"
             >
-              <span>Explore {PRODUCTS.length} Sets</span>
+              <span>Shop All {PRODUCTS.length} Products</span>
               <ArrowRight className="h-4 w-4 text-[#E5B85B]" />
             </button>
 
             <button
               type="button"
-              onClick={() => onFilterEra('Fantasy & Adventure')}
+              onClick={() => onFilterEra('Plush Teddy Bears')}
               className="inline-flex items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] transition-all hover:border-[#C9922B] hover:bg-[#FCFBF8]"
             >
               <Sparkles className="h-4 w-4 text-[#C9922B]" />
-              <span>Shop Fantasy &amp; Adventure</span>
+              <span>Shop Plush Teddy Bears</span>
             </button>
           </div>
 
           {/* 3 Concise Studio Metrics */}
           <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-[#E9E5DC] pt-6">
             <div>
-              <div className="font-mono text-2xl font-bold text-[#111318]">{PRODUCTS.length}</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Sets In Stock</div>
+              <div className="font-mono text-2xl font-bold text-[#111318]">NZ$39+</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Block Sets From</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-bold text-[#9B6D16]">NZ$29+</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Starter Sets From</div>
+              <div className="font-mono text-2xl font-bold text-[#9B6D16]">Up to 100cm</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Giant Plush Bears</div>
             </div>
             <div>
               <div className="font-mono text-2xl font-bold text-[#111318]">1–3 Day</div>
@@ -105,10 +106,10 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#E5B85B]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  FEATURED BUILD
+                  FEATURED TOY
                 </span>
                 <span className="font-mono text-xs font-medium text-[#6B7280]">
-                  {activeProduct.pieces.toLocaleString('en-NZ')} pcs • Ages {activeProduct.age}
+                  {activeProduct.specPill} • Ages {activeProduct.age}
                 </span>
               </div>
 
@@ -116,23 +117,16 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => onInspectProduct(activeProduct)}
-                className="shine-loop group relative mt-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-[#F0EDE6] bg-[#F4F1EA]"
+                className="group relative mt-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-[#F0EDE6] bg-white p-5"
               >
-                <div className="animate-float h-full w-full">
-                  <img
-                    key={activeProduct.id}
-                    src={activeProduct.imageUrl}
-                    alt={activeProduct.name}
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const img = e.currentTarget;
-                      if (img.src !== activeProduct.fallbackImageUrl) {
-                        img.src = activeProduct.fallbackImageUrl;
-                      }
-                    }}
-                    className="animate-fade-up h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+                <img
+                  key={activeProduct.id}
+                  src={activeProduct.imageUrl}
+                  alt={activeProduct.name}
+                  width={600}
+                  height={600}
+                  className="animate-fade-up h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#E5E0D5] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#111318] shadow-xs backdrop-blur-xs">
                   <CheckCircle2 className="h-3 w-3 text-[#16A34A]" />
                   In Stock in NZ
@@ -164,7 +158,7 @@ export const Hero: React.FC<HeroProps> = ({
                     onClick={() => onInspectProduct(activeProduct)}
                     className="rounded-full bg-[#C9922B] px-4 py-2 text-xs font-bold text-[#111318] transition-colors hover:bg-[#B88322]"
                   >
-                    Quick Inspect
+                    View Details
                   </button>
                 </div>
               </div>
@@ -182,9 +176,7 @@ export const Hero: React.FC<HeroProps> = ({
                         : 'border-[#ECEAE4] bg-[#FAFAF8] text-[#4B5563] hover:border-[#C9922B]/60'
                     }`}
                   >
-                    <div className="truncate font-mono text-[10px] opacity-75">
-                      {item.pieces.toLocaleString('en-NZ')} pcs
-                    </div>
+                    <div className="truncate font-mono text-[10px] opacity-75">{item.specPill}</div>
                     <div className="truncate text-[11px] font-semibold">{item.setName}</div>
                   </button>
                 ))}

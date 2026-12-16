@@ -8,8 +8,8 @@ interface CartDrawerProps {
   isOpen: boolean;
   items: CartItem[];
   onClose: () => void;
-  onUpdateQty: (productId: string, delta: number) => void;
-  onRemoveItem: (productId: string) => void;
+  onUpdateQty: (productId: string, delta: number, variantId?: string) => void;
+  onRemoveItem: (productId: string, variantId?: string) => void;
   onProceedToCheckout: () => void;
 }
 
@@ -68,7 +68,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div className="flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
             {subtotal === 0 ? (
-              <span>Free tracked NZ shipping on orders over NZ$100</span>
+              <span>Free tracked NZ shipping on orders over NZ${FREE_SHIPPING_THRESHOLD}</span>
             ) : remainingForFree === 0 ? (
               <span className="font-semibold text-[#15803D]">
                 Unlocked: Free Tracked NZ Courier
@@ -99,83 +99,93 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your Vault Bag is empty
               </h3>
               <p className="mt-1 max-w-xs text-xs text-[#6B7280]">
-                Explore our {PRODUCTS.length} building sets, from starter kits to collector displays.
+                Explore our {PRODUCTS.length} building-block sets and giant plush teddy bears.
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F242D]"
               >
-                Browse Brick Catalog
+                Browse Toy Catalogue
               </button>
             </div>
           ) : (
             <ul className="space-y-3">
-              {items.map(({ product, quantity }) => (
-                <li
-                  key={product.id}
-                  className="flex gap-3.5 rounded-2xl border border-[#ECEAE4] bg-white p-3.5"
-                >
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F3F1EC] bg-[#F4F1EA]">
-                    <img
-                      src={product.imageUrl}
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+              {items.map((item) => {
+                const { product, quantity, variantId, variantName, variantImageUrl } = item;
+                const key = `${product.id}:${variantId ?? 'default'}`;
+                const thumb = variantImageUrl ?? product.imageUrl;
 
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
-                          {product.setName} • {product.pieces.toLocaleString('en-NZ')} pcs
+                return (
+                  <li
+                    key={key}
+                    className="flex gap-3.5 rounded-2xl border border-[#ECEAE4] bg-white p-3.5"
+                  >
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F3F1EC] bg-white p-1.5">
+                      <img
+                        src={thumb}
+                        alt={variantName ? `${product.name} — ${variantName}` : product.name}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
+                            {product.setName} • {product.specPill}
+                          </div>
+                          <h4 className="line-clamp-2 text-xs font-semibold text-[#111318]">
+                            {product.name}
+                          </h4>
+                          {variantName && (
+                            <div className="mt-0.5 text-[11px] font-medium text-[#6B7280]">
+                              Colour: <span className="text-[#111318]">{variantName}</span>
+                            </div>
+                          )}
                         </div>
-                        <h4 className="line-clamp-2 text-xs font-semibold text-[#111318]">
-                          {product.name}
-                        </h4>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onRemoveItem(product.id)}
-                        aria-label={`Remove ${product.name}`}
-                        className="rounded p-1 text-[#9CA3AF] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-
-                    <div className="mt-auto flex items-center justify-between pt-2.5">
-                      <div className="inline-flex items-center rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-1.5 py-0.5">
                         <button
                           type="button"
-                          onClick={() => onUpdateQty(product.id, -1)}
-                          className="rounded-full p-1 text-[#4B5563] hover:text-[#111318]"
-                          aria-label="Decrease quantity"
+                          onClick={() => onRemoveItem(product.id, variantId)}
+                          aria-label={`Remove ${product.name}`}
+                          className="rounded p-1 text-[#9CA3AF] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                         >
-                          <Minus className="h-3 w-3" />
-                        </button>
-                        <span className="w-6 text-center font-mono text-xs font-semibold text-[#111318]">
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQty(product.id, 1)}
-                          disabled={quantity >= product.stock}
-                          className="rounded-full p-1 text-[#4B5563] hover:text-[#111318] disabled:opacity-40"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="h-3 w-3" />
+                          <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>
 
-                      <div className="font-mono text-sm font-bold text-[#111318]">
-                        {formatNzd(product.priceNzd * quantity)}
+                      <div className="mt-auto flex items-center justify-between pt-2.5">
+                        <div className="inline-flex items-center rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-1.5 py-0.5">
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQty(product.id, -1, variantId)}
+                            className="rounded-full p-1 text-[#4B5563] hover:text-[#111318]"
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus className="h-3 w-3" />
+                          </button>
+                          <span className="w-6 text-center font-mono text-xs font-semibold text-[#111318]">
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQty(product.id, 1, variantId)}
+                            disabled={quantity >= product.stock}
+                            className="rounded-full p-1 text-[#4B5563] hover:text-[#111318] disabled:opacity-40"
+                            aria-label="Increase quantity"
+                          >
+                            <Plus className="h-3 w-3" />
+                          </button>
+                        </div>
+
+                        <div className="font-mono text-sm font-bold text-[#111318]">
+                          {formatNzd(product.priceNzd * quantity)}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
@@ -221,7 +231,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
-              <span>30-Day Easy Returns on Unopened Sets</span>
+              <span>30-Day Easy Returns on Unused Sealed Items</span>
             </div>
           </div>
         )}

@@ -26,16 +26,16 @@ const PILLARS = [
 
 const FAQS = [
   {
-    q: 'Do your bricks work with other brick brands?',
-    a: 'Yes. Our sets use the standard stud size common across the hobby, so they combine smoothly with most bricks you already own.',
+    q: 'Are your large building blocks compatible with standard big blocks?',
+    a: 'Yes. Our large learning and bulk block sets are moulded to fit smoothly alongside standard big building blocks, while our 200-piece classic brick pack fits standard smaller bricks.',
   },
   {
-    q: 'What age are the sets for?',
-    a: 'Every set lists an age guide on its product card—ranging from 4+ bulk brick tubs and 5+ starter kits up to 16+ and 18+ collector display models.',
+    q: 'How big are your plush teddy bears and how are they packed?',
+    a: 'Our giant plush bears measure 91 cm (36") or 100 cm (39") tall. Each bear is hygienically sealed and packed carefully in a protective outer carton for tracked NZ delivery.',
   },
   {
-    q: 'How fast is delivery?',
-    a: 'Tracked courier delivery takes 1–3 business days nationwide across North and South Islands, and shipping is free on all orders over NZ$100.',
+    q: 'How fast is delivery across New Zealand?',
+    a: 'Tracked courier delivery takes 1–3 business days nationwide across North and South Islands, and shipping is free on all orders over NZ$100 (NZ$10 flat rate under NZ$100).',
   },
   {
     q: 'Are GST and duties included?',
@@ -65,11 +65,11 @@ export const TrustSection: React.FC = () => {
             The KantoVault Promise
           </div>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-            Built for Kiwi builders.
+            Curated toys for Kiwi families.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
-            Whether you&apos;re picking up a weekend starter kit or a 2,600-piece centerpiece, every
-            box ships locally from Auckland with clear pricing and zero guesswork.
+            Whether you&apos;re picking up an alphabet building-block case or a 100 cm giant plush
+            teddy bear, every order ships locally from Auckland with transparent NZD pricing.
           </p>
         </div>
 
@@ -131,11 +131,11 @@ export const TrustSection: React.FC = () => {
                   NEW SET DROPS
                 </span>
                 <h3 className="mt-4 font-serif text-2xl font-semibold">
-                  Be first to hear about new sets and restocks.
+                  Be first to hear about new arrivals and restocks.
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
-                  Get Auckland restock updates when popular modular buildings, space models, and bulk
-                  brick tubs arrive in stock.
+                  Get Auckland restock updates when popular building-block tubs and giant plush
+                  teddy bear colours arrive in stock.
                 </p>
               </div>
 

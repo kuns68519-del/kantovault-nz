@@ -25,7 +25,7 @@ export const STORE_CONFIG = {
   },
   returns: {
     windowDays: 30,
-    condition: 'Unopened and in original sealed retail packaging',
+    condition: 'Unused and in original sealed retail packaging',
     returnShippingResponsibility: 'Customer responsibility for change-of-mind returns; free for faulty or damaged items',
     restockingFeeNzd: 0,
     refundDays: '3–5 business days',

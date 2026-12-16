@@ -41,7 +41,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
   useEffect(() => {
     document.title = `${activeTab.title} — ${STORE_CONFIG.storeName}`;
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Building Block Sets for Builders of All Ages`;
+      document.title = `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`;
     };
   }, [activeTab.title]);
 
@@ -67,7 +67,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Brick Collection
+        Back to Toy Collection
       </a>
 
       {/* Page Switcher Tabs */}
@@ -103,7 +103,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <header>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                 <Award className="h-4 w-4" />
-                Auckland Brick Studio
+                Auckland Toy Studio
               </div>
               <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                 About {STORE_CONFIG.storeName}
@@ -117,16 +117,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <section className="space-y-3">
               <p>
                 <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an
-                independent New Zealand retailer dedicated to building-block construction sets for
-                builders of all ages — from colourful 4+ starter tubs and city vehicles to
-                multi-thousand-piece architectural landmarks, space craft, and fantasy display
-                models.
+                independent New Zealand toy and gift retailer specialising in educational
+                building-block sets for young builders and oversized 91–100 cm plush teddy bears.
               </p>
               <p>
                 Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
                 clear New Zealand Dollar (NZD) pricing inclusive of 15% GST, zero overseas customs
-                surprises, protective outer cartons, and pay-on-arrival delivery or studio pickup
-                options designed for Kiwi households.
+                surprises, protective cartons, and pay-on-arrival delivery or studio pickup options
+                designed for Kiwi households.
               </p>
             </section>
 
@@ -289,9 +287,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 2. 30-Day Change-of-Mind Returns &amp; Exchanges
               </h2>
               <p>
-                You may return any unopened building-block set by mail within{' '}
+                You may return any unused toy or building-block set by mail within{' '}
                 <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery for a full
-                refund or exchange, provided the retail box remains{' '}
+                refund or exchange, provided the item remains{' '}
                 {STORE_CONFIG.returns.condition.toLowerCase()}. There is <strong>NZ$0</strong>{' '}
                 restocking fee. For change-of-mind returns, return courier postage is the
                 customer&apos;s responsibility.
@@ -473,12 +471,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Age Guides &amp; Small Parts Safety
+                3. Age Guides &amp; Toy Safety
               </h2>
               <p>
                 Building-block sets contain small parts and are not suitable for children under 3
-                years old. Please observe the recommended age range printed on each product listing
-                (4+ through 18+).
+                years old. Please observe the recommended age range (3+) printed on each product
+                listing and inspect plush toys regularly during play.
               </p>
             </section>
 
@@ -502,7 +500,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                   <MapPin className="h-4 w-4" />
-                  Auckland Brick Studio
+                  Auckland Toy Studio
                 </div>
                 <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                   Contact Us

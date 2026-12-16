@@ -37,8 +37,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
               </span>
             </div>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#9CA3AF]">
-              Aotearoa&apos;s online store for building-block sets — starter kits, vehicles,
-              architecture and collector display models.
+              Aotearoa&apos;s online store for educational building-block sets and oversized plush
+              teddy bears — shipped nationwide from Auckland.
             </p>
             <div className="mt-4 space-y-1.5 text-xs text-[#D1D5DB]">
               <div className="flex items-start gap-2 text-[#E5B85B]">

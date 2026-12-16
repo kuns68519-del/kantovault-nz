@@ -237,15 +237,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               {/* Line Items */}
               <ul className="mt-4 space-y-2 border-b border-[#F3F1EC] pb-4">
-                {confirmation.items.map(({ product, quantity }) => (
-                  <li key={product.id} className="flex items-center justify-between gap-3 text-[#374151]">
+                {confirmation.items.map((item) => (
+                  <li
+                    key={`${item.product.id}:${item.variantId ?? 'default'}`}
+                    className="flex items-center justify-between gap-3 text-[#374151]"
+                  >
                     <span>
-                      <strong className="font-mono text-[#111318]">{quantity}×</strong>{' '}
-                      {product.name}{' '}
-                      <span className="font-mono text-[11px] text-[#6B7280]">({product.sku})</span>
+                      <strong className="font-mono text-[#111318]">{item.quantity}×</strong>{' '}
+                      {item.product.name}
+                      {item.variantName ? ` — ${item.variantName}` : ''}{' '}
+                      <span className="font-mono text-[11px] text-[#6B7280]">
+                        ({item.variantSku ?? item.product.sku})
+                      </span>
                     </span>
                     <span className="shrink-0 font-mono font-semibold text-[#111318]">
-                      {formatNzd(product.priceNzd * quantity)}
+                      {formatNzd(item.product.priceNzd * item.quantity)}
                     </span>
                   </li>
                 ))}
@@ -623,30 +629,34 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="sticky top-4 rounded-2xl border border-[#ECEAE4] bg-white p-5 shadow-2xs">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#111318]">
                     Order Summary ({items.reduce((s, i) => s + i.quantity, 0)}{' '}
-                    {items.reduce((s, i) => s + i.quantity, 0) === 1 ? 'set' : 'sets'})
+                    {items.reduce((s, i) => s + i.quantity, 0) === 1 ? 'item' : 'items'})
                   </h3>
                   <ul className="mt-3 max-h-56 space-y-2.5 overflow-y-auto pr-1">
-                    {items.map(({ product, quantity }) => (
-                      <li key={product.id} className="flex items-center justify-between gap-2.5 text-xs">
+                    {items.map((item) => (
+                      <li
+                        key={`${item.product.id}:${item.variantId ?? 'default'}`}
+                        className="flex items-center justify-between gap-2.5 text-xs"
+                      >
                         <div className="flex min-w-0 items-center gap-2.5">
                           <img
-                            src={product.imageUrl}
-                            alt={product.name}
+                            src={item.variantImageUrl ?? item.product.imageUrl}
+                            alt={item.product.name}
                             width={40}
                             height={40}
-                            className="h-10 w-10 shrink-0 rounded-lg border border-[#ECEAE4] object-cover"
+                            className="h-10 w-10 shrink-0 rounded-lg border border-[#ECEAE4] bg-white object-contain p-0.5"
                           />
                           <div className="min-w-0">
                             <div className="truncate font-semibold text-[#111318]">
-                              {product.name}
+                              {item.product.name}
                             </div>
                             <div className="font-mono text-[10px] text-[#6B7280]">
-                              Qty {quantity} × {formatNzd(product.priceNzd)}
+                              {item.variantName ? `${item.variantName} • ` : ''}Qty {item.quantity} ×{' '}
+                              {formatNzd(item.product.priceNzd)}
                             </div>
                           </div>
                         </div>
                         <span className="shrink-0 font-mono font-semibold text-[#111318]">
-                          {formatNzd(product.priceNzd * quantity)}
+                          {formatNzd(item.product.priceNzd * item.quantity)}
                         </span>
                       </li>
                     ))}

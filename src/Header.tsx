@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5 text-[#E5B85B]">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Aotearoa&apos;s Building Block Store
+            Aotearoa&apos;s Toy &amp; Gift Store
           </span>
           <span className="hidden text-[#5B5F6B] sm:inline">•</span>
           <span>Free NZ Shipping Over NZ$100</span>
@@ -81,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280] sm:block">
-              Auckland Brick Studio
+              Auckland Toy Studio
             </span>
           </div>
         </a>
@@ -97,17 +97,17 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => goHomeAndScroll('City & Vehicles')}
+            onClick={() => goHomeAndScroll('Building Blocks')}
             className="transition-colors hover:text-[#111318]"
           >
-            City &amp; Vehicles
+            Building Blocks
           </button>
           <button
             type="button"
-            onClick={() => goHomeAndScroll('Architecture & Landmarks')}
+            onClick={() => goHomeAndScroll('Plush Teddy Bears')}
             className="transition-colors hover:text-[#111318]"
           >
-            Architecture
+            Plush Bears
           </button>
           <a
             href="/about"

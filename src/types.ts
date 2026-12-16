@@ -1,15 +1,27 @@
-export type Era =
-  | 'City & Vehicles'
-  | 'Architecture & Landmarks'
-  | 'Space & Science'
-  | 'Fantasy & Adventure';
+export type Era = 'Building Blocks' | 'Plush Teddy Bears';
 
 export type ProductCategory =
-  | 'Starter Set'
-  | 'Vehicle Set'
-  | 'Building Set'
-  | 'Collector Display Set'
-  | 'Bulk Brick Pack';
+  | 'Classic Bricks'
+  | 'Educational Blocks'
+  | 'Large Blocks'
+  | 'Bulk Brick Pack'
+  | 'Giant Plush'
+  | 'Gift Edition Plush';
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
+export interface ProductVariant {
+  id: string;
+  name: string;
+  hex: string;
+  sku: string;
+  imageUrl: string;
+  gallery: string[];
+  feedGallery: string[];
+}
 
 export interface Product {
   id: string;
@@ -17,25 +29,34 @@ export interface Product {
   code: number;
   name: string;
   setName: string;
-  pieces: number;
+  specPill: string;
   age: string;
   era: Era;
   category: ProductCategory;
+  googleCategory: string;
   priceNzd: number;
   badge: string;
   shortSpec: string;
   description: string;
   contents: string[];
+  specs: ProductSpec[];
   condition: string;
   stock: number;
   demandScore: number;
   imageUrl: string;
-  fallbackImageUrl: string;
+  gallery: string[];
+  feedGallery: string[];
+  color?: string;
+  variants?: ProductVariant[];
 }
 
 export interface CartItem {
   product: Product;
   quantity: number;
+  variantId?: string;
+  variantName?: string;
+  variantSku?: string;
+  variantImageUrl?: string;
 }
 
 export interface OrderSummary {

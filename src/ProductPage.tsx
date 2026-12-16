@@ -12,22 +12,29 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react';
-import { Era, Product } from './types';
+import { Era, Product, ProductVariant } from './types';
 import { PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
 interface ProductPageProps {
   product: Product;
+  initialColorId?: string;
   isWatched: boolean;
   onNavigate: (path: string) => void;
   onSelectEra: (era: Era) => void;
   onToggleWatchlist: (id: string) => void;
-  onAddToCart: (product: Product, quantity: number, sourceEl: HTMLElement | null) => void;
-  onBuyNow: (product: Product, quantity: number) => void;
+  onAddToCart: (
+    product: Product,
+    quantity: number,
+    sourceEl: HTMLElement | null,
+    variant?: ProductVariant
+  ) => void;
+  onBuyNow: (product: Product, quantity: number, variant?: ProductVariant) => void;
 }
 
 export const ProductPage: React.FC<ProductPageProps> = ({
   product,
+  initialColorId,
   isWatched,
   onNavigate,
   onSelectEra,
@@ -36,31 +43,53 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   onBuyNow,
 }) => {
   const imgWrapRef = useRef<HTMLDivElement>(null);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | undefined>(() => {
+    if (!product.variants?.length) return undefined;
+    return product.variants.find((v) => v.id === initialColorId) ?? product.variants[0];
+  });
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
+  const activeGallery = selectedVariant ? selectedVariant.gallery : product.gallery;
+  const activeImage = activeGallery[activeImgIdx] ?? (selectedVariant ? selectedVariant.imageUrl : product.imageUrl);
+  const activeSku = selectedVariant ? selectedVariant.sku : product.sku;
+
   const relatedProducts = useMemo(
     () =>
-      PRODUCTS.filter((p) => p.era === product.era && p.id !== product.id)
-        .sort((a, b) => b.demandScore - a.demandScore)
+      PRODUCTS.filter((p) => p.id !== product.id)
+        .sort((a, b) => {
+          const sameEraDiff = Number(b.era === product.era) - Number(a.era === product.era);
+          return sameEraDiff !== 0 ? sameEraDiff : b.demandScore - a.demandScore;
+        })
         .slice(0, 4),
     [product.era, product.id]
   );
 
   useEffect(() => {
+    const matched = product.variants?.length
+      ? product.variants.find((v) => v.id === initialColorId) ?? product.variants[0]
+      : undefined;
+    setSelectedVariant(matched);
+    setActiveImgIdx(0);
     setQuantity(1);
     setJustAdded(false);
-  }, [product.id]);
+  }, [product.id, initialColorId, product.variants]);
 
   useEffect(() => {
-    const canonicalUrl = `${STORE_CONFIG.domain}/product/${product.id}`;
-    const fullImageUrl = `${STORE_CONFIG.domain}${product.imageUrl}`;
+    const canonicalUrl = selectedVariant
+      ? `${STORE_CONFIG.domain}/product/${product.id}?color=${selectedVariant.id}`
+      : `${STORE_CONFIG.domain}/product/${product.id}`;
+    const feedImages = (selectedVariant ? selectedVariant.feedGallery : product.feedGallery).map(
+      (img) => `${STORE_CONFIG.domain}${img}`
+    );
     const shippingRate =
       product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd
         ? '0.00'
         : STORE_CONFIG.shipping.flatRateNzd.toFixed(2);
 
-    document.title = `${product.name} (${product.pieces.toLocaleString('en-NZ')} pcs) — ${STORE_CONFIG.storeName}`;
+    const displayName = selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name;
+    document.title = `${displayName} — ${STORE_CONFIG.storeName}`;
 
     let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalEl) {
@@ -81,16 +110,17 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: product.name,
-      sku: product.sku,
-      mpn: product.sku,
-      image: [fullImageUrl],
+      name: displayName,
+      sku: activeSku,
+      mpn: activeSku,
+      color: selectedVariant ? selectedVariant.name : product.color,
+      image: feedImages,
       description: product.description,
       brand: {
         '@type': 'Brand',
         name: 'KantoVault',
       },
-      category: `Toys & Games > Toys > Building Toys > ${product.category}`,
+      category: product.googleCategory,
       offers: {
         '@type': 'Offer',
         url: canonicalUrl,
@@ -144,11 +174,18 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     jsonLdEl.textContent = JSON.stringify(schema);
 
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Building Block Sets for Builders of All Ages`;
+      document.title = `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`;
       const existingScript = document.getElementById('product-jsonld');
       if (existingScript) existingScript.remove();
     };
-  }, [product]);
+  }, [product, selectedVariant, activeSku]);
+
+  const handleSelectVariant = (variant: ProductVariant) => {
+    setSelectedVariant(variant);
+    setActiveImgIdx(0);
+    const nextUrl = `/product/${product.id}?color=${variant.id}`;
+    window.history.replaceState({}, '', nextUrl);
+  };
 
   const qualifiesForFreeShipping = product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd;
 
@@ -180,31 +217,65 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           {product.era}
         </button>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-[#111318]">{product.name}</span>
+        <span className="font-semibold text-[#111318]">
+          {selectedVariant ? `${product.name} (${selectedVariant.name})` : product.name}
+        </span>
       </nav>
 
       {/* Main 2-Column Product Showcase */}
       <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left: Product Image & Assurance Cards */}
+        {/* Left: Product Image Gallery & Assurance Cards */}
         <div className="lg:col-span-6">
           <div
-            key={product.id}
+            key={`${product.id}-${activeImage}`}
             ref={imgWrapRef}
-            className="shine-once flex aspect-square items-center justify-center overflow-hidden rounded-3xl border border-[#ECEAE4] bg-[#F4F1EA] shadow-xs"
+            className="flex aspect-square items-center justify-center overflow-hidden rounded-3xl border border-[#ECEAE4] bg-white p-5 shadow-xs"
           >
             <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="h-full w-full object-cover"
+              src={activeImage}
+              alt={selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name}
+              width={800}
+              height={800}
+              className="h-full w-full object-contain"
             />
           </div>
+
+          {/* Thumbnail Strip */}
+          {activeGallery.length > 1 && (
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              {activeGallery.map((img, i) => {
+                const isActive = i === activeImgIdx;
+                return (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setActiveImgIdx(i)}
+                    aria-label={`View photo ${i + 1}`}
+                    className={`h-20 w-20 overflow-hidden rounded-xl border-2 bg-white p-1.5 transition-all ${
+                      isActive
+                        ? 'border-[#111318] ring-2 ring-[#C9922B]/50'
+                        : 'border-[#ECEAE4] hover:border-[#C9922B]'
+                    }`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} view ${i + 1}`}
+                      width={80}
+                      height={80}
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#E5DEC9] bg-[#F7F3E7] px-4 py-3 text-xs">
             <span className="inline-flex items-center gap-2 font-semibold text-[#7A5410]">
               <ShieldCheck className="h-4 w-4 text-[#C9922B]" />
               {product.condition}
             </span>
-            <span className="font-mono font-semibold text-[#4B5563]">SKU: {product.sku}</span>
+            <span className="font-mono font-semibold text-[#4B5563]">SKU: {activeSku}</span>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -216,7 +287,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <RefreshCw className="h-4 w-4 text-[#C9922B]" />
               <div className="mt-2 font-semibold text-[#111318]">30-Day Returns</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unopened sets</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused sealed items</div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
@@ -226,7 +297,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           </div>
         </div>
 
-        {/* Right: Product Info, Pricing, Actions & Specs */}
+        {/* Right: Product Info, Colour Selector, Pricing, Actions & Specs */}
         <div className="flex flex-col lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold text-[#E5B85B]">
@@ -265,6 +336,41 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             )}
           </div>
 
+          {/* Colour Swatch Selector */}
+          {product.variants && product.variants.length > 0 && selectedVariant && (
+            <div className="mt-5 rounded-2xl border border-[#ECEAE4] bg-white p-4">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold uppercase tracking-wider text-[#6B7280]">
+                  Choose Colour
+                </span>
+                <span className="font-semibold text-[#111318]">{selectedVariant.name}</span>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {product.variants.map((variant) => {
+                  const isActive = variant.id === selectedVariant.id;
+                  return (
+                    <button
+                      key={variant.id}
+                      type="button"
+                      onClick={() => handleSelectVariant(variant)}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all ${
+                        isActive
+                          ? 'border-[#111318] bg-[#111318] text-white shadow-xs'
+                          : 'border-[#E5E0D5] bg-[#FAFAF8] text-[#374151] hover:border-[#C9922B]'
+                      }`}
+                    >
+                      <span
+                        className="h-4 w-4 rounded-full border border-black/15"
+                        style={{ backgroundColor: variant.hex }}
+                      />
+                      <span>{variant.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <p className="mt-5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
             {product.description}
           </p>
@@ -296,7 +402,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <button
               type="button"
               onClick={() => {
-                onAddToCart(product, quantity, imgWrapRef.current);
+                onAddToCart(product, quantity, imgWrapRef.current, selectedVariant);
                 setJustAdded(true);
                 window.setTimeout(() => setJustAdded(false), 1400);
               }}
@@ -318,7 +424,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
             <button
               type="button"
-              onClick={() => onBuyNow(product, quantity)}
+              onClick={() => onBuyNow(product, quantity, selectedVariant)}
               className="rounded-full border border-[#111318] bg-white px-5 py-3.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
             >
               Buy Now
@@ -338,11 +444,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             </button>
           </div>
 
-          {/* What's Inside the Box */}
+          {/* What's Included */}
           <div className="mt-6">
             <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111318]">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-              What&apos;s Inside the Box
+              What&apos;s Included
             </h2>
             <ul className="mt-3 space-y-2">
               {product.contents.map((line) => (
@@ -354,25 +460,18 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             </ul>
           </div>
 
-          {/* Technical Specifications Table */}
+          {/* Product Specifications Table */}
           <div className="mt-6 overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white">
             <div className="border-b border-[#F0EDE6] bg-[#FAF8F3] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#111318]">
-              Technical Specifications
+              Product Specifications
             </div>
             <dl className="divide-y divide-[#F3F1EC] text-xs">
-              {[
-                ['SKU / MPN', product.sku],
-                ['Brand', 'KantoVault'],
-                ['Series', product.setName],
-                ['Piece Count', `${product.pieces.toLocaleString('en-NZ')} pieces`],
-                ['Recommended Age', `Ages ${product.age}`],
-                ['Collection', product.era],
-                ['Format', product.category],
-                ['Condition', 'New (Sealed Retail Packaging)'],
-              ].map(([label, val]) => (
-                <div key={label} className="flex items-center justify-between px-4 py-2.5">
-                  <dt className="text-[#6B7280]">{label}</dt>
-                  <dd className="font-medium text-[#111318]">{val}</dd>
+              {product.specs.map((spec) => (
+                <div key={spec.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
+                  <dt className="text-[#6B7280]">{spec.label}</dt>
+                  <dd className="text-right font-medium text-[#111318]">
+                    {spec.label === 'SKU / MPN' ? activeSku : spec.value}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -383,9 +482,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="font-semibold text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
-              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unopened sets can be
-              returned by mail within {STORE_CONFIG.returns.windowDays} days for a full refund
-              (customer covers change-of-mind return postage; NZ$0 restocking fee).{' '}
+              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unused sealed items
+              can be returned by mail within {STORE_CONFIG.returns.windowDays} days for a full
+              refund (customer covers change-of-mind return postage; NZ$0 restocking fee).{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {
@@ -404,16 +503,16 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         </div>
       </div>
 
-      {/* Related Building Sets */}
+      {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className="mt-16 border-t border-[#ECEAE4] pt-12">
           <div className="flex items-center justify-between">
             <div>
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#9B6D16]">
-                More in {product.era}
+                More From KantoVault NZ
               </span>
               <h2 className="mt-1 font-serif text-2xl font-semibold text-[#111318]">
-                Related Building Sets
+                You May Also Like
               </h2>
             </div>
             <a
@@ -427,7 +526,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to All Sets
+              Back to All Toys
             </a>
           </div>
 
@@ -444,21 +543,23 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 }}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#C9922B]/60 hover:shadow-md"
               >
-                <div className="aspect-square overflow-hidden rounded-xl bg-[#F4F1EA]">
+                <div className="aspect-square overflow-hidden rounded-xl border border-[#F3F1EC] bg-white p-3">
                   <img
                     src={rel.imageUrl}
                     alt={rel.name}
+                    width={400}
+                    height={400}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
-                  {rel.pieces.toLocaleString('en-NZ')} pcs • Ages {rel.age}
+                  {rel.specPill} • Ages {rel.age}
                 </div>
-                <div className="mt-1 line-clamp-1 text-sm font-semibold text-[#111318] group-hover:text-[#8F6311]">
+                <div className="mt-1 line-clamp-2 text-sm font-semibold text-[#111318] group-hover:text-[#8F6311]">
                   {rel.name}
                 </div>
-                <div className="mt-2 font-mono text-base font-bold text-[#111318]">
+                <div className="mt-auto pt-2 font-mono text-base font-bold text-[#111318]">
                   {formatNzd(rel.priceNzd)}
                 </div>
               </a>

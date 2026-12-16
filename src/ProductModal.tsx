@@ -9,7 +9,7 @@ import {
   Truck,
   X,
 } from 'lucide-react';
-import { Product } from './types';
+import { Product, ProductVariant } from './types';
 import { formatNzd } from './products';
 
 interface ProductModalProps {
@@ -18,7 +18,12 @@ interface ProductModalProps {
   onClose: () => void;
   onNavigate: (path: string) => void;
   onToggleWatchlist: (id: string) => void;
-  onAddToCart: (product: Product, quantity: number, sourceEl: HTMLElement | null) => void;
+  onAddToCart: (
+    product: Product,
+    quantity: number,
+    sourceEl: HTMLElement | null,
+    variant?: ProductVariant
+  ) => void;
 }
 
 export const ProductModal: React.FC<ProductModalProps> = ({
@@ -30,11 +35,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   onAddToCart,
 }) => {
   const imgWrapRef = useRef<HTMLDivElement>(null);
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | undefined>(undefined);
+  const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
+    setSelectedVariant(product?.variants?.[0]);
+    setActiveImgIdx(0);
     setQuantity(1);
-  }, [product?.id]);
+  }, [product]);
 
   useEffect(() => {
     if (!product) return;
@@ -46,6 +55,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   }, [product, onClose]);
 
   if (!product) return null;
+
+  const activeGallery = selectedVariant ? selectedVariant.gallery : product.gallery;
+  const activeImage = activeGallery[activeImgIdx] ?? (selectedVariant ? selectedVariant.imageUrl : product.imageUrl);
+  const activeSku = selectedVariant ? selectedVariant.sku : product.sku;
+  const productUrl = selectedVariant
+    ? `/product/${product.id}?color=${selectedVariant.id}`
+    : `/product/${product.id}`;
 
   return (
     <div
@@ -72,49 +88,64 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           {/* Left Studio Gallery */}
           <div className="lg:col-span-5">
             <div
-              key={product.id}
+              key={`${product.id}-${activeImage}`}
               ref={imgWrapRef}
-              className="shine-once flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-[#ECEAE4] bg-[#F4F1EA]"
+              className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white p-4"
             >
               <img
-                src={product.imageUrl}
-                alt={product.name}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (img.src !== product.fallbackImageUrl) {
-                    img.src = product.fallbackImageUrl;
-                  }
-                }}
-                className="animate-float h-full w-full object-cover"
+                src={activeImage}
+                alt={selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name}
+                width={600}
+                height={600}
+                className="h-full w-full object-contain"
               />
             </div>
 
-            {/* Sealed Box Ribbon */}
+            {/* Thumbnails */}
+            {activeGallery.length > 1 && (
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {activeGallery.map((img, i) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setActiveImgIdx(i)}
+                    className={`h-14 w-14 overflow-hidden rounded-lg border-2 bg-white p-1 transition-all ${
+                      i === activeImgIdx
+                        ? 'border-[#111318] ring-1 ring-[#C9922B]'
+                        : 'border-[#ECEAE4] hover:border-[#C9922B]'
+                    }`}
+                  >
+                    <img src={img} alt="" className="h-full w-full object-contain" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Condition Ribbon */}
             <div className="mt-3 flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-[#F7F3E7] px-3.5 py-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#7A5410]">
                 <ShieldCheck className="h-4 w-4 text-[#C9922B]" />
-                Brand New • Sealed Box
+                {product.condition}
               </span>
               <a
-                href={`/product/${product.id}`}
+                href={productUrl}
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey) {
                     e.preventDefault();
                     onClose();
-                    onNavigate(`/product/${product.id}`);
+                    onNavigate(productUrl);
                   }
                 }}
                 className="font-mono text-[11px] font-semibold text-[#9B6D16] underline hover:text-[#111318]"
               >
-                {product.sku} • Full Page
+                {activeSku} • Full Page
               </a>
             </div>
           </div>
 
           {/* Right Inspection Details */}
           <div className="flex flex-col lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 pr-8">
               <span className="rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold text-[#E5B85B]">
                 {product.era}
               </span>
@@ -139,35 +170,48 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </span>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#4B5563]">{product.description}</p>
-
-            {/* Metadata Grid */}
-            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#ECEAE4] bg-white p-4 text-xs sm:grid-cols-4">
-              <div>
-                <div className="text-[#6B7280]">Series</div>
-                <div className="mt-0.5 font-semibold text-[#111318]">{product.setName}</div>
-              </div>
-              <div>
-                <div className="text-[#6B7280]">Pieces</div>
-                <div className="mt-0.5 font-mono font-semibold text-[#111318]">
-                  {product.pieces.toLocaleString('en-NZ')}
+            {/* Colour Swatches */}
+            {product.variants && product.variants.length > 0 && selectedVariant && (
+              <div className="mt-4">
+                <div className="text-xs font-semibold text-[#4B5563]">
+                  Colour: <strong className="text-[#111318]">{selectedVariant.name}</strong>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {product.variants.map((variant) => {
+                    const isActive = variant.id === selectedVariant.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedVariant(variant);
+                          setActiveImgIdx(0);
+                        }}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                          isActive
+                            ? 'border-[#111318] bg-[#111318] text-white'
+                            : 'border-[#E5E0D5] bg-white text-[#374151] hover:border-[#C9922B]'
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: variant.hex }}
+                        />
+                        <span>{variant.name}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-              <div>
-                <div className="text-[#6B7280]">Ages</div>
-                <div className="mt-0.5 font-mono font-semibold text-[#111318]">{product.age}</div>
-              </div>
-              <div>
-                <div className="text-[#6B7280]">Type</div>
-                <div className="mt-0.5 font-semibold text-[#111318]">{product.category}</div>
-              </div>
-            </div>
+            )}
 
-            {/* What's Inside */}
+            <p className="mt-4 text-sm leading-relaxed text-[#4B5563]">{product.description}</p>
+
+            {/* What's Included */}
             <div className="mt-5">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111318]">
                 <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-                What&apos;s Inside
+                What&apos;s Included
               </div>
               <ul className="mt-2.5 space-y-1.5">
                 {product.contents.map((line) => (
@@ -215,7 +259,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onAddToCart(product, quantity, imgWrapRef.current);
+                  onAddToCart(product, quantity, imgWrapRef.current, selectedVariant);
                   onClose();
                 }}
                 className="flex-1 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#C9922B] hover:text-[#111318]"

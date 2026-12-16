@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Filter, Heart, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { CATEGORIES, ERAS, PRODUCTS, formatNzd } from './products';
-import { CartItem, Era, OrderSummary, Product, ProductCategory } from './types';
+import { CartItem, Era, OrderSummary, Product, ProductCategory, ProductVariant } from './types';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { ProductCard } from './ProductCard';
@@ -13,22 +13,24 @@ import { CheckoutModal } from './CheckoutModal';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
 
-type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'pieces-desc' | 'pieces-asc';
-type PriceTier = 'all' | 'under-60' | '60-150' | 'over-150';
+type SortOption = 'featured' | 'price-desc' | 'price-asc';
+type PriceTier = 'all' | 'under-60' | '60-99' | '100-plus';
 
-const CART_STORAGE_KEY = 'kantovault_nz_cart_v2';
-const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v2';
+const CART_STORAGE_KEY = 'kantovault_nz_cart_v3';
+const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v3';
 
 const POLICY_SLUGS: PolicySlug[] = ['/about', '/shipping-returns', '/privacy', '/terms', '/contact'];
 
-function normalizePath(raw: string): string {
-  const clean = raw.replace(/\/+$/, '');
-  return clean === '' ? '/' : clean;
+function splitLocation(raw: string): { path: string; color?: string } {
+  const [pathnamePart, searchPart] = raw.split('?');
+  const cleanPath = pathnamePart.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(searchPart ?? '');
+  return { path: cleanPath, color: params.get('color') ?? undefined };
 }
 
 export function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    normalizePath(window.location.pathname)
+  const [loc, setLoc] = useState<{ path: string; color?: string }>(() =>
+    splitLocation(`${window.location.pathname}${window.location.search}`)
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedEra, setSelectedEra] = useState<Era | 'All'>('All');
@@ -44,17 +46,19 @@ export function App() {
   const [cartPulse, setCartPulse] = useState(0);
 
   const navigate = useCallback((to: string) => {
-    const target = normalizePath(to);
-    if (normalizePath(window.location.pathname) !== target) {
-      window.history.pushState({}, '', target);
+    const parsed = splitLocation(to);
+    const fullTarget = parsed.color ? `${parsed.path}?color=${parsed.color}` : parsed.path;
+    const currentFull = `${window.location.pathname.replace(/\/+$/, '') || '/'}${window.location.search}`;
+    if (currentFull !== fullTarget) {
+      window.history.pushState({}, '', fullTarget);
     }
-    setCurrentPath(target);
+    setLoc(parsed);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      setLoc(splitLocation(`${window.location.pathname}${window.location.search}`));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -64,11 +68,23 @@ export function App() {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (!saved) return [];
-      const parsed: { id: string; quantity: number }[] = JSON.parse(saved);
+      const parsed: { id: string; variantId?: string; quantity: number }[] = JSON.parse(saved);
       return parsed
         .map((entry) => {
           const prod = PRODUCTS.find((p) => p.id === entry.id);
-          return prod ? { product: prod, quantity: Math.min(prod.stock, entry.quantity) } : null;
+          if (!prod) return null;
+          const variant = entry.variantId
+            ? prod.variants?.find((v) => v.id === entry.variantId)
+            : prod.variants?.[0];
+          const cartItem: CartItem = {
+            product: prod,
+            quantity: Math.min(prod.stock, entry.quantity),
+            variantId: variant?.id,
+            variantName: variant?.name,
+            variantSku: variant?.sku,
+            variantImageUrl: variant?.imageUrl,
+          };
+          return cartItem;
         })
         .filter((x): x is CartItem => x !== null);
     } catch {
@@ -89,7 +105,9 @@ export function App() {
     try {
       localStorage.setItem(
         CART_STORAGE_KEY,
-        JSON.stringify(cart.map((c) => ({ id: c.product.id, quantity: c.quantity })))
+        JSON.stringify(
+          cart.map((c) => ({ id: c.product.id, variantId: c.variantId, quantity: c.quantity }))
+        )
       );
     } catch {
       // ignore storage quota errors
@@ -111,7 +129,7 @@ export function App() {
   }, [toastMessage]);
 
   const featuredProducts = useMemo(() => {
-    const spotlightCodes = [1028, 1019, 1004];
+    const spotlightCodes = [201, 102, 202];
     return spotlightCodes
       .map((code) => PRODUCTS.find((p) => p.code === code))
       .filter((p): p is Product => Boolean(p));
@@ -133,11 +151,12 @@ export function App() {
       if (showWatchlistOnly && !watchlist.includes(p.id)) return false;
 
       if (priceTier === 'under-60' && p.priceNzd >= 60) return false;
-      if (priceTier === '60-150' && (p.priceNzd < 60 || p.priceNzd > 150)) return false;
-      if (priceTier === 'over-150' && p.priceNzd <= 150) return false;
+      if (priceTier === '60-99' && (p.priceNzd < 60 || p.priceNzd >= 100)) return false;
+      if (priceTier === '100-plus' && p.priceNzd < 100) return false;
 
       if (q) {
-        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.pieces} ${p.pieces} pcs ages ${p.age} ${p.sku} ${p.badge}`.toLowerCase();
+        const variantNames = p.variants?.map((v) => v.name).join(' ') ?? '';
+        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantNames} ages ${p.age} ${p.sku} ${p.badge}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -146,8 +165,6 @@ export function App() {
     return [...list].sort((a, b) => {
       if (sortBy === 'price-desc') return b.priceNzd - a.priceNzd;
       if (sortBy === 'price-asc') return a.priceNzd - b.priceNzd;
-      if (sortBy === 'pieces-desc') return b.pieces - a.pieces || b.priceNzd - a.priceNzd;
-      if (sortBy === 'pieces-asc') return a.pieces - b.pieces || a.priceNzd - b.priceNzd;
       return b.demandScore - a.demandScore || b.priceNzd - a.priceNzd;
     });
   }, [searchQuery, selectedEra, selectedCategory, priceTier, sortBy, showWatchlistOnly, watchlist]);
@@ -177,7 +194,8 @@ export function App() {
     ghost.style.top = `${srcRect.top}px`;
     ghost.style.width = `${srcRect.width}px`;
     ghost.style.height = `${srcRect.height}px`;
-    ghost.style.objectFit = 'cover';
+    ghost.style.objectFit = 'contain';
+    ghost.style.backgroundColor = '#ffffff';
     ghost.style.borderRadius = '16px';
     ghost.style.zIndex = '9999';
     ghost.style.pointerEvents = 'none';
@@ -197,7 +215,7 @@ export function App() {
         },
         { transform: `translate(${dx}px, ${dy}px) scale(0.06) rotate(14deg)`, opacity: 0.5 },
       ],
-      { duration: 780, easing: 'cubic-bezier(0.55, 0, 0.3, 1)' }
+      { duration: 720, easing: 'cubic-bezier(0.55, 0, 0.3, 1)' }
     );
     anim.onfinish = () => {
       ghost.remove();
@@ -208,30 +226,56 @@ export function App() {
     };
   };
 
-  const addItemsToCart = (product: Product, qty = 1, sourceEl?: HTMLElement | null) => {
+  const addItemsToCart = (
+    product: Product,
+    qty = 1,
+    sourceEl?: HTMLElement | null,
+    variant?: ProductVariant
+  ) => {
+    const resolvedVariant = variant ?? product.variants?.[0];
+    const vId = resolvedVariant?.id;
+
     setCart((prev) => {
-      const existing = prev.find((i) => i.product.id === product.id);
+      const existing = prev.find(
+        (i) => i.product.id === product.id && (i.variantId ?? undefined) === vId
+      );
       if (existing) {
         const nextQty = Math.min(product.stock, existing.quantity + qty);
-        return prev.map((i) => (i.product.id === product.id ? { ...i, quantity: nextQty } : i));
+        return prev.map((i) =>
+          i.product.id === product.id && (i.variantId ?? undefined) === vId
+            ? { ...i, quantity: nextQty }
+            : i
+        );
       }
-      return [...prev, { product, quantity: Math.min(product.stock, qty) }];
+      return [
+        ...prev,
+        {
+          product,
+          quantity: Math.min(product.stock, qty),
+          variantId: resolvedVariant?.id,
+          variantName: resolvedVariant?.name,
+          variantSku: resolvedVariant?.sku,
+          variantImageUrl: resolvedVariant?.imageUrl,
+        },
+      ];
     });
-    flyToCart(product.imageUrl, sourceEl);
-    setToastMessage(`Added ${product.name} (${formatNzd(product.priceNzd)}) to Vault Bag`);
+
+    flyToCart(resolvedVariant?.imageUrl ?? product.imageUrl, sourceEl);
+    const label = resolvedVariant ? `${product.name} (${resolvedVariant.name})` : product.name;
+    setToastMessage(`Added ${label} (${formatNzd(product.priceNzd)}) to Vault Bag`);
   };
 
-  const handleBuyNow = (product: Product, qty = 1) => {
-    addItemsToCart(product, qty, null);
+  const handleBuyNow = (product: Product, qty = 1, variant?: ProductVariant) => {
+    addItemsToCart(product, qty, null, variant);
     setIsCartOpen(false);
     setIsCheckoutOpen(true);
   };
 
-  const handleUpdateQty = (productId: string, delta: number) => {
+  const handleUpdateQty = (productId: string, delta: number, variantId?: string) => {
     setCart((prev) =>
       prev
         .map((item) =>
-          item.product.id === productId
+          item.product.id === productId && (item.variantId ?? undefined) === variantId
             ? { ...item, quantity: Math.min(item.product.stock, item.quantity + delta) }
             : item
         )
@@ -239,8 +283,12 @@ export function App() {
     );
   };
 
-  const handleRemoveCartItem = (productId: string) => {
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  const handleRemoveCartItem = (productId: string, variantId?: string) => {
+    setCart((prev) =>
+      prev.filter(
+        (item) => !(item.product.id === productId && (item.variantId ?? undefined) === variantId)
+      )
+    );
   };
 
   const handleToggleWatchlist = (productId: string) => {
@@ -271,12 +319,12 @@ export function App() {
   };
 
   // Match route
-  const isHome = currentPath === '/';
-  const matchedProduct = currentPath.startsWith('/product/')
-    ? PRODUCTS.find((p) => p.id === currentPath.slice('/product/'.length))
+  const isHome = loc.path === '/';
+  const matchedProduct = loc.path.startsWith('/product/')
+    ? PRODUCTS.find((p) => p.id === loc.path.slice('/product/'.length))
     : undefined;
-  const matchedPolicy = POLICY_SLUGS.includes(currentPath as PolicySlug)
-    ? (currentPath as PolicySlug)
+  const matchedPolicy = POLICY_SLUGS.includes(loc.path as PolicySlug)
+    ? (loc.path as PolicySlug)
     : null;
   const isNotFound = !isHome && !matchedProduct && !matchedPolicy;
 
@@ -298,6 +346,7 @@ export function App() {
         {matchedProduct ? (
           <ProductPage
             product={matchedProduct}
+            initialColorId={loc.color}
             isWatched={watchlist.includes(matchedProduct.id)}
             onNavigate={navigate}
             onSelectEra={(era) => setSelectedEra(era)}
@@ -316,8 +365,8 @@ export function App() {
               Page Not Found
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our full collection
-              of {PRODUCTS.length} building-block sets or visit our Contact page for assistance.
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our building-block
+              sets and giant plush teddy bears or visit our Contact page for assistance.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -325,7 +374,7 @@ export function App() {
                 onClick={() => navigate('/')}
                 className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
               >
-                Return to Brick Collection
+                Return to Toy Collection
               </button>
               <button
                 type="button"
@@ -352,7 +401,7 @@ export function App() {
               }}
             />
 
-            {/* Brick Catalog Section */}
+            {/* Main Toy Catalogue Section */}
             <section
               id="vault-catalog"
               className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
@@ -361,10 +410,10 @@ export function App() {
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#9B6D16]">
-                    In Stock • {PRODUCTS.length} Building Sets
+                    In Stock in NZ • {PRODUCTS.length} Curated Products
                   </span>
                   <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-                    The KantoVault Brick Collection
+                    Building Blocks &amp; Giant Plush Teddy Bears
                   </h2>
                 </div>
 
@@ -374,8 +423,8 @@ export function App() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search castle, rocket, starter, 1000 pcs..."
-                    aria-label="Search building block sets"
+                    placeholder="Search blocks, 204 pcs, teddy bear, pink..."
+                    aria-label="Search building blocks and plush toys"
                     className="w-full rounded-full border border-[#DFDAD0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#111318] placeholder-[#9CA3AF] shadow-2xs focus:border-[#C9922B] focus:outline-none"
                   />
                 </div>
@@ -396,7 +445,7 @@ export function App() {
                           : 'border-[#E5E0D5] bg-white text-[#4B5563] hover:border-[#C9922B]/70 hover:text-[#111318]'
                       }`}
                     >
-                      <span>{era === 'All' ? 'All Collections' : era}</span>
+                      <span>{era === 'All' ? 'All Products' : era}</span>
                       <span
                         className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
                           active ? 'bg-[#C9922B] text-[#111318]' : 'bg-[#F3F1EC] text-[#6B7280]'
@@ -444,23 +493,21 @@ export function App() {
                     >
                       <option value="all">All Prices</option>
                       <option value="under-60">Under NZ$60</option>
-                      <option value="60-150">NZ$60 – NZ$150</option>
-                      <option value="over-150">Over NZ$150</option>
+                      <option value="60-99">NZ$60 – NZ$99</option>
+                      <option value="100-plus">NZ$100+ (Free Shipping)</option>
                     </select>
                   </div>
 
                   {/* Sort Select */}
                   <select
-                    aria-label="Sort building sets"
+                    aria-label="Sort products"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#111318] focus:border-[#C9922B] focus:outline-none"
                   >
                     <option value="featured">Sort: Featured</option>
-                    <option value="price-desc">Price: High to Low</option>
                     <option value="price-asc">Price: Low to High</option>
-                    <option value="pieces-desc">Most Pieces</option>
-                    <option value="pieces-asc">Fewest Pieces</option>
+                    <option value="price-desc">Price: High to Low</option>
                   </select>
                 </div>
               </div>
@@ -470,8 +517,7 @@ export function App() {
                 <div>
                   Showing{' '}
                   <strong className="font-mono text-[#111318]">{filteredProducts.length}</strong> of{' '}
-                  <strong className="font-mono text-[#111318]">{PRODUCTS.length}</strong> building
-                  sets
+                  <strong className="font-mono text-[#111318]">{PRODUCTS.length}</strong> products
                   {showWatchlistOnly && (
                     <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#DC2626]/10 px-2 py-0.5 font-semibold text-[#B91C1C]">
                       <Heart className="h-3 w-3 fill-[#DC2626]" />
@@ -500,7 +546,7 @@ export function App() {
               {filteredProducts.length === 0 ? (
                 <div className="mt-8 rounded-3xl border border-dashed border-[#DAD4C8] bg-white px-6 py-16 text-center">
                   <p className="font-serif text-xl font-semibold text-[#111318]">
-                    No sets match those filters.
+                    No products match those filters.
                   </p>
                   <p className="mt-1.5 text-xs text-[#6B7280]">
                     Try broadening your collection, price range, or search keyword.
@@ -517,7 +563,7 @@ export function App() {
               ) : (
                 <div
                   key={selectedEra + selectedCategory + priceTier + sortBy}
-                  className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                  className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
                 >
                   {filteredProducts.map((product, i) => (
                     <ProductCard
@@ -528,7 +574,7 @@ export function App() {
                       onNavigate={navigate}
                       onToggleWatchlist={handleToggleWatchlist}
                       onInspect={(p) => setInspectedProduct(p)}
-                      onAddToCart={(p, el) => addItemsToCart(p, 1, el)}
+                      onAddToCart={(p, el, variant) => addItemsToCart(p, 1, el, variant)}
                     />
                   ))}
                 </div>
@@ -549,7 +595,7 @@ export function App() {
         onClose={() => setInspectedProduct(null)}
         onNavigate={navigate}
         onToggleWatchlist={handleToggleWatchlist}
-        onAddToCart={(p, qty, el) => addItemsToCart(p, qty, el)}
+        onAddToCart={(p, qty, el, variant) => addItemsToCart(p, qty, el, variant)}
       />
 
       <CartDrawer
