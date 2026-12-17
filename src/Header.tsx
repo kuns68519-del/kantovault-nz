@@ -72,9 +72,6 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="font-serif text-lg font-semibold tracking-tight text-[#111318] sm:text-xl">
                 KantoVault
               </span>
-              <span className="rounded bg-[#C9922B]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#9B6D16]">
-                NZ
-              </span>
             </div>
             <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280] sm:block">
               Climate &amp; Beauty Tech
