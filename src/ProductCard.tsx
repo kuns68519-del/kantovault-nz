@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Check, Eye, Heart, Plus, ShieldCheck } from 'lucide-react';
 import { Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
+import { getProductTypeLabel } from './productUtils';
 
 interface ProductCardProps {
   product: Product;
@@ -162,7 +163,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </h3>
 
         <p className="mt-1 line-clamp-1 text-xs text-[#6B7280]">
-          {product.category} • Supply Only
+          {product.category} • {getProductTypeLabel(product)}
         </p>
         <p className="mt-0.5 line-clamp-1 text-[11px] text-[#9CA3AF]">{product.shortSpec}</p>
 

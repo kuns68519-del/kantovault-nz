@@ -6,22 +6,22 @@ const PILLARS = [
   {
     icon: Truck,
     title: 'Nationwide NZ Delivery',
-    body: 'Orders placed before 2:00 PM NZT are dispatched from Auckland via tracked courier or freight — free on orders NZ$100+, which covers every heat pump in our range.',
+    body: 'Orders placed before 2:00 PM NZT are dispatched from Auckland by tracked courier (large heat pump units may travel by freight) — free on orders NZ$100+, which covers every product in our range.',
   },
   {
     icon: RefreshCw,
     title: '30-Day Returns',
-    body: 'Return any unused, uninstalled unit in its original manufacturer packaging within 30 days with NZ$0 restocking fee (customer covers change-of-mind return freight; free for faulty or damaged items).',
+    body: 'Heat pumps: unused, uninstalled and in original packaging. Beauty tech & skincare: unopened, unused and sealed (hygiene). NZ$0 restocking fee; faulty items handled under the Consumer Guarantees Act.',
   },
   {
     icon: Lock,
-    title: 'Cash on Delivery & Pickup',
-    body: 'Pay in NZD with zero COD surcharge via Cash on Delivery on arrival, or Cash / EFTPOS when collecting from our Auckland Studio.',
+    title: 'Secure Card Payments',
+    body: 'Pay in NZD by Visa, Mastercard, American Express, Apple Pay or Google Pay through Stripe secure checkout — we never see or store your card details.',
   },
   {
     icon: PackageCheck,
-    title: 'Brand-New Daikin Units',
-    body: 'Every heat pump is supplied brand new in its original Daikin packaging. Supply only — installation is arranged separately with a licensed installer.',
+    title: 'Genuine, Brand-New Stock',
+    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer) and genuine NuFACE devices, attachments and skincare in original packaging.',
   },
 ];
 
@@ -31,24 +31,32 @@ const FAQS = [
     a: 'As a rough starting guide only: around 2.0–2.5 kW suits a small bedroom or study, 3.5 kW a larger bedroom or small living area, 5.0–6.0 kW a medium living room, and 7.0 kW+ a large open-plan space. The right size depends on room volume, insulation, glazing, ceiling height, sun exposure and your local climate, so we strongly recommend a heat-load assessment by your installer before purchasing.',
   },
   {
-    q: 'Is installation included?',
-    a: 'No. All products are sold supply only — installation is not included. Heat pumps must be installed by a licensed refrigeration/air-conditioning technician and a registered electrician. Please arrange your installer before or at the time of ordering.',
+    q: 'Is heat pump installation included?',
+    a: 'No. Heat pumps are sold supply only — installation is not included. They must be installed by a licensed refrigeration/air-conditioning technician and a registered electrician. Please arrange your installer before or at the time of ordering.',
   },
   {
-    q: 'How are large units delivered?',
+    q: 'How are large heat pump units delivered?',
     a: 'Indoor and outdoor units are dispatched from Auckland by tracked courier or freight, nationwide across the North and South Islands. Larger outdoor and VRV units may travel by freight and can take a little longer. Please inspect the packaging on delivery and note any visible damage with the driver.',
   },
   {
-    q: 'Can I return a heat pump?',
-    a: 'Yes — change-of-mind returns are accepted within 30 days provided the unit is unused, uninstalled and in its original manufacturer packaging. Faulty or damaged items are handled under the Consumer Guarantees Act; contact us and we will make it right.',
+    q: 'Which NuFACE attachments fit my device?',
+    a: 'Attachments are device-specific. Trinity Classic attachments (e.g. the Trinity Classic LED Wrinkle Reducer and Lip & Eye attachment) fit the original NuFACE Trinity only. TRINITY+ attachments fit the TRINITY+ device only. Neither fits the MINI+. Each attachment listing shows a compatibility notice — please check it before ordering.',
   },
   {
-    q: `Is the ${DISCOUNT_PERCENT}% discount already applied?`,
-    a: `Yes. Every price on our site already includes the ${DISCOUNT_PERCENT}% off sale — the struck-through figure is the regular price and the bold figure is what you pay. No codes needed.`,
+    q: 'Are your NuFACE products genuine?',
+    a: 'Yes. All NuFACE devices, attachments and skincare we sell are genuine, brand-new products in their original sealed packaging. Please follow the manufacturer’s instructions supplied with each product.',
+  },
+  {
+    q: 'Can I return a product?',
+    a: 'Change-of-mind returns are accepted within 30 days. Heat pumps must be unused, uninstalled and in their original manufacturer packaging. For hygiene reasons, beauty devices, attachments and skincare can only be returned unopened, unused and sealed. Faulty or damaged items are handled under the Consumer Guarantees Act; contact us and we will make it right.',
+  },
+  {
+    q: `How does the ${DISCOUNT_PERCENT}% off sale work?`,
+    a: `Every product currently shows the ${DISCOUNT_PERCENT}% off sale — the struck-through figure is the regular price and the bold figure is the sale price charged at checkout. No codes needed.`,
   },
   {
     q: 'Are there any hidden fees?',
-    a: 'No. All prices are listed in New Zealand Dollars (NZD), there are zero COD surcharges, and delivery is free on orders NZ$100+ (NZ$10 flat rate below that).',
+    a: 'No. All prices are listed in New Zealand Dollars (NZD), there are no card surcharges, and delivery is free on orders NZ$100+ (NZ$10 flat rate below that). Shipping is shown before you pay.',
   },
 ];
 
@@ -74,12 +82,12 @@ export const TrustSection: React.FC = () => {
             The KantoVault Promise
           </div>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-            Comfortable homes, transparent pricing.
+            Comfort at home, confidence in your skin.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
-            Whether you&apos;re heating a single bedroom with a compact split system or planning a
-            multi-room or VRV setup, every Daikin unit is supplied brand new with transparent NZD
-            pricing — now {DISCOUNT_PERCENT}% off across the range.
+            Whether you&apos;re heating a bedroom with a compact Daikin split system or adding a
+            NuFACE microcurrent device to your routine, every product is brand new with transparent
+            NZD pricing — now {DISCOUNT_PERCENT}% off across both ranges.
           </p>
         </div>
 
@@ -144,8 +152,8 @@ export const TrustSection: React.FC = () => {
                   Be first to hear about new models and restocks.
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
-                  Get updates when popular Daikin split system, multi-split and VRV models are
-                  back in stock — ideal for planning ahead of winter.
+                  Get updates when popular Daikin heat pumps and NuFACE devices, attachments and
+                  skincare are back in stock.
                 </p>
               </div>
 
@@ -153,7 +161,7 @@ export const TrustSection: React.FC = () => {
                 {subscribed ? (
                   <div className="rounded-2xl border border-[#16A34A]/40 bg-[#16A34A]/15 px-4 py-3 text-xs font-medium text-[#86EFAC]">
                     You&apos;re on the KantoVault NZ update list. We&apos;ll email you when new
-                    heat pump models and restocks arrive.
+                    models and restocks arrive.
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2.5 sm:flex-row">

@@ -103,15 +103,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your Vault Bag is empty
               </h3>
               <p className="mt-1 max-w-xs text-xs text-[#6B7280]">
-                Explore our {PRODUCTS.length} Daikin split system, multi-split and VRV heat pumps —
-                all {DISCOUNT_PERCENT}% off.
+                Explore our {PRODUCTS.length} Daikin heat pumps and NuFACE beauty tech products — all{' '}
+                {DISCOUNT_PERCENT}% off.
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F242D]"
               >
-                Browse Heat Pumps
+                Continue Shopping
               </button>
             </div>
           ) : (
@@ -216,8 +216,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </span>
               </div>
               <div className="flex justify-between text-[#6B7280]">
-                <span>Import Duties &amp; COD Fee</span>
-                <span className="font-mono text-[#15803D]">NZ$0</span>
+                <span>Payment</span>
+                <span className="text-[#111318]">Secure card payment</span>
               </div>
               {savings > 0 && (
                 <div className="flex justify-between font-semibold text-[#B91C1C]">
@@ -242,7 +242,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
-              <span>Supply Only • 30-Day Returns (unused &amp; uninstalled)</span>
+              <span>30-Day Returns • Secure card payment</span>
             </div>
           </div>
         )}

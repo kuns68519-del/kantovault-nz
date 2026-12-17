@@ -1,13 +1,7 @@
 import React from 'react';
-import { Heart, ShieldCheck, ShoppingBag } from 'lucide-react';
-import { Era } from './types';
-import { DISCOUNT_PERCENT, ERAS, formatNzd } from './products';
-
-const ERA_NAV_LABELS: Record<Era, string> = {
-  'Split System Heat Pumps': 'Split Systems',
-  'Multi-Split Systems': 'Multi-Split',
-  'VRV Systems': 'VRV',
-};
+import { ChevronDown, Heart, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { formatNzd } from './products';
+import { BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
 
 interface HeaderProps {
   cartCount: number;
@@ -18,7 +12,7 @@ interface HeaderProps {
   onNavigate: (path: string) => void;
   onToggleWatchlistFilter: () => void;
   onOpenCart: () => void;
-  onSelectEra: (era: Era | 'All') => void;
+  onSelectEra: (era: EraFilter) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -32,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onSelectEra,
 }) => {
-  const goHomeAndScroll = (era?: Era | 'All') => {
+  const goHomeAndScroll = (era?: EraFilter) => {
     if (era !== undefined) onSelectEra(era);
     onNavigate('/');
     window.setTimeout(() => {
@@ -42,22 +36,17 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#ECEAE4] bg-[#FAFAF8]/92 backdrop-blur-md">
-      {/* Site-wide Sale Bar */}
-      <div className="bg-[#C9922B] px-4 py-1.5 text-center text-[11px] font-bold tracking-wide text-[#111318] sm:text-xs">
-        {DISCOUNT_PERCENT}% off all Daikin heat pumps — prices shown are already reduced
-      </div>
-
       {/* Top NZ Announcement Bar */}
       <div className="bg-[#111318] px-4 py-2 text-center text-[11px] font-medium tracking-wide text-[#F3EFE6] sm:text-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5 text-[#E5B85B]">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Aotearoa&apos;s Heat Pump Store
+            Heat Pumps &amp; Beauty Tech • Auckland, NZ
           </span>
           <span className="hidden text-[#5B5F6B] sm:inline">•</span>
           <span>Free NZ Shipping on Orders NZ$100+</span>
           <span className="hidden text-[#5B5F6B] md:inline">•</span>
-          <span className="hidden md:inline">Supply Only • All Prices in NZD • No Hidden Fees</span>
+          <span className="hidden md:inline">All Prices in NZD • No Hidden Fees</span>
         </div>
       </div>
 
@@ -92,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280] sm:block">
-              Auckland Climate Studio
+              Climate &amp; Beauty Tech
             </span>
           </div>
         </a>
@@ -106,16 +95,39 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Shop All
           </button>
-          {ERAS.map((era) => (
+          {/* Heat Pumps group with dropdown */}
+          <div className="group relative">
             <button
-              key={era}
               type="button"
-              onClick={() => goHomeAndScroll(era)}
-              className="transition-colors hover:text-[#111318]"
+              onClick={() => goHomeAndScroll('Heat Pumps')}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#111318]"
+              aria-haspopup="true"
             >
-              {ERA_NAV_LABELS[era]}
+              Heat Pumps
+              <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
             </button>
-          ))}
+            <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="w-48 rounded-2xl border border-[#ECEAE4] bg-white p-1.5 shadow-lg">
+                {HEAT_PUMP_ERAS.map((era) => (
+                  <button
+                    key={era}
+                    type="button"
+                    onClick={() => goHomeAndScroll(era)}
+                    className="block w-full rounded-xl px-3 py-2 text-left text-sm text-[#374151] transition-colors hover:bg-[#F7F5EF] hover:text-[#111318]"
+                  >
+                    {ERA_NAV_LABELS[era]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => goHomeAndScroll(BEAUTY_ERA)}
+            className="transition-colors hover:text-[#111318]"
+          >
+            {ERA_NAV_LABELS[BEAUTY_ERA]}
+          </button>
           <a
             href="/about"
             onClick={(e) => {

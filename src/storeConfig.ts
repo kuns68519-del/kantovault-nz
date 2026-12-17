@@ -11,7 +11,7 @@ export const STORE_CONFIG = {
     country: 'New Zealand',
     countryCode: 'NZ',
   },
-  hours: 'Monday – Friday, 9:00 AM – 5:00 PM NZT',
+  hours: 'Monday â€“ Friday, 9:00 AM â€“ 5:00 PM NZT',
   shipping: {
     freeThresholdNzd: 100,
     flatRateNzd: 10,
@@ -28,10 +28,10 @@ export const STORE_CONFIG = {
     condition: 'Unused, uninstalled and in original manufacturer packaging',
     returnShippingResponsibility: 'Customer responsibility for change-of-mind returns; free for faulty or damaged items',
     restockingFeeNzd: 0,
-    refundDays: '3–5 business days',
+    refundDays: '3â€“5 business days',
   },
   paymentMethods: [
-    'Cash on Delivery (Pay on Arrival)',
-    'Auckland Studio Pay on Pickup (Cash / EFTPOS)',
+    'Credit & debit card (Visa, Mastercard, American Express) via Stripe secure checkout',
   ],
+  adminApiUrl: 'https://kantovault-admin.vercel.app',
 } as const;

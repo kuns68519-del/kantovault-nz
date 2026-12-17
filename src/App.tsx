@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Filter, Heart, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { CATEGORIES, DISCOUNT_PERCENT, ERAS, PRODUCTS, formatNzd } from './products';
-import { CartItem, Era, OrderSummary, Product, ProductCategory, ProductVariant } from './types';
+import { CartItem, Product, ProductCategory, ProductVariant } from './types';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { ProductCard } from './ProductCard';
@@ -10,30 +10,47 @@ import { ProductPage } from './ProductPage';
 import { PolicyPages, PolicySlug } from './PolicyPages';
 import { CartDrawer } from './CartDrawer';
 import { CheckoutModal } from './CheckoutModal';
+import { CheckoutSuccess } from './CheckoutSuccess';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
+import { sendEvent, startHeartbeat, trackPageView } from './tracker';
+import { ERA_NAV_LABELS, EraFilter, isHeatPump, matchesEraFilter } from './productUtils';
 
 type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'capacity-asc' | 'capacity-desc';
-type PriceTier = 'all' | 'under-1000' | '1000-1999' | '2000-plus';
+type PriceTier = 'all' | 'under-500' | '500-999' | '1000-1999' | '2000-plus';
 
 const CART_STORAGE_KEY = 'kantovault_nz_cart_v4';
 const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v4';
 
 const POLICY_SLUGS: PolicySlug[] = ['/about', '/shipping-returns', '/privacy', '/terms', '/contact'];
+const CHECKOUT_SUCCESS_PATH = '/checkout/success';
 
-function splitLocation(raw: string): { path: string; color?: string } {
-  const [pathnamePart, searchPart] = raw.split('?');
+interface AppLocation {
+  path: string;
+  color?: string;
+  /** Raw query string including the leading '?', or '' */
+  search: string;
+}
+
+function splitLocation(raw: string): AppLocation {
+  const qIndex = raw.indexOf('?');
+  const pathnamePart = qIndex >= 0 ? raw.slice(0, qIndex) : raw;
+  const searchPart = qIndex >= 0 ? raw.slice(qIndex + 1) : '';
   const cleanPath = pathnamePart.replace(/\/+$/, '') || '/';
-  const params = new URLSearchParams(searchPart ?? '');
-  return { path: cleanPath, color: params.get('color') ?? undefined };
+  const params = new URLSearchParams(searchPart);
+  return {
+    path: cleanPath,
+    color: params.get('color') ?? undefined,
+    search: searchPart ? `?${searchPart}` : '',
+  };
 }
 
 export function App() {
-  const [loc, setLoc] = useState<{ path: string; color?: string }>(() =>
+  const [loc, setLoc] = useState<AppLocation>(() =>
     splitLocation(`${window.location.pathname}${window.location.search}`)
   );
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedEra, setSelectedEra] = useState<Era | 'All'>('All');
+  const [selectedEra, setSelectedEra] = useState<EraFilter>('All');
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'All'>('All');
   const [priceTier, setPriceTier] = useState<PriceTier>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
@@ -47,7 +64,7 @@ export function App() {
 
   const navigate = useCallback((to: string) => {
     const parsed = splitLocation(to);
-    const fullTarget = parsed.color ? `${parsed.path}?color=${parsed.color}` : parsed.path;
+    const fullTarget = `${parsed.path}${parsed.search}`;
     const currentFull = `${window.location.pathname.replace(/\/+$/, '') || '/'}${window.location.search}`;
     if (currentFull !== fullTarget) {
       window.history.pushState({}, '', fullTarget);
@@ -62,6 +79,27 @@ export function App() {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Analytics: page view on initial load and every route change
+  useEffect(() => {
+    trackPageView(loc.path);
+  }, [loc.path]);
+
+  // Analytics: heartbeat while the tab is visible
+  useEffect(() => startHeartbeat(), []);
+
+  // Returning from a cancelled Stripe checkout: /?checkout=cancelled
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkout') === 'cancelled') {
+      setToastMessage('Checkout cancelled — your bag is still saved');
+      params.delete('checkout');
+      const rest = params.toString();
+      const cleanUrl = `${window.location.pathname}${rest ? `?${rest}` : ''}`;
+      window.history.replaceState({}, '', cleanUrl);
+      setLoc(splitLocation(cleanUrl));
+    }
   }, []);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -129,44 +167,68 @@ export function App() {
   }, [toastMessage]);
 
   const featuredProducts = useMemo(() => {
-    const spotlightIds = ['kv-hp-ftxm35wvma', 'kv-hp-ftxv25wvma', 'kv-hp-fvxs35rv1a'];
+    const spotlightIds = ['kv-hp-ftxm35wvma', 'kv-nf-trinity-plus-starter-kit', 'kv-hp-ftxv25wvma'];
     return spotlightIds
       .map((id) => PRODUCTS.find((p) => p.id === id))
       .filter((p): p is Product => Boolean(p));
   }, []);
 
   const eraCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: PRODUCTS.length };
+    const counts: Record<string, number> = {
+      All: PRODUCTS.length,
+      'Heat Pumps': PRODUCTS.filter((p) => isHeatPump(p)).length,
+    };
     for (const era of ERAS) {
       counts[era] = PRODUCTS.filter((p) => p.era === era).length;
     }
     return counts;
   }, []);
 
+  const visibleCategories = useMemo(
+    () => CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c && matchesEraFilter(p, selectedEra))),
+    [selectedEra]
+  );
+
+  const handleSelectEra = useCallback((era: EraFilter) => {
+    setSelectedEra(era);
+    setSelectedCategory('All');
+  }, []);
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
-      if (selectedEra !== 'All' && p.era !== selectedEra) return false;
+      if (!matchesEraFilter(p, selectedEra)) return false;
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
       if (showWatchlistOnly && !watchlist.includes(p.id)) return false;
 
-      if (priceTier === 'under-1000' && p.priceNzd >= 1000) return false;
+      if (priceTier === 'under-500' && p.priceNzd >= 500) return false;
+      if (priceTier === '500-999' && (p.priceNzd < 500 || p.priceNzd >= 1000)) return false;
       if (priceTier === '1000-1999' && (p.priceNzd < 1000 || p.priceNzd >= 2000)) return false;
       if (priceTier === '2000-plus' && p.priceNzd < 2000) return false;
 
       if (q) {
-        const variantNames = p.variants?.map((v) => v.name).join(' ') ?? '';
-        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantNames} ${p.brand} ${p.mpn} ${p.capacityKw} kw ${p.capacityKw}kw ${p.shortSpec} ${p.sku} ${p.badge}`.toLowerCase();
+        const variantText = p.variants?.map((v) => `${v.name} ${v.sku} ${v.gtin ?? ''}`).join(' ') ?? '';
+        const capacityText = p.capacityKw > 0 ? `${p.capacityKw} kw ${p.capacityKw}kw` : '';
+        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantText} ${p.brand} ${p.mpn} ${p.gtin ?? ''} ${capacityText} ${p.shortSpec} ${p.sku} ${p.badge}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
+    // Capacity sorts only make sense for heat pumps: items without a kW rating go last.
+    const byCapacity = (a: Product, b: Product, dir: 1 | -1) => {
+      const aHas = a.capacityKw > 0;
+      const bHas = b.capacityKw > 0;
+      if (aHas !== bHas) return aHas ? -1 : 1;
+      if (!aHas) return b.demandScore - a.demandScore;
+      return dir * (a.capacityKw - b.capacityKw) || dir * (a.priceNzd - b.priceNzd);
+    };
+
     return [...list].sort((a, b) => {
       if (sortBy === 'price-desc') return b.priceNzd - a.priceNzd;
       if (sortBy === 'price-asc') return a.priceNzd - b.priceNzd;
-      if (sortBy === 'capacity-asc') return a.capacityKw - b.capacityKw || a.priceNzd - b.priceNzd;
-      if (sortBy === 'capacity-desc') return b.capacityKw - a.capacityKw || b.priceNzd - a.priceNzd;
+      if (sortBy === 'capacity-asc') return byCapacity(a, b, 1);
+      if (sortBy === 'capacity-desc') return byCapacity(a, b, -1);
       return b.demandScore - a.demandScore || b.priceNzd - a.priceNzd;
     });
   }, [searchQuery, selectedEra, selectedCategory, priceTier, sortBy, showWatchlistOnly, watchlist]);
@@ -263,6 +325,7 @@ export function App() {
     });
 
     flyToCart(resolvedVariant?.imageUrl ?? product.imageUrl, sourceEl);
+    sendEvent({ e: 'atc', p: window.location.pathname, h: product.id, q: qty });
     const label = resolvedVariant ? `${product.name} (${resolvedVariant.name})` : product.name;
     setToastMessage(`Added ${label} (${formatNzd(product.priceNzd)}) to Vault Bag`);
   };
@@ -311,10 +374,11 @@ export function App() {
     setShowWatchlistOnly(false);
   };
 
-  const handleOrderComplete = (summary: OrderSummary) => {
+  const handleCheckoutPaid = useCallback(() => {
     setCart([]);
-    setToastMessage(`Order ${summary.orderNumber} reserved for ${summary.region}`);
-  };
+    setIsCheckoutOpen(false);
+    setIsCartOpen(false);
+  }, []);
 
   const scrollToCatalog = () => {
     document.getElementById('vault-catalog')?.scrollIntoView({ behavior: 'smooth' });
@@ -328,7 +392,8 @@ export function App() {
   const matchedPolicy = POLICY_SLUGS.includes(loc.path as PolicySlug)
     ? (loc.path as PolicySlug)
     : null;
-  const isNotFound = !isHome && !matchedProduct && !matchedPolicy;
+  const isCheckoutSuccess = loc.path === CHECKOUT_SUCCESS_PATH;
+  const isNotFound = !isHome && !matchedProduct && !matchedPolicy && !isCheckoutSuccess;
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#111318]">
@@ -341,7 +406,7 @@ export function App() {
         onNavigate={navigate}
         onToggleWatchlistFilter={() => setShowWatchlistOnly((v) => !v)}
         onOpenCart={() => setIsCartOpen(true)}
-        onSelectEra={(era) => setSelectedEra(era)}
+        onSelectEra={handleSelectEra}
       />
 
       <main>
@@ -351,11 +416,13 @@ export function App() {
             initialColorId={loc.color}
             isWatched={watchlist.includes(matchedProduct.id)}
             onNavigate={navigate}
-            onSelectEra={(era) => setSelectedEra(era)}
+            onSelectEra={handleSelectEra}
             onToggleWatchlist={handleToggleWatchlist}
             onAddToCart={addItemsToCart}
             onBuyNow={handleBuyNow}
           />
+        ) : isCheckoutSuccess ? (
+          <CheckoutSuccess key={loc.search} onNavigate={navigate} onPaid={handleCheckoutPaid} />
         ) : matchedPolicy ? (
           <PolicyPages path={matchedPolicy} onNavigate={navigate} />
         ) : isNotFound ? (
@@ -367,8 +434,8 @@ export function App() {
               Page Not Found
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin split
-              system, multi-split and VRV heat pumps or visit our Contact page for assistance.
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin heat pumps
+              and NuFACE beauty tech, or visit our Contact page for assistance.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -376,7 +443,7 @@ export function App() {
                 onClick={() => navigate('/')}
                 className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
               >
-                Return to Heat Pump Range
+                Return to the Store
               </button>
               <button
                 type="button"
@@ -397,13 +464,13 @@ export function App() {
                 scrollToCatalog();
               }}
               onFilterEra={(era) => {
-                setSelectedEra(era);
+                handleSelectEra(era);
                 setShowWatchlistOnly(false);
                 scrollToCatalog();
               }}
             />
 
-            {/* Main Heat Pump Catalogue Section */}
+            {/* Main Catalogue Section */}
             <section
               id="vault-catalog"
               className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
@@ -412,14 +479,11 @@ export function App() {
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#9B6D16]">
-                    {DISCOUNT_PERCENT}% Off Sale • {PRODUCTS.length} Daikin Products • Supply Only
+                    {DISCOUNT_PERCENT}% Off Sale • {PRODUCTS.length} Products • Daikin &amp; NuFACE
                   </span>
                   <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-                    Daikin Heat Pumps &amp; Air Conditioning
+                    Heat Pumps &amp; Beauty Tech
                   </h2>
-                  <p className="mt-1.5 text-xs text-[#6B7280]">
-                    All prices shown are already reduced by {DISCOUNT_PERCENT}% — the sale price is the price you pay.
-                  </p>
                 </div>
 
                 <div className="relative w-full md:w-80">
@@ -428,8 +492,8 @@ export function App() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search Alira X, 3.5 kW, Cora, floor standing..."
-                    aria-label="Search Daikin heat pumps"
+                    placeholder="Search Alira X, 3.5 kW, TRINITY+, MINI+..."
+                    aria-label="Search heat pumps and beauty tech"
                     className="w-full rounded-full border border-[#DFDAD0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#111318] placeholder-[#9CA3AF] shadow-2xs focus:border-[#C9922B] focus:outline-none"
                   />
                 </div>
@@ -437,20 +501,26 @@ export function App() {
 
               {/* Collection Filter Tabs */}
               <div className="mt-7 flex flex-wrap gap-2">
-                {(['All', ...ERAS] as const).map((era) => {
+                {(['All', 'Heat Pumps', ...ERAS] as EraFilter[]).map((era) => {
                   const active = selectedEra === era;
+                  const label =
+                    era === 'All'
+                      ? 'All Products'
+                      : era === 'Heat Pumps'
+                        ? 'All Heat Pumps'
+                        : ERA_NAV_LABELS[era];
                   return (
                     <button
                       key={era}
                       type="button"
-                      onClick={() => setSelectedEra(era)}
+                      onClick={() => handleSelectEra(era)}
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
                         active
                           ? 'border-[#111318] bg-[#111318] text-white shadow-xs'
                           : 'border-[#E5E0D5] bg-white text-[#4B5563] hover:border-[#C9922B]/70 hover:text-[#111318]'
                       }`}
                     >
-                      <span>{era === 'All' ? 'All Products' : era}</span>
+                      <span>{label}</span>
                       <span
                         className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
                           active ? 'bg-[#C9922B] text-[#111318]' : 'bg-[#F3F1EC] text-[#6B7280]'
@@ -470,7 +540,7 @@ export function App() {
                     <Filter className="h-3.5 w-3.5 text-[#C9922B]" />
                     Type:
                   </span>
-                  {(['All', ...CATEGORIES] as const).map((cat) => (
+                  {(['All', ...visibleCategories] as const).map((cat) => (
                     <button
                       key={cat}
                       type="button"
@@ -497,7 +567,8 @@ export function App() {
                       className="rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#111318] focus:border-[#C9922B] focus:outline-none"
                     >
                       <option value="all">All Prices</option>
-                      <option value="under-1000">Under NZ$1,000</option>
+                      <option value="under-500">Under NZ$500</option>
+                      <option value="500-999">NZ$500 – NZ$999</option>
                       <option value="1000-1999">NZ$1,000 – NZ$1,999</option>
                       <option value="2000-plus">NZ$2,000+</option>
                     </select>
@@ -513,8 +584,8 @@ export function App() {
                     <option value="featured">Sort: Featured</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
-                    <option value="capacity-asc">Capacity: Low to High</option>
-                    <option value="capacity-desc">Capacity: High to Low</option>
+                    <option value="capacity-asc">Heat Pump Capacity: Low to High</option>
+                    <option value="capacity-desc">Heat Pump Capacity: High to Low</option>
                   </select>
                 </div>
               </div>
@@ -593,7 +664,7 @@ export function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} onSelectEra={(era) => setSelectedEra(era)} />
+      <Footer onNavigate={navigate} onSelectEra={handleSelectEra} />
 
       {/* Modals & Drawers */}
       <ProductModal
@@ -622,7 +693,6 @@ export function App() {
         items={cart}
         onClose={() => setIsCheckoutOpen(false)}
         onNavigate={navigate}
-        onOrderComplete={handleOrderComplete}
       />
 
       {/* Toast Notification */}

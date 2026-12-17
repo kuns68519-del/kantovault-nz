@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BadgeCheck,
   Check,
   CheckCircle2,
   ChevronRight,
   Heart,
+  Info,
   Minus,
   PackageCheck,
   Plus,
@@ -16,6 +18,7 @@ import {
 import { Era, Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
+import { getCompatibilityNote, isHeatPump } from './productUtils';
 
 interface ProductPageProps {
   product: Product;
@@ -108,12 +111,14 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       document.head.appendChild(jsonLdEl);
     }
 
+    const activeGtin = selectedVariant ? selectedVariant.gtin : product.gtin;
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: displayName,
       sku: activeSku,
       mpn: selectedVariant ? selectedVariant.sku : product.mpn,
+      ...(activeGtin ? { gtin: activeGtin } : {}),
       color: selectedVariant ? selectedVariant.name : product.color,
       image: feedImages,
       description: product.description,
@@ -175,7 +180,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     jsonLdEl.textContent = JSON.stringify(schema);
 
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
       const existingScript = document.getElementById('product-jsonld');
       if (existingScript) existingScript.remove();
     };
@@ -189,6 +194,25 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   };
 
   const qualifiesForFreeShipping = product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd;
+  const heatPump = isHeatPump(product);
+  const compatibilityNote = getCompatibilityNote(product);
+
+  const SKU_LABELS = ['SKU / MPN', 'Model / SKU', 'Model / MPN'];
+  const specRows = product.specs
+    .filter((spec) => !(selectedVariant && spec.label === 'Colours'))
+    .map((spec) => {
+      if (SKU_LABELS.includes(spec.label)) return { label: spec.label, value: activeSku };
+      if (spec.label === 'GTIN' && selectedVariant) return { label: spec.label, value: selectedVariant.gtin ?? '—' };
+      return spec;
+    });
+  if (selectedVariant) {
+    const hasSkuRow = product.specs.some((s) => SKU_LABELS.includes(s.label));
+    const hasGtinRow = product.specs.some((s) => s.label === 'GTIN');
+    const extra = [{ label: 'Colour', value: selectedVariant.name }];
+    if (!hasSkuRow) extra.push({ label: 'SKU', value: selectedVariant.sku });
+    if (!hasGtinRow && selectedVariant.gtin) extra.push({ label: 'GTIN', value: selectedVariant.gtin });
+    specRows.splice(Math.min(1, specRows.length), 0, ...extra);
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -283,17 +307,23 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <Truck className="h-4 w-4 text-[#C9922B]" />
               <div className="mt-2 font-semibold text-[#111318]">Tracked NZ Delivery</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Courier/freight from Auckland</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+                {heatPump ? 'Courier/freight from Auckland' : 'Courier from Auckland'}
+              </div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <RefreshCw className="h-4 w-4 text-[#C9922B]" />
               <div className="mt-2 font-semibold text-[#111318]">{STORE_CONFIG.returns.windowDays}-Day Returns</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused &amp; uninstalled</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+                {heatPump ? 'Unused & uninstalled' : 'Unopened & unused'}
+              </div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
               <div className="mt-2 font-semibold text-[#111318]">{DISCOUNT_PERCENT}% Off Sale</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Price already reduced</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+                {heatPump ? 'Across the Daikin range' : `Across the ${product.brand} range`}
+              </div>
             </div>
           </div>
         </div>
@@ -335,22 +365,43 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 You save {formatNzd(product.compareAtNzd - product.priceNzd)} •{' '}
               </span>
             )}
-            Sale price shown is the price you pay • No GST charged • No hidden fees
+            No GST charged • No hidden fees • Secure card payment
           </div>
 
           <p className="mt-3 text-sm text-[#374151]">
-            <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} • Model{' '}
-            <span className="font-mono">{product.mpn}</span>
+            <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} •{' '}
+            {heatPump ? 'Model' : 'SKU'} <span className="font-mono">{selectedVariant ? selectedVariant.sku : product.mpn}</span>
           </p>
 
-          {/* Supply Only Notice */}
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-3 text-xs text-[#78350F] sm:text-sm">
-            <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
-            <span>
-              <strong>Supply only — installation not included.</strong> Heat pumps must be installed
-              by a licensed refrigeration/air-conditioning technician and electrician.
-            </span>
-          </div>
+          {heatPump ? (
+            /* Supply Only Notice (heat pumps only) */
+            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-3 text-xs text-[#78350F] sm:text-sm">
+              <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+              <span>
+                <strong>Supply only — installation not included.</strong> Heat pumps must be installed
+                by a licensed refrigeration/air-conditioning technician and electrician.
+              </span>
+            </div>
+          ) : (
+            <>
+              {compatibilityNote && (
+                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#6366F1]/30 bg-[#EEF2FF] px-4 py-3 text-xs text-[#3730A3] sm:text-sm">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4F46E5]" />
+                  <span>
+                    <strong>Compatibility:</strong> {compatibilityNote}
+                  </span>
+                </div>
+              )}
+              <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D] sm:text-sm">
+                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                <span>
+                  <strong>Genuine {product.brand}.</strong> Brand new and sealed. Please follow the
+                  manufacturer&apos;s instructions. For hygiene reasons, beauty items can only be
+                  returned unopened and unused.
+                </span>
+              </div>
+            </>
+          )}
 
           <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 text-[#C9922B]" />
@@ -371,7 +422,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="mt-5 rounded-2xl border border-[#ECEAE4] bg-white p-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold uppercase tracking-wider text-[#6B7280]">
-                  Choose Colour
+                  Colour
                 </span>
                 <span className="font-semibold text-[#111318]">{selectedVariant.name}</span>
               </div>
@@ -496,12 +547,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               Product Specifications
             </div>
             <dl className="divide-y divide-[#F3F1EC] text-xs">
-              {product.specs.map((spec) => (
+              {specRows.map((spec) => (
                 <div key={spec.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
                   <dt className="text-[#6B7280]">{spec.label}</dt>
-                  <dd className="text-right font-medium text-[#111318]">
-                    {spec.label === 'SKU / MPN' ? activeSku : spec.value}
-                  </dd>
+                  <dd className="text-right font-medium text-[#111318]">{spec.value}</dd>
                 </div>
               ))}
             </dl>
@@ -512,12 +561,22 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="font-semibold text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
-              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Large items travel by
-              tracked courier or freight — please inspect your delivery on arrival. Unused,
-              uninstalled items in original manufacturer packaging can be returned within{' '}
-              {STORE_CONFIG.returns.windowDays} days for a full refund (customer covers
-              change-of-mind return freight; NZ$0 restocking fee). Faulty items are handled under
-              the Consumer Guarantees Act.{' '}
+              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}.{' '}
+              {heatPump ? (
+                <>
+                  Large items travel by tracked courier or freight — please inspect your delivery on
+                  arrival. Unused, uninstalled items in original manufacturer packaging can be
+                  returned within {STORE_CONFIG.returns.windowDays} days for a full refund (customer
+                  covers change-of-mind return freight; NZ$0 restocking fee).
+                </>
+              ) : (
+                <>
+                  For hygiene reasons, beauty devices, attachments and skincare can be returned
+                  within {STORE_CONFIG.returns.windowDays} days only if unopened, unused and still
+                  sealed (customer covers change-of-mind return postage; NZ$0 restocking fee).
+                </>
+              )}{' '}
+              Faulty items are handled under the Consumer Guarantees Act.{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {
@@ -559,7 +618,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to All Heat Pumps
+              {heatPump ? 'Back to All Heat Pumps' : 'Back to All Products'}
             </a>
           </div>
 

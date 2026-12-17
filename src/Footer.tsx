@@ -37,8 +37,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
               </span>
             </div>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#9CA3AF]">
-              Aotearoa&apos;s online store for Daikin split system, multi-split and VRV heat pumps —
-              supply only, {DISCOUNT_PERCENT}% off, delivered nationwide from Auckland.
+              Aotearoa&apos;s online store for Daikin heat pumps &amp; air conditioning (supply only)
+              and genuine NuFACE beauty tech &amp; skincare — {DISCOUNT_PERCENT}% off, delivered
+              nationwide from Auckland.
             </p>
             <div className="mt-4 space-y-1.5 text-xs text-[#D1D5DB]">
               <div className="flex items-start gap-2 text-[#E5B85B]">
@@ -141,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
           <div className="md:col-span-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">NZ Checkout</h4>
             <div className="mt-3 flex flex-wrap gap-2">
-              {['Cash on Delivery', 'Pay on Arrival', 'Studio Pickup', 'Tracked NZ Courier'].map(
+              {['Visa', 'Mastercard', 'Amex', 'Apple Pay / Google Pay', 'Stripe Secure Checkout'].map(
                 (pill) => (
                   <span
                     key={pill}
@@ -154,14 +155,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             </div>
             <div className="mt-4 flex items-center gap-2 text-[11px] text-[#9CA3AF]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#C9922B]" />
-              <span>All prices in New Zealand Dollars (NZD) with no extra import duties or COD fees.</span>
+              <span>All prices in New Zealand Dollars (NZD). Secure card payments processed by Stripe.</span>
             </div>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#222630] pt-6 text-[11px] text-[#6B7280] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {STORE_CONFIG.storeName}. All rights reserved.</p>
-          <p>Independent New Zealand heat pump &amp; air conditioning retailer. Supply only.</p>
+          <p>Independent New Zealand retailer of heat pumps, air conditioning &amp; beauty tech.</p>
         </div>
       </div>
     </footer>

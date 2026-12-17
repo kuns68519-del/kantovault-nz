@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles, Tag } from 'lucide-react';
-import { Era, Product } from './types';
+import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles, Tag, Wind } from 'lucide-react';
+import { Product } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
+import { BEAUTY_ERA, EraFilter, getProductTypeLabel, isBeauty, isHeatPump } from './productUtils';
 
 const splitPrices = PRODUCTS.filter((p) => p.era === 'Split System Heat Pumps').map((p) => p.priceNzd);
 const splitFromPrice = splitPrices.length > 0 ? Math.min(...splitPrices) : 0;
-const capacities = PRODUCTS.map((p) => p.capacityKw).filter((kw) => kw > 0);
-const capacityRange =
-  capacities.length > 0 ? `${Math.min(...capacities)}–${Math.max(...capacities)} kW` : '—';
+const beautyPrices = PRODUCTS.filter((p) => isBeauty(p)).map((p) => p.priceNzd);
+const beautyFromPrice = beautyPrices.length > 0 ? Math.min(...beautyPrices) : 0;
 
 interface HeroProps {
   featuredProducts: Product[];
   onInspectProduct: (product: Product) => void;
   onExploreAll: () => void;
-  onFilterEra: (era: Era) => void;
+  onFilterEra: (era: EraFilter) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
@@ -48,26 +48,26 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E0D5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563] shadow-2xs">
             <MapPin className="h-3.5 w-3.5 text-[#C9922B]" />
-            <span>Auckland Studio • Nationwide NZ Delivery • Supply Only</span>
+            <span>Auckland, NZ • Nationwide Delivery • Genuine Brands</span>
           </div>
 
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#DC2626] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-xs">
             <Tag className="h-3.5 w-3.5" />
-            <span>{DISCOUNT_PERCENT}% off all Daikin heat pumps — prices already reduced</span>
+            <span>{DISCOUNT_PERCENT}% off Daikin &amp; NuFACE</span>
           </div>
 
           <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#111318] sm:text-5xl lg:text-[54px]">
-            Warm Winters, Cool Summers.{' '}
-            <span className="italic text-[#9B6D16]">Daikin Heat Pumps, {DISCOUNT_PERCENT}% Off.</span>
+            Comfort at Home.{' '}
+            <span className="italic text-[#9B6D16]">Confidence in Your Skin.</span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-            Brand-new Daikin split system heat pumps, multi-split systems and VRV outdoor units —
-            supplied (installation not included) with transparent NZD pricing, no hidden fees and
-            nationwide delivery from Auckland.
+            Two specialist ranges, one New Zealand store: brand-new Daikin heat pumps and air
+            conditioning (supply only), and genuine NuFACE microcurrent devices, attachments and
+            skincare — with transparent NZD pricing and nationwide delivery from Auckland.
           </p>
 
-          {/* Dual CTAs */}
+          {/* CTAs */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
@@ -80,27 +80,36 @@ export const Hero: React.FC<HeroProps> = ({
 
             <button
               type="button"
-              onClick={() => onFilterEra('Split System Heat Pumps')}
+              onClick={() => onFilterEra('Heat Pumps')}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] transition-all hover:border-[#C9922B] hover:bg-[#FCFBF8]"
+            >
+              <Wind className="h-4 w-4 text-[#C9922B]" />
+              <span>Heat Pumps</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onFilterEra(BEAUTY_ERA)}
               className="inline-flex items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] transition-all hover:border-[#C9922B] hover:bg-[#FCFBF8]"
             >
               <Sparkles className="h-4 w-4 text-[#C9922B]" />
-              <span>Shop Split System Heat Pumps</span>
+              <span>Beauty Tech</span>
             </button>
           </div>
 
-          {/* 3 Concise Studio Metrics */}
+          {/* 3 Concise Metrics */}
           <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-[#E9E5DC] pt-6">
             <div>
               <div className="font-mono text-2xl font-bold text-[#111318]">{formatNzd(splitFromPrice)}</div>
               <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Split Systems From</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-bold text-[#DC2626]">{DISCOUNT_PERCENT}% Off</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Entire Daikin Range</div>
+              <div className="font-mono text-2xl font-bold text-[#111318]">{formatNzd(beautyFromPrice)}</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">NuFACE From</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-bold text-[#111318]">{capacityRange}</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Capacity Range</div>
+              <div className="font-mono text-2xl font-bold text-[#DC2626]">{DISCOUNT_PERCENT}% Off</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Both Ranges</div>
             </div>
           </div>
         </div>
@@ -117,10 +126,10 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#E5B85B]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  FEATURED HEAT PUMP
+                  {isHeatPump(activeProduct) ? 'FEATURED HEAT PUMP' : 'FEATURED BEAUTY TECH'}
                 </span>
                 <span className="font-mono text-xs font-medium text-[#6B7280]">
-                  {activeProduct.specPill} • Supply Only
+                  {activeProduct.specPill} • {getProductTypeLabel(activeProduct)}
                 </span>
               </div>
 

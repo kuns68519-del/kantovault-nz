@@ -1,10 +1,12 @@
-// AUTO-GENERATED product catalogue — Daikin heat pumps (supply only).
+// AUTO-GENERATED product catalogue.
+// Heat pumps: Daikin, supply only. Beauty: NuFACE (see productsBeauty.ts).
 // Prices: priceNzd = sale price (30% off), compareAtNzd = regular price.
 import { Era, Product, ProductCategory } from './types';
+import { BEAUTY_PRODUCTS } from './productsBeauty';
 
 export const DISCOUNT_PERCENT = 30;
 
-export const PRODUCTS: Product[] = [
+export const HEAT_PUMP_PRODUCTS: Product[] = [
   {
     "id": "kv-hp-3mxm52rvma",
     "sku": "3MXM52RVMA",
@@ -4935,9 +4937,11 @@ export const PRODUCTS: Product[] = [
   }
 ];
 
-export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV Systems"];
+export const PRODUCTS: Product[] = [...HEAT_PUMP_PRODUCTS, ...BEAUTY_PRODUCTS];
 
-export const CATEGORIES: ProductCategory[] = ["Alira X Series","Cora Series","Lite Series","DTXF-T Series","Floor Standing","XL Premium Series","Multi Outdoor Units","Multi Indoor Units","VRV IV-S Outdoor"];
+export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV Systems","Beauty Tech & Skincare"];
+
+export const CATEGORIES: ProductCategory[] = ["Alira X Series","Cora Series","Lite Series","DTXF-T Series","Floor Standing","XL Premium Series","Multi Outdoor Units","Multi Indoor Units","VRV IV-S Outdoor","Microcurrent Devices","Device Attachments","Skincare"];
 
 export function formatNzd(amount: number): string {
   return `NZ$${amount.toLocaleString('en-NZ')}`;

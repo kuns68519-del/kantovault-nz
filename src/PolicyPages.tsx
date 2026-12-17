@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Award,
-  Banknote,
   CheckCircle2,
   Clock,
+  CreditCard,
   FileText,
   Mail,
   MapPin,
@@ -42,7 +42,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
   useEffect(() => {
     document.title = `${activeTab.title} — ${STORE_CONFIG.storeName}`;
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
     };
   }, [activeTab.title]);
 
@@ -68,7 +68,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Heat Pump Range
+        Back to the Store
       </a>
 
       {/* Page Switcher Tabs */}
@@ -104,7 +104,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <header>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                 <Award className="h-4 w-4" />
-                Auckland Climate Studio
+                Auckland, New Zealand
               </div>
               <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                 About {STORE_CONFIG.storeName}
@@ -118,27 +118,35 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <section className="space-y-3">
               <p>
                 <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an
-                independent New Zealand retailer specialising in Daikin heat pumps and air
-                conditioning — split system heat pumps, multi-split systems and VRV outdoor units.
-                All products are sold <strong>supply only</strong>; installation is not included
-                and must be carried out by a licensed refrigeration/air-conditioning technician and
-                electrician.
+                independent New Zealand retailer with two specialist ranges:
               </p>
+              <ul className="list-disc space-y-1.5 pl-5">
+                <li>
+                  <strong>Heat Pumps &amp; Air Conditioning</strong> — Daikin split system heat pumps,
+                  multi-split systems and VRV outdoor units. Heat pumps are sold{' '}
+                  <strong>supply only</strong>; installation is not included and must be carried out
+                  by a licensed refrigeration/air-conditioning technician and electrician.
+                </li>
+                <li>
+                  <strong>Beauty Tech &amp; Skincare</strong> — genuine NuFACE microcurrent devices,
+                  device attachments and skincare.
+                </li>
+              </ul>
               <p>
                 Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
                 clear New Zealand Dollar (NZD) pricing with zero hidden checkout fees, brand-new
-                units in original manufacturer packaging, and pay-on-arrival delivery or studio
-                pickup options designed for Kiwi households.
+                products in original manufacturer packaging, secure card payments and tracked
+                nationwide delivery designed for Kiwi households.
               </p>
             </section>
 
             <section className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
                 <PackageCheck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Brand-New Units</div>
+                <div className="mt-2 font-semibold text-[#111318]">Genuine, Brand-New Stock</div>
                 <p className="mt-1 text-xs">
-                  Every heat pump is checked before dispatch and shipped in its original Daikin
-                  manufacturer packaging.
+                  Every Daikin heat pump and NuFACE product is checked before dispatch and shipped in
+                  its original manufacturer packaging.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
@@ -146,16 +154,16 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <div className="mt-2 font-semibold text-[#111318]">Nationwide NZ Delivery</div>
                 <p className="mt-1 text-xs">
                   Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via tracked
-                  courier or freight, free on orders NZ$
+                  courier (freight for large heat pump units), free on orders NZ$
                   {STORE_CONFIG.shipping.freeThresholdNzd}+.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
-                <Banknote className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Pay on Arrival or Pickup</div>
+                <CreditCard className="h-5 w-5 text-[#C9922B]" />
+                <div className="mt-2 font-semibold text-[#111318]">Secure Card Payments</div>
                 <p className="mt-1 text-xs">
-                  Order with confidence using Cash on Delivery across New Zealand or Cash / EFTPOS
-                  at our Auckland studio.
+                  Pay by Visa, Mastercard, American Express, Apple Pay or Google Pay through
+                  Stripe&apos;s secure checkout.
                 </p>
               </div>
             </section>
@@ -165,7 +173,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Our Standards &amp; Consumer Protection
               </h2>
               <p>
-                All heat pumps listed on {STORE_CONFIG.domain} are brand new in original
+                All products listed on {STORE_CONFIG.domain} are brand new in original
                 manufacturer packaging and backed by our{' '}
                 <a
                   href="/shipping-returns"
@@ -184,8 +192,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>Fair Trading Act 1986</strong>.
               </p>
               <p>
-                Have a question about model selection, capacity (kW), delivery of large units, or
-                studio collection? Visit our{' '}
+                Have a question about heat pump sizing, delivery of large units or NuFACE attachment
+                compatibility? Visit our{' '}
                 <a
                   href="/contact"
                   onClick={(e) => {
@@ -252,8 +260,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.returns.windowDays} Days
                 </div>
                 <p className="mt-1 text-xs">
-                  Zero restocking fees on unused, uninstalled items in original manufacturer
-                  packaging.
+                  Zero restocking fees. Heat pumps: unused &amp; uninstalled. Beauty items: unopened
+                  &amp; sealed.
                 </p>
               </div>
             </section>
@@ -271,6 +279,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 (1–4 business days total including handling). Heat pump indoor and outdoor units
                 are large, bulky items and may be delivered by tracked courier or freight; larger
                 outdoor and VRV units can take longer to some rural and South Island addresses.
+                NuFACE beauty products are shipped by tracked courier.
               </p>
               <p>
                 <strong>Inspect on delivery:</strong> please check the packaging when your order
@@ -287,16 +296,15 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   Flat NZ${STORE_CONFIG.shipping.flatRateNzd}.00 NZD tracked courier fee.
                 </li>
                 <li>
-                  <strong>Auckland Studio Pickup:</strong> Free pickup by appointment at{' '}
-                  {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
-                  {STORE_CONFIG.address.postcode} ({STORE_CONFIG.hours}).
+                  <strong>Delivery only:</strong> all orders are delivered to your nominated New
+                  Zealand address — we do not offer in-person collection.
                 </li>
               </ul>
             </section>
 
             <section className="space-y-3">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                2. 30-Day Change-of-Mind Returns &amp; Exchanges
+                2. 30-Day Change-of-Mind Returns — Heat Pumps &amp; Air Conditioning
               </h2>
               <p>
                 You may return any unused heat pump or accessory within{' '}
@@ -308,6 +316,32 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 restocking fee. For change-of-mind returns, return courier/freight costs are the
                 customer&apos;s responsibility.
               </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                3. 30-Day Change-of-Mind Returns — Beauty Tech &amp; Skincare
+              </h2>
+              <p>
+                For hygiene reasons, NuFACE microcurrent devices, device attachments and skincare
+                (including serums, gels and activators) can only be returned for change of mind
+                within <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery if they
+                are <strong>unopened, unused and still sealed</strong> in their original packaging.
+                Opened, used or unsealed beauty items cannot be accepted as change-of-mind returns.
+                There is <strong>NZ$0</strong> restocking fee; change-of-mind return postage is the
+                customer&apos;s responsibility.
+              </p>
+              <p>
+                This does not affect your rights for faulty items: a beauty device or product that
+                is faulty or not as described is handled under the Consumer Guarantees Act (see
+                section 4).
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                How to Return an Item
+              </h2>
               <p>
                 To initiate a return, email{' '}
                 <a
@@ -316,11 +350,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>{' '}
-                with your order reference (
-                <code className="rounded bg-[#F4F2EC] px-1.5 py-0.5 font-mono text-xs text-[#111318]">
-                  KV-NZ-2026-XXXX
-                </code>
-                ). Returns should be sent via tracked courier or freight to:
+                with your order number (shown on your order confirmation and email). Returns
+                should be sent via tracked courier or freight to:
               </p>
               <div className="rounded-xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 font-mono text-xs text-[#111318]">
                 {STORE_CONFIG.legalName} — Returns
@@ -334,7 +365,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-3">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Damaged or Faulty Items, Refunds &amp; NZ Consumer Guarantees Act
+                4. Damaged or Faulty Items, Refunds &amp; NZ Consumer Guarantees Act
               </h2>
               <p>
                 Every customer is fully protected under the{' '}
@@ -345,23 +376,22 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 faulty or damaged items.
               </p>
               <p>
-                Once your return is received and inspected at our Auckland studio, approved refunds
-                are processed within <strong>{STORE_CONFIG.returns.refundDays}</strong> via direct
-                New Zealand bank transfer (or refunded directly to your EFTPOS card for in-studio
-                pickup orders).
+                Once your return is received and inspected, approved refunds are processed within{' '}
+                <strong>{STORE_CONFIG.returns.refundDays}</strong> back to the original card used
+                for payment.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                4. Payment on Delivery &amp; Studio Pickup
+                5. Payment
               </h2>
               <p>
-                We accept <strong>Cash on Delivery (Pay on Arrival)</strong> for{' '}
-                <strong>{STORE_CONFIG.shipping.carrier}</strong> deliveries across New Zealand and{' '}
-                <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at our Grey Lynn
-                studio. No online prepayment or COD surcharge is added at checkout, and a detailed
-                NZD Order Receipt is issued with every order.
+                We accept <strong>credit and debit cards</strong> (Visa, Mastercard, American
+                Express) as well as Apple Pay and Google Pay where available, processed through{' '}
+                <strong>Stripe secure checkout</strong>. Your card is charged when you place your
+                order, there is no card surcharge, and a detailed NZD order confirmation is emailed
+                with every order. We never see or store your full card details.
               </p>
             </section>
           </article>
@@ -400,8 +430,10 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <p>
                 We use your contact and address details solely to issue order receipts, answer
                 support inquiries, and book tracked deliveries with our New Zealand courier
-                partners ({STORE_CONFIG.shipping.carrier}). We never sell, rent, or trade your
-                personal details to third-party marketers.
+                partners ({STORE_CONFIG.shipping.carrier}). Card payments are processed by{' '}
+                <strong>Stripe</strong>, which receives your payment details directly under its own
+                privacy policy — we never see or store your full card number. We never sell, rent,
+                or trade your personal details to third-party marketers.
               </p>
             </section>
 
@@ -414,8 +446,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <code className="rounded bg-[#F4F2EC] px-1.5 py-0.5 font-mono text-xs text-[#111318]">
                   localStorage
                 </code>{' '}
-                strictly to remember items in your Vault Bag and Watchlist between page views. No
-                third-party ad-tracking pixels are active by default.
+                strictly to remember items in your Vault Bag and Watchlist between page views. We
+                record basic, cookie-free visit statistics (pages viewed, referring site or
+                campaign, and add-to-bag events) to understand how the store is used; these are not
+                linked to your name or contact details. No third-party ad-tracking pixels are
+                active by default.
               </p>
             </section>
 
@@ -471,32 +506,32 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               </p>
               <p>
                 <strong>{DISCOUNT_PERCENT}% off sale:</strong> where a product shows a
-                struck-through regular price alongside a sale price, the displayed sale price
-                (already reduced by {DISCOUNT_PERCENT}%) is the price charged for your order. No
-                discount code is required.
+                struck-through regular price alongside a sale price, the displayed sale price is
+                the price charged for your order. No discount code is required.
               </p>
             </section>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                2. Orders, Cash on Delivery &amp; Studio Pickup
+                2. Orders &amp; Card Payments
               </h2>
               <p>
-                Orders can be placed using <strong>Cash on Delivery (Pay on Arrival)</strong>{' '}
-                anywhere in New Zealand or{' '}
-                <strong>Auckland Studio Pay on Pickup (Cash / EFTPOS)</strong> at{' '}
-                {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}{' '}
-                {STORE_CONFIG.address.postcode}. Payment is collected upon delivery or collection,
-                with no extra COD surcharge, and an NZD Order Receipt is issued with every order.
+                Orders are paid online by <strong>credit or debit card</strong> (Visa, Mastercard,
+                American Express, plus Apple Pay / Google Pay where available) through{' '}
+                <strong>Stripe secure checkout</strong>. Your card is charged in NZD when you place
+                your order, with no card surcharge. Your order is confirmed once payment succeeds,
+                and an NZD order confirmation is emailed to you. All orders are delivered to your
+                nominated New Zealand address; in-person collection is not available.
               </p>
             </section>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Supply Only &amp; Licensed Installation
+                3. Heat Pumps: Supply Only &amp; Licensed Installation
               </h2>
               <p>
-                All heat pumps and air conditioning units are sold <strong>supply only</strong>.
+                This clause applies to heat pump and air conditioning products only. All heat pumps
+                and air conditioning units are sold <strong>supply only</strong>.
                 Installation, refrigerant piping, electrical connection, brackets and
                 commissioning are not included. Heat pumps must be installed by a licensed
                 refrigeration/air-conditioning technician and a registered electrician in
@@ -508,7 +543,27 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                4. Consumer Guarantees &amp; Governing Law
+                4. Beauty Tech &amp; Skincare (NuFACE)
+              </h2>
+              <p>
+                All NuFACE devices, attachments and skincare sold by {STORE_CONFIG.storeName} are
+                genuine, brand-new products in their original packaging. Please read and follow
+                the manufacturer&apos;s instructions, safety information and contraindications
+                supplied with each product before use, and consult a medical professional if you
+                are unsure whether a product is suitable for you.
+              </p>
+              <p>
+                Device attachments are model-specific: Trinity Classic attachments fit the original
+                NuFACE Trinity only, and TRINITY+ attachments fit the TRINITY+ device only. Each
+                listing states compatibility — please check it before ordering. For hygiene
+                reasons, beauty items can only be returned for change of mind if unopened, unused
+                and sealed (see our Shipping &amp; Returns Policy).
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                5. Consumer Guarantees &amp; Governing Law
               </h2>
               <p>
                 Nothing in these terms limits your rights under the{' '}
@@ -526,14 +581,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                   <MapPin className="h-4 w-4" />
-                  Auckland Climate Studio
+                  Auckland, New Zealand
                 </div>
                 <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                  Questions about a heat pump model, capacity, delivery scheduling for large units,
-                  or Auckland studio pickup? Reach our local team directly.
+                  Questions about a heat pump model or capacity, NuFACE attachment compatibility,
+                  payment, or delivery scheduling? Reach our local team directly.
                 </p>
               </div>
 
@@ -570,12 +625,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 text-xs text-[#4B5563]">
                 <div className="flex items-center gap-1.5 font-semibold text-[#111318]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
-                  Customer Support &amp; Studio Pickup
+                  Customer Support
                 </div>
                 <p className="mt-1 leading-relaxed">
-                  We answer all email inquiries within <strong>1 business day</strong>. Studio
-                  pickup orders can be collected by appointment during our weekday hours in Grey
-                  Lynn, Auckland.
+                  We answer all email inquiries within <strong>1 business day</strong>. All orders
+                  are delivered nationwide by tracked courier or freight — we do not offer
+                  in-person collection.
                 </p>
               </div>
             </div>
@@ -659,7 +714,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                     >
                       <option>Product &amp; Stock Inquiry</option>
                       <option>Order Status / Courier Tracking</option>
-                      <option>Auckland Studio Pickup</option>
+                      <option>Payment &amp; Checkout</option>
                       <option>Returns &amp; Faulty Items</option>
                     </select>
                   </div>

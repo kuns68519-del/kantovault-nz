@@ -1,4 +1,4 @@
-export type Era = 'Split System Heat Pumps' | 'Multi-Split Systems' | 'VRV Systems';
+export type Era = 'Split System Heat Pumps' | 'Multi-Split Systems' | 'VRV Systems' | 'Beauty Tech & Skincare';
 
 export type ProductCategory =
   | 'Alira X Series'
@@ -9,7 +9,10 @@ export type ProductCategory =
   | 'XL Premium Series'
   | 'Multi Outdoor Units'
   | 'Multi Indoor Units'
-  | 'VRV IV-S Outdoor';
+  | 'VRV IV-S Outdoor'
+  | 'Microcurrent Devices'
+  | 'Device Attachments'
+  | 'Skincare';
 
 export interface ProductSpec {
   label: string;
@@ -21,6 +24,7 @@ export interface ProductVariant {
   name: string;
   hex: string;
   sku: string;
+  gtin?: string;
   imageUrl: string;
   gallery: string[];
   feedGallery: string[];
@@ -39,6 +43,8 @@ export interface Product {
   googleCategory: string;
   brand: string;
   mpn: string;
+  /** Manufacturer barcode (GTIN/UPC/EAN), when known. */
+  gtin?: string;
   /** Selling price in NZD (already 30% off the regular price). Used for cart, checkout, JSON-LD and the GMC feed. */
   priceNzd: number;
   /** Regular (pre-discount) price in NZD — shown struck-through on the website only. */
