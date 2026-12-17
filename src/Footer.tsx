@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandMark } from './BrandMark';
 import { Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { Era } from './types';
 import { DISCOUNT_PERCENT, ERAS } from './products';
@@ -25,12 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
           <div className="md:col-span-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2D323E] bg-[#191C24]">
-                <svg viewBox="0 0 64 64" className="h-5 w-5" aria-hidden="true">
-                  <rect x="12" y="24" width="40" height="26" rx="4" fill="none" stroke="#C9922B" strokeWidth="3.5" />
-                  <rect x="18" y="15" width="11" height="9" rx="2" fill="#C9922B" />
-                  <rect x="35" y="15" width="11" height="9" rx="2" fill="#C9922B" />
-                  <line x1="32" y1="24" x2="32" y2="50" stroke="#C9922B" strokeWidth="2.5" opacity="0.65" />
-                </svg>
+                <BrandMark className="h-6 w-6" />
               </div>
               <span className="font-serif text-lg font-semibold text-white">
                 {STORE_CONFIG.storeName}
