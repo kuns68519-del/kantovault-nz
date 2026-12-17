@@ -103,7 +103,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your Vault Bag is empty
               </h3>
               <p className="mt-1 max-w-xs text-xs text-[#6B7280]">
-                Explore our {PRODUCTS.length} Daikin heat pumps and NuFACE beauty tech products — all{' '}
+                Explore our {PRODUCTS.length} Daikin heat pumps and premium beauty tech products — all{' '}
                 {DISCOUNT_PERCENT}% off.
               </p>
               <button

@@ -21,7 +21,7 @@ const PILLARS = [
   {
     icon: PackageCheck,
     title: 'Genuine, Brand-New Stock',
-    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer) and genuine NuFACE devices, attachments and skincare in original packaging.',
+    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer) and genuine beauty tech from brands like NuFACE, FOREO, LYMA and Therabody, in original packaging.',
   },
 ];
 
@@ -43,8 +43,12 @@ const FAQS = [
     a: 'Attachments are device-specific. Trinity Classic attachments (e.g. the Trinity Classic LED Wrinkle Reducer and Lip & Eye attachment) fit the original NuFACE Trinity only. TRINITY+ attachments fit the TRINITY+ device only. Neither fits the MINI+. Each attachment listing shows a compatibility notice — please check it before ordering.',
   },
   {
-    q: 'Are your NuFACE products genuine?',
-    a: 'Yes. All NuFACE devices, attachments and skincare we sell are genuine, brand-new products in their original sealed packaging. Please follow the manufacturer’s instructions supplied with each product.',
+    q: 'Are your beauty tech products genuine?',
+    a: 'Yes. All beauty devices, attachments and skincare we sell — from NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare and the other brands in our range — are genuine, brand-new products in their original sealed packaging. Please follow the manufacturer’s instructions supplied with each product.',
+  },
+  {
+    q: 'How should I use an LED light therapy mask or device?',
+    a: 'Always read and follow the manufacturer’s instructions, including recommended session length, frequency and eye-safety guidance. LED devices are not suitable for everyone — do not use them if you are photosensitive or taking photosensitising medication, and check with your doctor first if you are pregnant, have a medical condition or are unsure whether a device is right for you.',
   },
   {
     q: 'Can I return a product?',
@@ -85,8 +89,8 @@ export const TrustSection: React.FC = () => {
             Comfort at home, confidence in your skin.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
-            Whether you&apos;re heating a bedroom with a compact Daikin split system or adding a
-            NuFACE microcurrent device to your routine, every product is brand new with transparent
+            Whether you&apos;re heating a bedroom with a compact Daikin split system or adding an LED
+            mask or microcurrent device to your routine, every product is brand new with transparent
             NZD pricing — now {DISCOUNT_PERCENT}% off across both ranges.
           </p>
         </div>
@@ -152,8 +156,8 @@ export const TrustSection: React.FC = () => {
                   Be first to hear about new models and restocks.
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
-                  Get updates when popular Daikin heat pumps and NuFACE devices, attachments and
-                  skincare are back in stock.
+                  Get updates when popular Daikin heat pumps and beauty tech from NuFACE, FOREO,
+                  LYMA and more are back in stock.
                 </p>
               </div>
 

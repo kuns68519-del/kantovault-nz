@@ -57,6 +57,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
   const total = subtotal + shipping;
   const hasHeatPump = items.some((i) => isHeatPump(i.product));
   const hasBeauty = items.some((i) => !isHeatPump(i.product));
+  const beautyBrands = Array.from(
+    new Set(items.filter((i) => !isHeatPump(i.product)).map((i) => i.product.brand))
+  );
+  const beautyBrandsLabel =
+    beautyBrands.length === 1 ? beautyBrands[0] : 'brand-name products';
+  const hasAttachment = items.some((i) => i.product.category === 'Device Attachments');
 
   const openPolicy = (policyPath: string) => {
     onClose();
@@ -165,7 +171,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                             <div className="line-clamp-2 font-semibold text-[#111318]">{item.product.name}</div>
                             <div className="mt-0.5 font-mono text-[10px] text-[#6B7280]">
                               {item.variantName ? `Colour: ${item.variantName} • ` : ''}
-                              {item.variantSku ?? item.product.mpn} • Qty {item.quantity} × {formatNzd(item.product.priceNzd)}
+                              {item.variantSku ?? (item.product.mpn || item.product.sku)} • Qty {item.quantity} × {formatNzd(item.product.priceNzd)}
                               {item.product.compareAtNzd > item.product.priceNzd && (
                                 <span className="ml-1 line-through">{formatNzd(item.product.compareAtNzd)}</span>
                               )}
@@ -213,9 +219,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                 <div className="flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D]">
                   <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
                   <span>
-                    <strong>Genuine NuFACE.</strong> For hygiene reasons, beauty devices, attachments
-                    and skincare can only be returned unopened and unused. Please check attachment
-                    compatibility before ordering.
+                    <strong>Genuine {beautyBrandsLabel}.</strong> For hygiene reasons, beauty devices, attachments
+                    and skincare can only be returned unopened and unused.
+                    {hasAttachment ? ' Please check attachment compatibility before ordering.' : ''}
                   </span>
                 </div>
               )}

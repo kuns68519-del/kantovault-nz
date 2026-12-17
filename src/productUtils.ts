@@ -32,13 +32,15 @@ export function getSpec(product: Product, label: string): string | undefined {
   return product.specs.find((s) => s.label.toLowerCase() === target)?.value;
 }
 
-/** Compatibility notice for NuFACE attachments (derived from the 'Compatible with' spec). */
+/** Compatibility notice for device attachments (derived from the 'Compatible with' spec). */
 export function getCompatibilityNote(product: Product): string | null {
   if (!isBeauty(product)) return null;
   const compatible = getSpec(product, 'Compatible with');
   if (!compatible) return null;
   const notCompatible = getSpec(product, 'Not compatible with');
-  return `Compatible with ${compatible}${notCompatible ? ` — not compatible with ${notCompatible}` : ''}. Attachment only; the device is sold separately.`;
+  return `Compatible with ${compatible}${notCompatible ? ` — not compatible with ${notCompatible}` : ''}.${
+    product.category === 'Device Attachments' ? ' Attachment only; the device is sold separately.' : ''
+  }`;
 }
 
 /** Short trust label shown next to the category on cards. */

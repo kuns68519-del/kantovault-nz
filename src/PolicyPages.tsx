@@ -42,7 +42,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
   useEffect(() => {
     document.title = `${activeTab.title} — ${STORE_CONFIG.storeName}`;
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
     };
   }, [activeTab.title]);
 
@@ -128,8 +128,10 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   by a licensed refrigeration/air-conditioning technician and electrician.
                 </li>
                 <li>
-                  <strong>Beauty Tech &amp; Skincare</strong> — genuine NuFACE microcurrent devices,
-                  device attachments and skincare.
+                  <strong>Beauty Tech &amp; Skincare</strong> — genuine LED light therapy, microcurrent
+                  and facial devices, body &amp; wellness tech, device attachments and skincare from
+                  brands including NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare, MZ Skin,
+                  HigherDOSE and more.
                 </li>
               </ul>
               <p>
@@ -145,7 +147,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <PackageCheck className="h-5 w-5 text-[#C9922B]" />
                 <div className="mt-2 font-semibold text-[#111318]">Genuine, Brand-New Stock</div>
                 <p className="mt-1 text-xs">
-                  Every Daikin heat pump and NuFACE product is checked before dispatch and shipped in
+                  Every Daikin heat pump and beauty tech product is checked before dispatch and shipped in
                   its original manufacturer packaging.
                 </p>
               </div>
@@ -192,7 +194,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>Fair Trading Act 1986</strong>.
               </p>
               <p>
-                Have a question about heat pump sizing, delivery of large units or NuFACE attachment
+                Have a question about heat pump sizing, delivery of large units or beauty device
                 compatibility? Visit our{' '}
                 <a
                   href="/contact"
@@ -279,7 +281,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 (1–4 business days total including handling). Heat pump indoor and outdoor units
                 are large, bulky items and may be delivered by tracked courier or freight; larger
                 outdoor and VRV units can take longer to some rural and South Island addresses.
-                NuFACE beauty products are shipped by tracked courier.
+                Beauty tech and skincare products are shipped by tracked courier.
               </p>
               <p>
                 <strong>Inspect on delivery:</strong> please check the packaging when your order
@@ -323,7 +325,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 3. 30-Day Change-of-Mind Returns — Beauty Tech &amp; Skincare
               </h2>
               <p>
-                For hygiene reasons, NuFACE microcurrent devices, device attachments and skincare
+                For hygiene reasons, beauty devices (including LED masks, microcurrent, facial and
+                body devices), device attachments and skincare
                 (including serums, gels and activators) can only be returned for change of mind
                 within <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery if they
                 are <strong>unopened, unused and still sealed</strong> in their original packaging.
@@ -543,21 +546,24 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                4. Beauty Tech &amp; Skincare (NuFACE)
+                4. Beauty Tech &amp; Skincare
               </h2>
               <p>
-                All NuFACE devices, attachments and skincare sold by {STORE_CONFIG.storeName} are
-                genuine, brand-new products in their original packaging. Please read and follow
-                the manufacturer&apos;s instructions, safety information and contraindications
-                supplied with each product before use, and consult a medical professional if you
-                are unsure whether a product is suitable for you.
+                All beauty devices (including LED light therapy, microcurrent, facial and body
+                devices), attachments and skincare sold by {STORE_CONFIG.storeName} — from NuFACE,
+                FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare and the other brands in our range
+                — are genuine, brand-new products in their original packaging. Please read and
+                follow the manufacturer&apos;s instructions, safety information and
+                contraindications supplied with each product before use, and consult a medical
+                professional if you are unsure whether a product is suitable for you.
               </p>
               <p>
-                Device attachments are model-specific: Trinity Classic attachments fit the original
-                NuFACE Trinity only, and TRINITY+ attachments fit the TRINITY+ device only. Each
-                listing states compatibility — please check it before ordering. For hygiene
-                reasons, beauty items can only be returned for change of mind if unopened, unused
-                and sealed (see our Shipping &amp; Returns Policy).
+                Device attachments are model-specific — for example, NuFACE Trinity Classic
+                attachments fit the original NuFACE Trinity only, and TRINITY+ attachments fit the
+                TRINITY+ device only. Where relevant, each listing states compatibility — please
+                check it before ordering. For hygiene reasons, beauty items can only be returned
+                for change of mind if unopened, unused and sealed (see our Shipping &amp; Returns
+                Policy).
               </p>
             </section>
 
@@ -587,7 +593,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                  Questions about a heat pump model or capacity, NuFACE attachment compatibility,
+                  Questions about a heat pump model or capacity, a beauty device or attachment,
                   payment, or delivery scheduling? Reach our local team directly.
                 </p>
               </div>

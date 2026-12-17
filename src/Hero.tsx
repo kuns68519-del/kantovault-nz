@@ -53,7 +53,7 @@ export const Hero: React.FC<HeroProps> = ({
 
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#DC2626] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-xs">
             <Tag className="h-3.5 w-3.5" />
-            <span>{DISCOUNT_PERCENT}% off Daikin &amp; NuFACE</span>
+            <span>{DISCOUNT_PERCENT}% off Daikin &amp; premium beauty tech</span>
           </div>
 
           <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#111318] sm:text-5xl lg:text-[54px]">
@@ -63,8 +63,9 @@ export const Hero: React.FC<HeroProps> = ({
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
             Two specialist ranges, one New Zealand store: brand-new Daikin heat pumps and air
-            conditioning (supply only), and genuine NuFACE microcurrent devices, attachments and
-            skincare — with transparent NZD pricing and nationwide delivery from Auckland.
+            conditioning (supply only), and genuine beauty tech — LED masks, microcurrent and facial
+            devices from brands like NuFACE, FOREO, LYMA, Therabody and Dr. Dennis Gross — with
+            transparent NZD pricing and nationwide delivery from Auckland.
           </p>
 
           {/* CTAs */}
@@ -105,7 +106,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
             <div>
               <div className="font-mono text-2xl font-bold text-[#111318]">{formatNzd(beautyFromPrice)}</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">NuFACE From</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Beauty Tech From</div>
             </div>
             <div>
               <div className="font-mono text-2xl font-bold text-[#DC2626]">{DISCOUNT_PERCENT}% Off</div>

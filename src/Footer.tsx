@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             </div>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#9CA3AF]">
               Aotearoa&apos;s online store for Daikin heat pumps &amp; air conditioning (supply only)
-              and genuine NuFACE beauty tech &amp; skincare — {DISCOUNT_PERCENT}% off, delivered
+              and genuine premium beauty tech &amp; skincare — {DISCOUNT_PERCENT}% off, delivered
               nationwide from Auckland.
             </p>
             <div className="mt-4 space-y-1.5 text-xs text-[#D1D5DB]">

@@ -12,7 +12,10 @@ export type ProductCategory =
   | 'VRV IV-S Outdoor'
   | 'Microcurrent Devices'
   | 'Device Attachments'
-  | 'Skincare';
+  | 'Skincare'
+  | 'LED Light Therapy'
+  | 'Facial Devices'
+  | 'Body & Wellness';
 
 export interface ProductSpec {
   label: string;

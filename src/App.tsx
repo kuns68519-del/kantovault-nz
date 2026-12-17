@@ -52,6 +52,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedEra, setSelectedEra] = useState<EraFilter>('All');
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'All'>('All');
+  const [selectedBrand, setSelectedBrand] = useState<string>('All');
   const [priceTier, setPriceTier] = useState<PriceTier>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [showWatchlistOnly, setShowWatchlistOnly] = useState(false);
@@ -189,15 +190,36 @@ export function App() {
     [selectedEra]
   );
 
+  const visibleBrands = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of PRODUCTS) {
+      if (!matchesEraFilter(p, selectedEra)) continue;
+      if (selectedCategory !== 'All' && p.category !== selectedCategory) continue;
+      counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1);
+    }
+    return Array.from(counts, ([brand, count]) => ({ brand, count })).sort((a, b) =>
+      a.brand.localeCompare(b.brand)
+    );
+  }, [selectedEra, selectedCategory]);
+
+  // Drop a brand selection that no longer exists in the current tab/category.
+  useEffect(() => {
+    if (selectedBrand !== 'All' && !visibleBrands.some((b) => b.brand === selectedBrand)) {
+      setSelectedBrand('All');
+    }
+  }, [visibleBrands, selectedBrand]);
+
   const handleSelectEra = useCallback((era: EraFilter) => {
     setSelectedEra(era);
     setSelectedCategory('All');
+    setSelectedBrand('All');
   }, []);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
       if (!matchesEraFilter(p, selectedEra)) return false;
+      if (selectedBrand !== 'All' && p.brand !== selectedBrand) return false;
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
       if (showWatchlistOnly && !watchlist.includes(p.id)) return false;
 
@@ -231,7 +253,7 @@ export function App() {
       if (sortBy === 'capacity-desc') return byCapacity(a, b, -1);
       return b.demandScore - a.demandScore || b.priceNzd - a.priceNzd;
     });
-  }, [searchQuery, selectedEra, selectedCategory, priceTier, sortBy, showWatchlistOnly, watchlist]);
+  }, [searchQuery, selectedEra, selectedCategory, selectedBrand, priceTier, sortBy, showWatchlistOnly, watchlist]);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = cart.reduce((sum, item) => sum + item.product.priceNzd * item.quantity, 0);
@@ -369,6 +391,7 @@ export function App() {
     setSearchQuery('');
     setSelectedEra('All');
     setSelectedCategory('All');
+    setSelectedBrand('All');
     setPriceTier('all');
     setSortBy('featured');
     setShowWatchlistOnly(false);
@@ -435,7 +458,7 @@ export function App() {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
               The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin heat pumps
-              and NuFACE beauty tech, or visit our Contact page for assistance.
+              and premium beauty tech, or visit our Contact page for assistance.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -479,7 +502,7 @@ export function App() {
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#9B6D16]">
-                    {DISCOUNT_PERCENT}% Off Sale • {PRODUCTS.length} Products • Daikin &amp; NuFACE
+                    {DISCOUNT_PERCENT}% Off Sale • {PRODUCTS.length} Products • Daikin &amp; Premium Beauty Tech
                   </span>
                   <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
                     Heat Pumps &amp; Beauty Tech
@@ -557,6 +580,23 @@ export function App() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 border-t border-[#F3F1EC] pt-3 lg:border-t-0 lg:pt-0">
+                  {/* Brand Select (only when the current tab has more than one brand) */}
+                  {visibleBrands.length > 1 && (
+                    <select
+                      aria-label="Filter by brand"
+                      value={selectedBrand}
+                      onChange={(e) => setSelectedBrand(e.target.value)}
+                      className="max-w-[11rem] rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#111318] focus:border-[#C9922B] focus:outline-none"
+                    >
+                      <option value="All">All Brands</option>
+                      {visibleBrands.map(({ brand, count }) => (
+                        <option key={brand} value={brand}>
+                          {brand} ({count})
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
                   {/* Price Tier Select */}
                   <div className="inline-flex items-center gap-1.5">
                     <SlidersHorizontal className="h-3.5 w-3.5 text-[#9B6D16]" />
@@ -607,6 +647,7 @@ export function App() {
                 {(searchQuery ||
                   selectedEra !== 'All' ||
                   selectedCategory !== 'All' ||
+                  selectedBrand !== 'All' ||
                   priceTier !== 'all' ||
                   showWatchlistOnly) && (
                   <button
@@ -640,7 +681,7 @@ export function App() {
                 </div>
               ) : (
                 <div
-                  key={selectedEra + selectedCategory + priceTier + sortBy}
+                  key={selectedEra + selectedCategory + selectedBrand + priceTier + sortBy}
                   className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
                 >
                   {filteredProducts.map((product, i) => (

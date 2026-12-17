@@ -112,12 +112,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     }
 
     const activeGtin = selectedVariant ? selectedVariant.gtin : product.gtin;
+    const activeMpn = selectedVariant ? selectedVariant.sku : product.mpn;
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: displayName,
       sku: activeSku,
-      mpn: selectedVariant ? selectedVariant.sku : product.mpn,
+      ...(activeMpn ? { mpn: activeMpn } : {}),
       ...(activeGtin ? { gtin: activeGtin } : {}),
       color: selectedVariant ? selectedVariant.name : product.color,
       image: feedImages,
@@ -180,7 +181,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     jsonLdEl.textContent = JSON.stringify(schema);
 
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
       const existingScript = document.getElementById('product-jsonld');
       if (existingScript) existingScript.remove();
     };
@@ -370,7 +371,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
           <p className="mt-3 text-sm text-[#374151]">
             <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} •{' '}
-            {heatPump ? 'Model' : 'SKU'} <span className="font-mono">{selectedVariant ? selectedVariant.sku : product.mpn}</span>
+            {heatPump ? 'Model' : 'SKU'}{' '}
+            <span className="font-mono">{selectedVariant ? selectedVariant.sku : product.mpn || product.sku}</span>
           </p>
 
           {heatPump ? (
