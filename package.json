@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "KantoVault NZ — Educational Building Blocks & Giant Plush Toys for New Zealand",
+  "description": "KantoVault NZ — Daikin Heat Pumps & Air Conditioning (supply only) for New Zealand",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

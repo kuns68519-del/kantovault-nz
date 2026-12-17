@@ -90,34 +90,40 @@ function kantovaultGmcSeoPlugin(): Plugin {
         ],
       };
 
+      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
+      const homeDescription =
+        'Shop Daikin split system heat pumps, multi-split and VRV systems in New Zealand — 30% off, supply only, transparent NZD pricing and nationwide delivery from Auckland.';
+      const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
+      const ogImage = `${base}${ogProduct.imageUrl}`;
+
       const homeExtraHead = [
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="${escapeHtml(STORE_CONFIG.storeName)}" />`,
-        `<meta property="og:title" content="${escapeHtml(STORE_CONFIG.storeName)} — Building Blocks & Giant Plush Toys NZ" />`,
-        `<meta property="og:description" content="Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — transparent NZD pricing and fast tracked dispatch from Auckland." />`,
+        `<meta property="og:title" content="${escapeHtml(homeTitle)}" />`,
+        `<meta property="og:description" content="${escapeHtml(homeDescription)}" />`,
         `<meta property="og:url" content="${escapeHtml(base)}/" />`,
-        `<meta property="og:image" content="${escapeHtml(base)}/catalog/kv-tb-201-tan-1.jpg" />`,
+        `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
         `<script id="org-jsonld" type="application/ld+json">${JSON.stringify(orgJsonLd).replace(/</g, '\\u003c')}</script>`,
       ].join('\n    ');
 
       fs.writeFileSync(
         templatePath,
-        injectHead(
-          `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`,
-          `Shop educational building-block sets and oversized 91–100 cm plush teddy bears in New Zealand — transparent NZD pricing and fast tracked dispatch from Auckland.`,
-          `${base}/`,
-          homeExtraHead
-        ),
+        injectHead(homeTitle, homeDescription, `${base}/`, homeExtraHead),
         'utf8'
       );
 
       // 1. Static crawlable HTML + JSON-LD for every product landing page
-      const buildOffer = (offerUrl: string, priceNzd: number, shippingRate: string) => ({
+      const buildOffer = (
+        offerUrl: string,
+        priceNzd: number,
+        shippingRate: string,
+        inStock: boolean
+      ) => ({
         '@type': 'Offer',
         url: offerUrl,
         priceCurrency: STORE_CONFIG.shipping.currency,
         price: `${priceNzd}.00`,
-        availability: 'https://schema.org/InStock',
+        availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: STORE_CONFIG.storeName },
         shippingDetails: {
@@ -166,6 +172,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
             ? '0.00'
             : STORE_CONFIG.shipping.flatRateNzd.toFixed(2);
 
+        const inStock = product.stock > 0;
         const jsonLd =
           product.variants && product.variants.length > 0
             ? {
@@ -176,7 +183,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
                 url: canonicalUrl,
                 productGroupID: product.id,
                 variesBy: ['https://schema.org/color'],
-                brand: { '@type': 'Brand', name: 'KantoVault' },
+                brand: { '@type': 'Brand', name: product.brand },
                 hasVariant: product.variants.map((v) => ({
                   '@type': 'Product',
                   name: `${product.name} — ${v.name}`,
@@ -185,12 +192,13 @@ function kantovaultGmcSeoPlugin(): Plugin {
                   color: v.name,
                   image: v.feedGallery.map((img) => `${base}${img}`),
                   description: product.description,
-                  brand: { '@type': 'Brand', name: 'KantoVault' },
+                  brand: { '@type': 'Brand', name: product.brand },
                   category: product.googleCategory,
                   offers: buildOffer(
                     `${base}/product/${product.id}?color=${v.id}`,
                     product.priceNzd,
-                    shippingRate
+                    shippingRate,
+                    inStock
                   ),
                 })),
               }
@@ -199,13 +207,13 @@ function kantovaultGmcSeoPlugin(): Plugin {
                 '@type': 'Product',
                 name: product.name,
                 sku: product.sku,
-                mpn: product.sku,
+                mpn: product.mpn,
                 color: product.color,
                 image: feedImages,
                 description: product.description,
-                brand: { '@type': 'Brand', name: 'KantoVault' },
+                brand: { '@type': 'Brand', name: product.brand },
                 category: product.googleCategory,
-                offers: buildOffer(canonicalUrl, product.priceNzd, shippingRate),
+                offers: buildOffer(canonicalUrl, product.priceNzd, shippingRate, inStock),
               };
 
         const ogAndLd = [
@@ -236,12 +244,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — our building-block sets, giant plush teddy bears, local NZ dispatch, and customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin split system, multi-split and VRV heat pumps (supply only), with nationwide NZ delivery and local customer care.`,
         },
         {
           slug: 'shipping-returns',
           title: `Shipping & Returns Policy — ${STORE_CONFIG.storeName}`,
-          description: `New Zealand courier rates (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+), 1–3 business day delivery from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused items in original packaging.`,
+          description: `Nationwide New Zealand delivery by tracked courier/freight (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+) from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused, uninstalled heat pumps in original manufacturer packaging.`,
         },
         {
           slug: 'privacy',
@@ -251,7 +259,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'terms',
           title: `Terms of Service — ${STORE_CONFIG.storeName}`,
-          description: `Terms of Service, transparent NZD pricing, Cash on Delivery & Studio Pickup terms, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
+          description: `Terms of Service, supply-only and licensed installation terms, transparent NZD sale pricing, Cash on Delivery & Studio Pickup terms, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
         },
         {
           slug: 'contact',
@@ -278,6 +286,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
           p.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd
             ? '0.00'
             : STORE_CONFIG.shipping.flatRateNzd.toFixed(2);
+        const availability = p.stock > 0 ? 'in_stock' : 'out_of_stock';
 
         if (p.variants && p.variants.length > 0) {
           for (const v of p.variants) {
@@ -295,13 +304,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:description>${escapeXml(p.description)}</g:description>
       <g:link>${escapeXml(`${base}/product/${p.id}?color=${v.id}`)}</g:link>
       <g:image_link>${escapeXml(`${base}${v.feedGallery[0]}`)}</g:image_link>${extraImgs ? `\n${extraImgs}` : ''}
-      <g:availability>in_stock</g:availability>
+      <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>KantoVault</g:brand>
+      <g:brand>${escapeXml(p.brand)}</g:brand>
       <g:mpn>${escapeXml(v.sku)}</g:mpn>
       <g:color>${escapeXml(v.name)}</g:color>
-      <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
       <g:shipping>
@@ -325,12 +333,11 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:description>${escapeXml(p.description)}</g:description>
       <g:link>${escapeXml(`${base}/product/${p.id}`)}</g:link>
       <g:image_link>${escapeXml(`${base}${p.feedGallery[0]}`)}</g:image_link>${extraImgs ? `\n${extraImgs}` : ''}
-      <g:availability>in_stock</g:availability>
+      <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>KantoVault</g:brand>
-      <g:mpn>${escapeXml(p.sku)}</g:mpn>${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
-      <g:identifier_exists>no</g:identifier_exists>
+      <g:brand>${escapeXml(p.brand)}</g:brand>
+      <g:mpn>${escapeXml(p.mpn)}</g:mpn>${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
       <g:shipping>
@@ -347,7 +354,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Educational building-block sets and giant plush teddy bears shipped nationwide in New Zealand from Auckland.</description>
+    <description>Daikin split system heat pumps, multi-split and VRV air conditioning systems (supply only) delivered nationwide in New Zealand from Auckland.</description>
 ${feedItems.join('\n')}
   </channel>
 </rss>
