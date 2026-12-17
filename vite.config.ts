@@ -90,9 +90,9 @@ function kantovaultGmcSeoPlugin(): Plugin {
         ],
       };
 
-      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
+      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
       const homeDescription =
-        'Shop Daikin split system heat pumps, multi-split and VRV systems in New Zealand — 30% off, supply only, transparent NZD pricing and nationwide delivery from Auckland.';
+        'Shop Daikin heat pumps & air conditioning (supply only) and genuine NuFACE microcurrent devices, attachments & skincare in New Zealand — 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
       const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
       const ogImage = `${base}${ogProduct.imageUrl}`;
 
@@ -189,6 +189,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
                   name: `${product.name} — ${v.name}`,
                   sku: v.sku,
                   mpn: v.sku,
+                  ...(v.gtin ? { gtin: v.gtin } : {}),
                   color: v.name,
                   image: v.feedGallery.map((img) => `${base}${img}`),
                   description: product.description,
@@ -208,6 +209,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
                 name: product.name,
                 sku: product.sku,
                 mpn: product.mpn,
+                ...(product.gtin ? { gtin: product.gtin } : {}),
                 color: product.color,
                 image: feedImages,
                 description: product.description,
@@ -244,12 +246,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin split system, multi-split and VRV heat pumps (supply only), with nationwide NZ delivery and local customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) and genuine NuFACE beauty tech & skincare, with nationwide NZ delivery and local customer care.`,
         },
         {
           slug: 'shipping-returns',
           title: `Shipping & Returns Policy — ${STORE_CONFIG.storeName}`,
-          description: `Nationwide New Zealand delivery by tracked courier/freight (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+) from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused, uninstalled heat pumps in original manufacturer packaging.`,
+          description: `Nationwide New Zealand delivery by tracked courier/freight (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+) from Auckland, ${STORE_CONFIG.returns.windowDays}-day returns on unused, uninstalled heat pumps, and unopened, sealed beauty tech & skincare.`,
         },
         {
           slug: 'privacy',
@@ -259,7 +261,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'terms',
           title: `Terms of Service — ${STORE_CONFIG.storeName}`,
-          description: `Terms of Service, supply-only and licensed installation terms, transparent NZD sale pricing, Cash on Delivery & Studio Pickup terms, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
+          description: `Terms of Service, heat pump supply-only and licensed installation terms, NuFACE beauty tech terms, transparent NZD sale pricing, secure card payments via Stripe, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
         },
         {
           slug: 'contact',
@@ -308,7 +310,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
       <g:brand>${escapeXml(p.brand)}</g:brand>
-      <g:mpn>${escapeXml(v.sku)}</g:mpn>
+      <g:mpn>${escapeXml(v.sku)}</g:mpn>${v.gtin ? `\n      <g:gtin>${escapeXml(v.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}
       <g:color>${escapeXml(v.name)}</g:color>
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
@@ -337,7 +339,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
       <g:brand>${escapeXml(p.brand)}</g:brand>
-      <g:mpn>${escapeXml(p.mpn)}</g:mpn>${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
+      <g:mpn>${escapeXml(p.mpn)}</g:mpn>${p.gtin ? `\n      <g:gtin>${escapeXml(p.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
       <g:shipping>
@@ -354,12 +356,48 @@ function kantovaultGmcSeoPlugin(): Plugin {
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Daikin split system heat pumps, multi-split and VRV air conditioning systems (supply only) delivered nationwide in New Zealand from Auckland.</description>
+    <description>Daikin heat pumps &amp; air conditioning (supply only) and genuine NuFACE beauty tech &amp; skincare, delivered nationwide in New Zealand from Auckland.</description>
 ${feedItems.join('\n')}
   </channel>
 </rss>
 `;
       fs.writeFileSync(path.join(distDir, 'merchant-feed.xml'), feedXml, 'utf8');
+
+      // 3b. Server-side price list for the admin checkout API (never trust browser prices)
+      const checkoutCatalog = {
+        currency: STORE_CONFIG.shipping.currency,
+        shipping: {
+          freeThreshold: STORE_CONFIG.shipping.freeThresholdNzd,
+          flatRate: STORE_CONFIG.shipping.flatRateNzd,
+          label: STORE_CONFIG.shipping.carrier,
+          minDays: STORE_CONFIG.shipping.transitDaysMin,
+          maxDays: STORE_CONFIG.shipping.transitDaysMax,
+        },
+        products: PRODUCTS.map((p) => ({
+          id: p.id,
+          name: p.name,
+          sku: p.sku,
+          price: p.priceNzd,
+          image: `${base}${p.imageUrl}`,
+          available: p.stock > 0,
+          maxQty: p.stock,
+          ...(p.variants && p.variants.length > 0
+            ? {
+                variants: p.variants.map((v) => ({
+                  id: v.id,
+                  name: v.name,
+                  sku: v.sku,
+                  image: `${base}${v.imageUrl}`,
+                })),
+              }
+            : {}),
+        })),
+      };
+      fs.writeFileSync(
+        path.join(distDir, 'checkout-catalog.json'),
+        JSON.stringify(checkoutCatalog, null, 2),
+        'utf8'
+      );
 
       // 4. Sitemap & robots.txt
       const urls = [
@@ -382,4 +420,8 @@ ${urls.map((u) => `  <url><loc>${escapeXml(u)}</loc></url>`).join('\n')}
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), kantovaultGmcSeoPlugin()],
+  build: {
+    // Product catalogue data is bundled into the app; silence the default 500 kB warning.
+    chunkSizeWarningLimit: 800,
+  },
 });
