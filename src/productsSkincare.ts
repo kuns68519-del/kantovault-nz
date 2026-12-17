@@ -3,7 +3,7 @@ import { Product } from './types';
 
 export const SKINCARE_PRODUCTS: Product[] = [
   {
-    "id": "kv-sk-dr-dennis-gross-drx-spectralite-eyecare-max-pro-device",
+    "id": "kv-sk-dr-dennis-gross-drx-spectralite-eyecare-max",
     "sku": "KV-14895531",
     "code": 501,
     "name": "Dr. Dennis Gross DRx SpectraLite EyeCare Max Pro Device",
@@ -18,8 +18,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 460,
     "capacityKw": 0,
     "badge": "Dr. Dennis Gross Skincare",
-    "stock": 7,
-    "demandScore": 84,
+    "stock": 4,
+    "demandScore": 80,
     "shortSpec": "Dr. Dennis Gross Skincare • LED Light Therapy",
     "description": "Suitable for hands-free use, the DRx SpectraLite EyeCare Max Pro Device from Dr. Dennis Gross Skincare requires just three minutes of your day. Boasting 96 red LED lights, this powerful at-home treatment targets the full 360° eye area. Meaning? If used regularly, it can help to minimise the appearance of fine lines and deep-set wrinkles for a smoother, collagen-rich appearance. It also works to reduce puffiness, dark circles and uneven skin tone. We're struggling to think of a reason not to snap one up... Genuine Dr. Dennis Gross Skincare product, shipped from New Zealand stock.",
     "contents": [
@@ -325,7 +325,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-facegym-pro-electrical-muscle-stimulation-device",
+    "id": "kv-sk-facegym-pro-electrical-muscle-stimulation",
     "sku": "KV-17716077",
     "code": 508,
     "name": "FaceGym Pro - Electrical Muscle Stimulation Device",
@@ -341,7 +341,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "capacityKw": 0,
     "badge": "FaceGym",
     "stock": 12,
-    "demandScore": 93,
+    "demandScore": 83,
     "shortSpec": "FaceGym • Microcurrent Devices",
     "description": "Tone and sculpt from home with the FaceGym Electrical Muscle Stimulation Device, designed to support visibly firmer, more defined contours. Using targeted EMS technology to help target facial muscles, this innovative tool is made to enhance lift and improve the look of skin elasticity over time. Lightweight and ergonomic, it fits seamlessly into your routine for a more sculpted, energised appearance. Genuine FaceGym product, shipped from New Zealand stock.",
     "contents": [
@@ -514,7 +514,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-the-light-salon-boost-nano-dermabrasion-and-nano-infusion-pen",
+    "id": "kv-sk-the-light-salon-boost-nano-dermabrasion-and",
     "sku": "KV-17934871",
     "code": 512,
     "name": "The Light Salon Boost Nano-Dermabrasion & Nano-Infusion Pen",
@@ -529,8 +529,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 566,
     "capacityKw": 0,
     "badge": "The Light Salon",
-    "stock": 11,
-    "demandScore": 89,
+    "stock": 8,
+    "demandScore": 81,
     "shortSpec": "The Light Salon • Facial Devices",
     "description": "Bring a professional-style resurfacing ritual home with The Light Salon's BOOST Nano-Dermabrasion &amp; Infusion Pen, a dual-action tool designed to smooth skin and help your skincare work harder. Featuring fine nano-scale tips, this handheld device gently resurfaces the skin’s surface, helping refine the look of pores and improve the appearance of uneven texture and tone. It also creates temporary microchannels to enhance the absorption of serums and treatment masks applied afterwards, or to help prepare skin for an LED session. Designed for use on the face, neck, décolletage and scalp, the gentle treatment is suitable for all skin types, including sensitive skin, with no downtime. Use as part of your weekly routine for a smoother, brighter-looking complexion. The set includes the pen, two replacement nano tips and two rechargeable power units. Avoid broken or irritated skin. Genuine The Light Salon product, shipped from New Zealand stock.",
     "contents": [
@@ -652,7 +652,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-dr-levy-switzerland-the-thermoglow-pro-device",
+    "id": "kv-sk-dr-levy-switzerland-the-thermoglow-pro",
     "sku": "KV-15313155",
     "code": 515,
     "name": "Dr. LEVY Switzerland The ThermoGlow Pro Device",
@@ -667,8 +667,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 576,
     "capacityKw": 0,
     "badge": "Dr. LEVY Switzerland",
-    "stock": 4,
-    "demandScore": 90,
+    "stock": 9,
+    "demandScore": 91,
     "shortSpec": "Dr. LEVY Switzerland • Facial Devices",
     "description": "The ThermoGlow Pro from Dr. LEVY Switzerland offers you a full spa experience from the comfort of your own home. Featuring three functions that alternate between hot and cold temperatures, this device follows a simple 3-step system adapted to all rituals and skin types. Begin with the 'Cooling' mode (that can reach temperatures as low as 18°C) to gently depuff the face's most delicate contours. To follow? Switch to the 'Purifying' function with temperatures jumping to 43°C to deeply cleanse your pores and leave your complexion feeling refreshed. To finish? Flip to the 'Infusing' function for three minutes (at 37°C) to soothe skin. The results? A sculpted, healthy-looking glow. Genuine Dr. LEVY Switzerland product, shipped from New Zealand stock.",
     "contents": [
@@ -836,7 +836,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-dr-dennis-gross-drx-spectralite-lipware-pro-device",
+    "id": "kv-sk-dr-dennis-gross-drx-spectralite-lipware-pro",
     "sku": "KV-14951445",
     "code": 519,
     "name": "Dr. Dennis Gross DRx Spectralite LipWare Pro Device",
@@ -851,8 +851,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 344,
     "capacityKw": 0,
     "badge": "Dr. Dennis Gross Skincare",
-    "stock": 11,
-    "demandScore": 77,
+    "stock": 5,
+    "demandScore": 90,
     "shortSpec": "Dr. Dennis Gross Skincare • LED Light Therapy",
     "description": "Want another skin care tool to smile about? Meet the DRx Spectralite LipWare Pro from Dr. Dennis Gross Skincare, an LED-powered device that plumps and firms. Ideal for all skin types, this tool features 56 red LEDs to enhance your natural lip colour and the firmness of your (and around) lips. Using solely red-light therapy, this innovative device works to reduce the look of fine lines, wrinkles, dark spots and redness with just a touch of button. The best news? It only takes up three minutes of your busy day. Plumped pout, pending... Genuine Dr. Dennis Gross Skincare product, shipped from New Zealand stock.",
     "contents": [
@@ -1066,7 +1066,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-mz-skin-led-2-0-lightmax-supercharged-led-mask",
+    "id": "kv-sk-mz-skin-led-2-0-lightmax-supercharged-led",
     "sku": "KV-13277468",
     "code": 524,
     "name": "MZ Skin LED 2.0 LightMAX Supercharged LED Mask",
@@ -1082,7 +1082,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "capacityKw": 0,
     "badge": "MZ Skin",
     "stock": 5,
-    "demandScore": 76,
+    "demandScore": 91,
     "shortSpec": "MZ Skin • LED Light Therapy",
     "description": "Inspired by methods used by NASA in the '80s to treat injured astronauts, this LED Mask targets specific skin care concerns such as inflammation, breakouts, signs of ageing and more... In fact, there's not much it can't do. Made from flexible silicone, MZ Skin's mask is as comfortable as at-home devices get - designed to wrap around the face for optimum light coverage and efficiency. The first (of two) light options, Red + Infrared, targets signs of ageing by stimulating collagen to firm, plump and boost luminosity. It also soothes damaged skin, calms inflammation and reduces sensitivity, all while helping your serums and creams absorb more effectively. The second mode (Red + Blue) is ideal for blemish-prone complexions thanks to its antibacterial properties. Within eight weeks, it's been clinically proven to improve inflammatory acne - working to decongest and clarify the skin while improving circulation. Our favourite part? You can achieve all of this while comfortably watching your favourite show on the sofa. Genius! Genuine MZ Skin product, shipped from New Zealand stock.",
     "contents": [
@@ -1204,7 +1204,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-sarah-chapman-skinesis-pro-hydro-mist-steamer",
+    "id": "kv-sk-sarah-chapman-skinesis-pro-hydro-mist",
     "sku": "KV-12062377",
     "code": 527,
     "name": "Sarah Chapman Skinesis Pro Hydro-Mist Steamer",
@@ -1220,7 +1220,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "capacityKw": 0,
     "badge": "Sarah Chapman",
     "stock": 6,
-    "demandScore": 78,
+    "demandScore": 76,
     "shortSpec": "Sarah Chapman • Facial Devices",
     "description": "Indulge in a satisfyingly deep cleansed face from the comfort of your sofa with the Pro Hydro-Mist Steamer. Emitting microscopic, nanosized steam particles that are rich in negative ions, this luxe steamer allows its mist to penetrate deeper into the skin, warming and opening your pores to effectively remove make up, excess oil and other dirt and grime quickly. Not only that, but this ultrasonic steamer exfoliates your complexion and infuses it with deep hydration meaning its primed and ready for the rest of your skin care routine. Invigorated skin with professional grade tools, at home? Yes, please! Genuine Sarah Chapman product, shipped from New Zealand stock.",
     "contents": [
@@ -1250,7 +1250,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-nuface-trinity-and-led-wrinkle-reducer-attachment-set",
+    "id": "kv-sk-nuface-trinity-and-led-wrinkle-reducer",
     "sku": "KV-14883014",
     "code": 528,
     "name": "NuFACE TRINITY+ & LED Wrinkle Reducer Attachment Set",
@@ -1265,8 +1265,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 1101,
     "capacityKw": 0,
     "badge": "NuFACE",
-    "stock": 11,
-    "demandScore": 83,
+    "stock": 4,
+    "demandScore": 92,
     "shortSpec": "NuFACE • LED Light Therapy",
     "description": "Want a firmer complexion from the comfort of your own home? Introducing this duo featuring the TRINITY+® device and Wrinkle Reducer Attachment from NuFACE Tone your face in minutes with the cutting-edge Mini+ Facial Toning Device. Working to repair damaged skin, it emits extremely low-voltage electrical currents that mirror your body's own natural currents to stimulate collagen and elastin production. What's more, the Wrinkle Reducer Attachment is designed to snap easily onto your TRINITY+ facial toning device to reduce fine lines and overall skin tone with a gentle yet effective infrared light. Simply, prep skin using the applicator brush with the Hydrating Aqua Gel (50ml) to deliver instant and long-lasting hydration while visibly ensures optimal microcurrent conductivity. Lastly, the Firming and Brightening Silk Crème (15ml) is infused with hyaluronic acid to reveal a smooth and supple finish, and can simply be massaged after your treatment, or any time your skin needs a moisture boost. Genuine NuFACE product, shipped from New Zealand stock.",
     "contents": [
@@ -1577,7 +1577,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-facegym-acne-light-shot-device-refill-strips-6g",
+    "id": "kv-sk-facegym-acne-light-shot-device-refill",
     "sku": "KV-14228090",
     "code": 535,
     "name": "FaceGym Acne Light Shot Device Refill Strips 6g",
@@ -1592,8 +1592,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 37,
     "capacityKw": 0,
     "badge": "FaceGym",
-    "stock": 12,
-    "demandScore": 80,
+    "stock": 8,
+    "demandScore": 92,
     "shortSpec": "FaceGym • Device Attachments",
     "description": "Made for single-use only, the Acne Light Shot Device Refill Strips gently adhere to your skin and the device to quite literally light the way to clearer-looking skin! Genuine FaceGym product, shipped from New Zealand stock.",
     "contents": [
@@ -1669,7 +1669,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-foreo-luna-4-body-t-sonic-massaging-body-brush",
+    "id": "kv-sk-foreo-luna-4-body-t-sonic-massaging-body",
     "sku": "KV-13950302",
     "code": 537,
     "name": "FOREO LUNA 4 BODY T-Sonic Massaging Body Brush",
@@ -1684,8 +1684,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 224,
     "capacityKw": 0,
     "badge": "FOREO",
-    "stock": 12,
-    "demandScore": 72,
+    "stock": 7,
+    "demandScore": 79,
     "shortSpec": "FOREO • Body & Wellness",
     "description": "Level up your body care ritual with the FOREO LUNA 4 BODY T-Sonic Massaging Body Brush, a revolutionary body exfoliator that seeks to remove 99.5% of impurities from the skin. Adaptable and ultra-hygienic, the silicone brush glides over the skin and your natural curves to ensure no area is left untouched. Featuring eight T-Sonic™ pulsation modes, the brush head promotes the appearance of supple, smooth skin with a natural-looking glow. Skin is perfectly prepped for body lotions and creams as the device helps to remove dry, dead skin cells.&nbsp;Transforming your daily bathing ritual into a moment of self-indulgence, the device also massages the body to create a luxury at-home spa experience.&nbsp; Genuine FOREO product, shipped from New Zealand stock.",
     "contents": [
@@ -1715,7 +1715,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-dr-dennis-gross-drx-spectralite-faceware-pro-and-biorejuvenation-serum-bun",
+    "id": "kv-sk-dr-dennis-gross-drx-spectralite-faceware",
     "sku": "KV-17967489",
     "code": 538,
     "name": "Dr. Dennis Gross DRx SpectraLite FaceWare Pro & BioRejuvenation Serum Bundle",
@@ -1730,8 +1730,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 1278,
     "capacityKw": 0,
     "badge": "Dr. Dennis Gross Skincare",
-    "stock": 8,
-    "demandScore": 73,
+    "stock": 11,
+    "demandScore": 79,
     "shortSpec": "Dr. Dennis Gross Skincare • LED Light Therapy",
     "description": "Experience the future of at-home skin rejuvenation with the Dr Dennis Gross LED Mask &amp; Serum, a powerful duo designed to transform your complexion from dull to radiant. The DRx SpectraLite FaceWare Pro combines red and blue LED light therapy to target multiple skin concerns: red LEDs diminish fine lines, wrinkles, dark spots and redness, while blue LEDs reduce blemishes and prevent breakouts. Paired with the BioRejuvenation Serum, enriched with collagen amino acids, G.N.A. and antioxidants, this set supports collagen production, refines texture and boosts skin resilience. Together, they deliver professional-grade results, improving firmness, clarity and overall vitality in just weeks. Elevate your routine with this high-tech duo for visibly smoother, brighter and more resilient skin, at home. Contents: DRx SpectraLite FaceWare Pro BioRejuvenation Serum (30ml) Genuine Dr. Dennis Gross Skincare product, shipped from New Zealand stock.",
     "contents": [
@@ -1761,7 +1761,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-dr-dennis-gross-drx-spectralite-faceware-pro-and-alpha-beta-extra-strength",
+    "id": "kv-sk-dr-dennis-gross-drx-spectralite-faceware-2",
     "sku": "KV-16988332",
     "code": 539,
     "name": "Dr. Dennis Gross DRx SpectraLite FaceWare Pro and Alpha Beta Extra Strength Daily Peel (Pack of 30)",
@@ -1776,8 +1776,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 1281,
     "capacityKw": 0,
     "badge": "Dr. Dennis Gross Skincare",
-    "stock": 6,
-    "demandScore": 83,
+    "stock": 7,
+    "demandScore": 72,
     "shortSpec": "Dr. Dennis Gross Skincare • LED Light Therapy",
     "description": "Dr. Dennis Gross DRx SpectraLite FaceWare Pro and Alpha Beta Extra Strength Daily Peel (Pack of 30) by Dr. Dennis Gross Skincare. Get Dr Dennis Gross DRx SpectraLite FaceWare Pro and Alpha Beta Extra Strength Daily Peel (Pack of 30) at Cult Beauty. Genuine Dr. Dennis Gross Skincare product, shipped from New Zealand stock.",
     "contents": [
@@ -1853,7 +1853,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-foreo-bear-2-go-facial-toning-device-lavender",
+    "id": "kv-sk-foreo-bear-2-go-facial-toning-device",
     "sku": "KV-14853470",
     "code": 541,
     "name": "FOREO Bear 2 Go Facial Toning Device – Lavender",
@@ -1868,8 +1868,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 419,
     "capacityKw": 0,
     "badge": "FOREO",
-    "stock": 12,
-    "demandScore": 83,
+    "stock": 9,
+    "demandScore": 71,
     "color": "Lavender",
     "shortSpec": "FOREO • Microcurrent Devices • Lavender",
     "description": "Tone, lift and contour your face from the comfort of your own home and on the move with the BEAR 2 Go tool from FOREO. Compact and lightweight, this devices uses microcurrent to tone the 69 muscles in your face and neck so your complexion looks more contoured and lifted. It’s designed to increase the production of collagen so skin appears firmer and lines and wrinkles visibly reduced. Moreover, it stimulates microcirculation to plump complexions by delivering oxygen and essential nutrients to cells to accelerate the skin’s renewal process, fade pigmentation and boost radiance. Get ready to bring the results of the spa right to the sofa and beyond... Genuine FOREO product, shipped from New Zealand stock.",
@@ -2052,7 +2052,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-deesse-pro-stand-for-deesse-professional-led-mask",
+    "id": "kv-sk-deesse-pro-stand-for-deesse-professional",
     "sku": "KV-13344812",
     "code": 545,
     "name": "Déesse PRO Stand for Déesse Professional LED Mask",
@@ -2067,8 +2067,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 327,
     "capacityKw": 0,
     "badge": "Déesse PRO",
-    "stock": 10,
-    "demandScore": 70,
+    "stock": 4,
+    "demandScore": 88,
     "shortSpec": "Déesse PRO • Device Attachments",
     "description": "Developed to hold (and display) your prized skin care possession, this sturdy (and easily assembled) stand for the Déesee PRO LED Mask Next Generation is the perfect way to store it safely. An elegant and simple solution for keeping this game-changing gizmo within easy reach, this is great for a treatment room as well as a perfect compact display for bedrooms or bathrooms, making your mask into avant-garde art (sort of). With a dark blue metal base plate, support strut, built-in internal cable routing and a branded stand, this is quick to put together and will stand the test of time. Genuine Déesse PRO product, shipped from New Zealand stock.",
     "contents": [
@@ -2098,7 +2098,7 @@ export const SKINCARE_PRODUCTS: Product[] = [
     ]
   },
   {
-    "id": "kv-sk-foreo-bear-2-facial-toning-device-for-eyes-and-lips-arctic-blue",
+    "id": "kv-sk-foreo-bear-2-facial-toning-device-for-eyes",
     "sku": "KV-14853471",
     "code": 546,
     "name": "FOREO BEAR 2 Facial Toning Device for Eyes and Lips – Arctic Blue",
@@ -2113,8 +2113,8 @@ export const SKINCARE_PRODUCTS: Product[] = [
     "compareAtNzd": 437,
     "capacityKw": 0,
     "badge": "FOREO",
-    "stock": 12,
-    "demandScore": 88,
+    "stock": 8,
+    "demandScore": 85,
     "color": "Arctic Blue",
     "shortSpec": "FOREO • Microcurrent Devices • Arctic Blue",
     "description": "Blur the appearance of fine lines and wrinkles around the eyes and mouth with the BEAR 2 Eyes and Lips tool from FOREO. Using up to 270 uA of microcurrent to tone and firm so your complexion looks more contoured and lifted, this handy device improves lymphatic drainage which helps to reduce fluid retention and eliminate toxins (AKA reduce eyebags). Moreover, it stimulates microcirculation to plump skin by delivering oxygen and essential nutrients to cells to accelerate the skin’s renewal process, fade pigmentation and boost radiance. Get ready to bring the results of the spa right to the sofa. Genuine FOREO product, shipped from New Zealand stock.",
