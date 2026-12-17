@@ -90,9 +90,9 @@ function kantovaultGmcSeoPlugin(): Plugin {
         ],
       };
 
-      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & NuFACE Beauty Tech`;
+      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
       const homeDescription =
-        'Shop Daikin heat pumps & air conditioning (supply only) and genuine NuFACE microcurrent devices, attachments & skincare in New Zealand — 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
+        'Shop Daikin heat pumps & air conditioning (supply only) and genuine premium beauty tech — LED masks, microcurrent and facial devices from NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross and more — in New Zealand. 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
       const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
       const ogImage = `${base}${ogProduct.imageUrl}`;
 
@@ -188,7 +188,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
                   '@type': 'Product',
                   name: `${product.name} — ${v.name}`,
                   sku: v.sku,
-                  mpn: v.sku,
+                  ...(v.sku ? { mpn: v.sku } : {}),
                   ...(v.gtin ? { gtin: v.gtin } : {}),
                   color: v.name,
                   image: v.feedGallery.map((img) => `${base}${img}`),
@@ -208,7 +208,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
                 '@type': 'Product',
                 name: product.name,
                 sku: product.sku,
-                mpn: product.mpn,
+                ...(product.mpn ? { mpn: product.mpn } : {}),
                 ...(product.gtin ? { gtin: product.gtin } : {}),
                 color: product.color,
                 image: feedImages,
@@ -246,7 +246,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) and genuine NuFACE beauty tech & skincare, with nationwide NZ delivery and local customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) and genuine premium beauty tech & skincare from leading brands, with nationwide NZ delivery and local customer care.`,
         },
         {
           slug: 'shipping-returns',
@@ -261,7 +261,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'terms',
           title: `Terms of Service — ${STORE_CONFIG.storeName}`,
-          description: `Terms of Service, heat pump supply-only and licensed installation terms, NuFACE beauty tech terms, transparent NZD sale pricing, secure card payments via Stripe, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
+          description: `Terms of Service, heat pump supply-only and licensed installation terms, beauty tech & skincare terms, transparent NZD sale pricing, secure card payments via Stripe, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
         },
         {
           slug: 'contact',
@@ -309,8 +309,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>${escapeXml(p.brand)}</g:brand>
-      <g:mpn>${escapeXml(v.sku)}</g:mpn>${v.gtin ? `\n      <g:gtin>${escapeXml(v.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}
+      <g:brand>${escapeXml(p.brand)}</g:brand>${v.sku ? `\n      <g:mpn>${escapeXml(v.sku)}</g:mpn>` : ''}${v.gtin ? `\n      <g:gtin>${escapeXml(v.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}
       <g:color>${escapeXml(v.name)}</g:color>
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
@@ -338,8 +337,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>${escapeXml(p.brand)}</g:brand>
-      <g:mpn>${escapeXml(p.mpn)}</g:mpn>${p.gtin ? `\n      <g:gtin>${escapeXml(p.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
+      <g:brand>${escapeXml(p.brand)}</g:brand>${p.mpn ? `\n      <g:mpn>${escapeXml(p.mpn)}</g:mpn>` : ''}${p.gtin ? `\n      <g:gtin>${escapeXml(p.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
       <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
       <g:shipping>
@@ -356,7 +354,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Daikin heat pumps &amp; air conditioning (supply only) and genuine NuFACE beauty tech &amp; skincare, delivered nationwide in New Zealand from Auckland.</description>
+    <description>Daikin heat pumps &amp; air conditioning (supply only) and genuine premium beauty tech &amp; skincare, delivered nationwide in New Zealand from Auckland.</description>
 ${feedItems.join('\n')}
   </channel>
 </rss>
