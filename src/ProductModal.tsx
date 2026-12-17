@@ -7,10 +7,11 @@ import {
   Plus,
   ShieldCheck,
   Truck,
+  Wrench,
   X,
 } from 'lucide-react';
 import { Product, ProductVariant } from './types';
-import { formatNzd } from './products';
+import { DISCOUNT_PERCENT, formatNzd } from './products';
 
 interface ProductModalProps {
   product: Product | null;
@@ -161,14 +162,25 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               {product.name}
             </h2>
 
-            <div className="mt-3 flex items-baseline gap-3">
+            <div className="mt-3 flex flex-wrap items-baseline gap-3">
               <span className="font-mono text-3xl font-bold text-[#111318]">
                 {formatNzd(product.priceNzd)}
               </span>
+              {product.compareAtNzd > product.priceNzd && (
+                <span className="font-mono text-base text-[#9CA3AF] line-through">
+                  {formatNzd(product.compareAtNzd)}
+                </span>
+              )}
+              <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                {DISCOUNT_PERCENT}% OFF
+              </span>
               <span className="text-xs font-medium text-[#6B7280]">
-                NZD • No Hidden Fees
+                NZD • Sale price • No Hidden Fees
               </span>
             </div>
+            <p className="mt-1.5 text-xs text-[#4B5563]">
+              <strong>{product.specPill}</strong> • {product.shortSpec}
+            </p>
 
             {/* Colour Swatches */}
             {product.variants && product.variants.length > 0 && selectedVariant && (
@@ -211,7 +223,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div className="mt-5">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111318]">
                 <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-                What&apos;s Included
+                What&apos;s in the Box
               </div>
               <ul className="mt-2.5 space-y-1.5">
                 {product.contents.map((line) => (
@@ -223,11 +235,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </ul>
             </div>
 
+            {/* Supply Only Notice */}
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-3.5 py-2.5 text-xs text-[#78350F]">
+              <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+              <span>
+                <strong>Supply only — installation not included.</strong> Heat pumps must be installed
+                by a licensed refrigeration/air-conditioning technician and electrician.
+              </span>
+            </div>
+
             {/* NZ Dispatch Notice */}
-            <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
+            <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
               <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
               <span>
-                Ships from our <strong>Auckland studio</strong> via tracked NZ courier (Free on
+                Ships from <strong>Auckland</strong> via tracked NZ courier/freight (Free on
                 orders NZ$100+, otherwise NZ$10).
               </span>
             </div>

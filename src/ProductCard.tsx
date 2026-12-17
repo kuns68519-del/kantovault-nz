@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Check, Eye, Heart, Plus, ShieldCheck } from 'lucide-react';
 import { Product, ProductVariant } from './types';
-import { formatNzd } from './products';
+import { DISCOUNT_PERCENT, formatNzd } from './products';
 
 interface ProductCardProps {
   product: Product;
@@ -56,7 +56,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     ? `/product/${product.id}?color=${selectedVariant.id}`
     : `/product/${product.id}`;
 
-  const isFeaturedBadge = product.badge === '4 Colours' || product.badge === 'Gift Edition';
+  const isFeaturedBadge = product.badge === 'Premium Range' || product.badge === 'Best Value';
 
   const handleOpenProductPage = (e: React.MouseEvent) => {
     if (!e.metaKey && !e.ctrlKey) {
@@ -77,6 +77,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Top Badges Row */}
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
         <div className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-md bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
+            {DISCOUNT_PERCENT}% OFF
+          </span>
           <span className="rounded-md bg-[#F4F2EC] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#374151]">
             {product.specPill}
           </span>
@@ -159,8 +162,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </h3>
 
         <p className="mt-1 line-clamp-1 text-xs text-[#6B7280]">
-          {product.category} • Ages {product.age}
+          {product.category} • Supply Only
         </p>
+        <p className="mt-0.5 line-clamp-1 text-[11px] text-[#9CA3AF]">{product.shortSpec}</p>
 
         {/* Interactive Colour Swatches (for multi-colour products) */}
         {product.variants && product.variants.length > 0 && (
@@ -200,10 +204,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Bottom Pricing + CTA Row */}
         <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#F3F1EC] pt-3.5">
           <div>
-            <div className="font-mono text-lg font-bold tracking-tight text-[#111318]">
-              {formatNzd(product.priceNzd)}
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-mono text-lg font-bold tracking-tight text-[#111318]">
+                {formatNzd(product.priceNzd)}
+              </span>
+              {product.compareAtNzd > product.priceNzd && (
+                <span className="font-mono text-xs text-[#9CA3AF] line-through">
+                  {formatNzd(product.compareAtNzd)}
+                </span>
+              )}
             </div>
-            <div className="text-[10px] font-medium text-[#6B7280]">NZD • Local Stock</div>
+            <div className="text-[10px] font-medium text-[#6B7280]">NZD • Sale price</div>
           </div>
 
           <button

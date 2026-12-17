@@ -1,7 +1,13 @@
 import React from 'react';
 import { Heart, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { Era } from './types';
-import { formatNzd } from './products';
+import { DISCOUNT_PERCENT, ERAS, formatNzd } from './products';
+
+const ERA_NAV_LABELS: Record<Era, string> = {
+  'Split System Heat Pumps': 'Split Systems',
+  'Multi-Split Systems': 'Multi-Split',
+  'VRV Systems': 'VRV',
+};
 
 interface HeaderProps {
   cartCount: number;
@@ -36,17 +42,22 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#ECEAE4] bg-[#FAFAF8]/92 backdrop-blur-md">
+      {/* Site-wide Sale Bar */}
+      <div className="bg-[#C9922B] px-4 py-1.5 text-center text-[11px] font-bold tracking-wide text-[#111318] sm:text-xs">
+        {DISCOUNT_PERCENT}% off all Daikin heat pumps — prices shown are already reduced
+      </div>
+
       {/* Top NZ Announcement Bar */}
       <div className="bg-[#111318] px-4 py-2 text-center text-[11px] font-medium tracking-wide text-[#F3EFE6] sm:text-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5 text-[#E5B85B]">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Aotearoa&apos;s Toy &amp; Gift Store
+            Aotearoa&apos;s Heat Pump Store
           </span>
           <span className="hidden text-[#5B5F6B] sm:inline">•</span>
           <span>Free NZ Shipping on Orders NZ$100+</span>
           <span className="hidden text-[#5B5F6B] md:inline">•</span>
-          <span className="hidden md:inline">All Prices in NZD • No Hidden Fees</span>
+          <span className="hidden md:inline">Supply Only • All Prices in NZD • No Hidden Fees</span>
         </div>
       </div>
 
@@ -81,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <span className="hidden text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280] sm:block">
-              Auckland Toy Studio
+              Auckland Climate Studio
             </span>
           </div>
         </a>
@@ -95,20 +106,16 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Shop All
           </button>
-          <button
-            type="button"
-            onClick={() => goHomeAndScroll('Building Blocks')}
-            className="transition-colors hover:text-[#111318]"
-          >
-            Building Blocks
-          </button>
-          <button
-            type="button"
-            onClick={() => goHomeAndScroll('Plush Teddy Bears')}
-            className="transition-colors hover:text-[#111318]"
-          >
-            Plush Bears
-          </button>
+          {ERAS.map((era) => (
+            <button
+              key={era}
+              type="button"
+              onClick={() => goHomeAndScroll(era)}
+              className="transition-colors hover:text-[#111318]"
+            >
+              {ERA_NAV_LABELS[era]}
+            </button>
+          ))}
           <a
             href="/about"
             onClick={(e) => {

@@ -13,6 +13,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { STORE_CONFIG } from './storeConfig';
+import { DISCOUNT_PERCENT } from './products';
 
 export type PolicySlug = '/about' | '/shipping-returns' | '/privacy' | '/terms' | '/contact';
 
@@ -41,7 +42,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
   useEffect(() => {
     document.title = `${activeTab.title} — ${STORE_CONFIG.storeName}`;
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
     };
   }, [activeTab.title]);
 
@@ -67,7 +68,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Toy Collection
+        Back to Heat Pump Range
       </a>
 
       {/* Page Switcher Tabs */}
@@ -103,7 +104,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <header>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                 <Award className="h-4 w-4" />
-                Auckland Toy Studio
+                Auckland Climate Studio
               </div>
               <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                 About {STORE_CONFIG.storeName}
@@ -117,32 +118,35 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             <section className="space-y-3">
               <p>
                 <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an
-                independent New Zealand toy and gift retailer specialising in educational
-                building-block sets for young builders and oversized 91–100 cm plush teddy bears.
+                independent New Zealand retailer specialising in Daikin heat pumps and air
+                conditioning — split system heat pumps, multi-split systems and VRV outdoor units.
+                All products are sold <strong>supply only</strong>; installation is not included
+                and must be carried out by a licensed refrigeration/air-conditioning technician and
+                electrician.
               </p>
               <p>
                 Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
-                clear New Zealand Dollar (NZD) pricing with zero hidden checkout fees or overseas
-                customs delays, protective cartons, and pay-on-arrival delivery or studio pickup
-                options designed for Kiwi households.
+                clear New Zealand Dollar (NZD) pricing with zero hidden checkout fees, brand-new
+                units in original manufacturer packaging, and pay-on-arrival delivery or studio
+                pickup options designed for Kiwi households.
               </p>
             </section>
 
             <section className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
                 <PackageCheck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Protective Packing</div>
+                <div className="mt-2 font-semibold text-[#111318]">Brand-New Units</div>
                 <p className="mt-1 text-xs">
-                  Every building-block set and plush toy is inspected before dispatch and cushioned
-                  inside double-walled shipping cartons.
+                  Every heat pump is checked before dispatch and shipped in its original Daikin
+                  manufacturer packaging.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
                 <Truck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Nationwide NZ Courier</div>
+                <div className="mt-2 font-semibold text-[#111318]">Nationwide NZ Delivery</div>
                 <p className="mt-1 text-xs">
-                  Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via{' '}
-                  {STORE_CONFIG.shipping.carrier}, free on orders NZ$
+                  Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via tracked
+                  courier or freight, free on orders NZ$
                   {STORE_CONFIG.shipping.freeThresholdNzd}+.
                 </p>
               </div>
@@ -161,8 +165,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Our Standards &amp; Consumer Protection
               </h2>
               <p>
-                All sets listed on {STORE_CONFIG.domain} are brand new in sealed retail packaging
-                and backed by our{' '}
+                All heat pumps listed on {STORE_CONFIG.domain} are brand new in original
+                manufacturer packaging and backed by our{' '}
                 <a
                   href="/shipping-returns"
                   onClick={(e) => {
@@ -180,8 +184,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>Fair Trading Act 1986</strong>.
               </p>
               <p>
-                Have a question about piece counts, age recommendations, or studio collection? Visit
-                our{' '}
+                Have a question about model selection, capacity (kW), delivery of large units, or
+                studio collection? Visit our{' '}
                 <a
                   href="/contact"
                   onClick={(e) => {
@@ -248,7 +252,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.returns.windowDays} Days
                 </div>
                 <p className="mt-1 text-xs">
-                  Zero restocking fees on unused items in original retail packaging.
+                  Zero restocking fees on unused, uninstalled items in original manufacturer
+                  packaging.
                 </p>
               </div>
             </section>
@@ -263,7 +268,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 same business day (0–1 business day handling). Delivery via{' '}
                 <strong>{STORE_CONFIG.shipping.carrier}</strong> takes 1–2 business days for North
                 Island urban addresses and 2–3 business days for South Island and rural deliveries
-                (1–4 business days total including handling).
+                (1–4 business days total including handling). Heat pump indoor and outdoor units
+                are large, bulky items and may be delivered by tracked courier or freight; larger
+                outdoor and VRV units can take longer to some rural and South Island addresses.
+              </p>
+              <p>
+                <strong>Inspect on delivery:</strong> please check the packaging when your order
+                arrives and note any visible damage with the driver before signing, then email us
+                photos as soon as possible.
               </p>
               <ul className="list-disc space-y-1.5 pl-5">
                 <li>
@@ -287,11 +299,13 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 2. 30-Day Change-of-Mind Returns &amp; Exchanges
               </h2>
               <p>
-                You may return any unused toy or building-block set by mail within{' '}
+                You may return any unused heat pump or accessory within{' '}
                 <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery for a full
                 refund or exchange, provided the item remains{' '}
-                {STORE_CONFIG.returns.condition.toLowerCase()}. There is <strong>NZ$0</strong>{' '}
-                restocking fee. For change-of-mind returns, return courier postage is the
+                {STORE_CONFIG.returns.condition.toLowerCase()}. Units that have been installed,
+                connected to refrigerant piping or powered on cannot be accepted as change-of-mind
+                returns. There is <strong>NZ$0</strong>{' '}
+                restocking fee. For change-of-mind returns, return courier/freight costs are the
                 customer&apos;s responsibility.
               </p>
               <p>
@@ -306,7 +320,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <code className="rounded bg-[#F4F2EC] px-1.5 py-0.5 font-mono text-xs text-[#111318]">
                   KV-NZ-2026-XXXX
                 </code>
-                ). Return parcels should be sent via tracked mail to:
+                ). Returns should be sent via tracked courier or freight to:
               </p>
               <div className="rounded-xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 font-mono text-xs text-[#111318]">
                 {STORE_CONFIG.legalName} — Returns
@@ -320,14 +334,15 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-3">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Damaged, Missing Parts, Refunds &amp; NZ Consumer Guarantees Act
+                3. Damaged or Faulty Items, Refunds &amp; NZ Consumer Guarantees Act
               </h2>
               <p>
                 Every customer is fully protected under the{' '}
-                <strong>New Zealand Consumer Guarantees Act 1993</strong>. If a parcel arrives
-                damaged in transit, an item is faulty, or a building-block pack is missing parts,
-                contact us within <strong>30 days</strong> with photos and we will cover return
-                shipping and supply replacement parts, a replacement item, or a full refund.
+                <strong>New Zealand Consumer Guarantees Act 1993</strong>. If an item arrives
+                damaged in transit, is faulty, or is missing components, contact us as soon as
+                possible with photos and we will arrange the appropriate remedy
+                under the Act — a repair, replacement or refund — and cover return freight for
+                faulty or damaged items.
               </p>
               <p>
                 Once your return is received and inspected at our Auckland studio, approved refunds
@@ -454,6 +469,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 {STORE_CONFIG.shipping.freeThresholdNzd}) are shown clearly before order
                 confirmation.
               </p>
+              <p>
+                <strong>{DISCOUNT_PERCENT}% off sale:</strong> where a product shows a
+                struck-through regular price alongside a sale price, the displayed sale price
+                (already reduced by {DISCOUNT_PERCENT}%) is the price charged for your order. No
+                discount code is required.
+              </p>
             </section>
 
             <section className="space-y-2">
@@ -472,12 +493,16 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-semibold text-[#111318]">
-                3. Age Guides &amp; Toy Safety
+                3. Supply Only &amp; Licensed Installation
               </h2>
               <p>
-                Building-block sets contain small parts and are not suitable for children under 3
-                years old. Please observe the recommended age range (3+) printed on each product
-                listing and inspect plush toys regularly during play.
+                All heat pumps and air conditioning units are sold <strong>supply only</strong>.
+                Installation, refrigerant piping, electrical connection, brackets and
+                commissioning are not included. Heat pumps must be installed by a licensed
+                refrigeration/air-conditioning technician and a registered electrician in
+                accordance with New Zealand regulations and the manufacturer&apos;s instructions.
+                You are responsible for selecting a unit of suitable capacity for your space; we
+                recommend a heat-load assessment by your installer before ordering.
               </p>
             </section>
 
@@ -501,14 +526,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
                   <MapPin className="h-4 w-4" />
-                  Auckland Toy Studio
+                  Auckland Climate Studio
                 </div>
                 <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                  Questions about a set, bulk classroom orders, delivery scheduling, or Auckland
-                  studio pickup? Reach our local team directly.
+                  Questions about a heat pump model, capacity, delivery scheduling for large units,
+                  or Auckland studio pickup? Reach our local team directly.
                 </p>
               </div>
 
@@ -635,7 +660,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                       <option>Product &amp; Stock Inquiry</option>
                       <option>Order Status / Courier Tracking</option>
                       <option>Auckland Studio Pickup</option>
-                      <option>Returns &amp; Replacement Parts</option>
+                      <option>Returns &amp; Faulty Items</option>
                     </select>
                   </div>
                   <div>

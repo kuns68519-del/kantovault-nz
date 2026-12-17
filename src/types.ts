@@ -1,12 +1,15 @@
-export type Era = 'Building Blocks' | 'Plush Teddy Bears';
+export type Era = 'Split System Heat Pumps' | 'Multi-Split Systems' | 'VRV Systems';
 
 export type ProductCategory =
-  | 'Classic Bricks'
-  | 'Educational Blocks'
-  | 'Large Blocks'
-  | 'Bulk Brick Pack'
-  | 'Giant Plush'
-  | 'Gift Edition Plush';
+  | 'Alira X Series'
+  | 'Cora Series'
+  | 'Lite Series'
+  | 'DTXF-T Series'
+  | 'Floor Standing'
+  | 'XL Premium Series'
+  | 'Multi Outdoor Units'
+  | 'Multi Indoor Units'
+  | 'VRV IV-S Outdoor';
 
 export interface ProductSpec {
   label: string;
@@ -29,12 +32,18 @@ export interface Product {
   code: number;
   name: string;
   setName: string;
+  /** Short capacity pill, e.g. "3.5 kW" */
   specPill: string;
-  age: string;
   era: Era;
   category: ProductCategory;
   googleCategory: string;
+  brand: string;
+  mpn: string;
+  /** Selling price in NZD (already 30% off the regular price). Used for cart, checkout, JSON-LD and the GMC feed. */
   priceNzd: number;
+  /** Regular (pre-discount) price in NZD — shown struck-through on the website only. */
+  compareAtNzd: number;
+  capacityKw: number;
   badge: string;
   shortSpec: string;
   description: string;

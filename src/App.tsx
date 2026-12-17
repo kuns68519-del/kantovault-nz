@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Filter, Heart, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
-import { CATEGORIES, ERAS, PRODUCTS, formatNzd } from './products';
+import { CATEGORIES, DISCOUNT_PERCENT, ERAS, PRODUCTS, formatNzd } from './products';
 import { CartItem, Era, OrderSummary, Product, ProductCategory, ProductVariant } from './types';
 import { Header } from './Header';
 import { Hero } from './Hero';
@@ -13,11 +13,11 @@ import { CheckoutModal } from './CheckoutModal';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
 
-type SortOption = 'featured' | 'price-desc' | 'price-asc';
-type PriceTier = 'all' | 'under-60' | '60-99' | '100-plus';
+type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'capacity-asc' | 'capacity-desc';
+type PriceTier = 'all' | 'under-1000' | '1000-1999' | '2000-plus';
 
-const CART_STORAGE_KEY = 'kantovault_nz_cart_v3';
-const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v3';
+const CART_STORAGE_KEY = 'kantovault_nz_cart_v4';
+const WATCH_STORAGE_KEY = 'kantovault_nz_watch_v4';
 
 const POLICY_SLUGS: PolicySlug[] = ['/about', '/shipping-returns', '/privacy', '/terms', '/contact'];
 
@@ -129,9 +129,9 @@ export function App() {
   }, [toastMessage]);
 
   const featuredProducts = useMemo(() => {
-    const spotlightCodes = [201, 102, 202];
-    return spotlightCodes
-      .map((code) => PRODUCTS.find((p) => p.code === code))
+    const spotlightIds = ['kv-hp-ftxm35wvma', 'kv-hp-ftxv25wvma', 'kv-hp-fvxs35rv1a'];
+    return spotlightIds
+      .map((id) => PRODUCTS.find((p) => p.id === id))
       .filter((p): p is Product => Boolean(p));
   }, []);
 
@@ -150,13 +150,13 @@ export function App() {
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
       if (showWatchlistOnly && !watchlist.includes(p.id)) return false;
 
-      if (priceTier === 'under-60' && p.priceNzd >= 60) return false;
-      if (priceTier === '60-99' && (p.priceNzd < 60 || p.priceNzd >= 100)) return false;
-      if (priceTier === '100-plus' && p.priceNzd < 100) return false;
+      if (priceTier === 'under-1000' && p.priceNzd >= 1000) return false;
+      if (priceTier === '1000-1999' && (p.priceNzd < 1000 || p.priceNzd >= 2000)) return false;
+      if (priceTier === '2000-plus' && p.priceNzd < 2000) return false;
 
       if (q) {
         const variantNames = p.variants?.map((v) => v.name).join(' ') ?? '';
-        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantNames} ages ${p.age} ${p.sku} ${p.badge}`.toLowerCase();
+        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantNames} ${p.brand} ${p.mpn} ${p.capacityKw} kw ${p.capacityKw}kw ${p.shortSpec} ${p.sku} ${p.badge}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -165,6 +165,8 @@ export function App() {
     return [...list].sort((a, b) => {
       if (sortBy === 'price-desc') return b.priceNzd - a.priceNzd;
       if (sortBy === 'price-asc') return a.priceNzd - b.priceNzd;
+      if (sortBy === 'capacity-asc') return a.capacityKw - b.capacityKw || a.priceNzd - b.priceNzd;
+      if (sortBy === 'capacity-desc') return b.capacityKw - a.capacityKw || b.priceNzd - a.priceNzd;
       return b.demandScore - a.demandScore || b.priceNzd - a.priceNzd;
     });
   }, [searchQuery, selectedEra, selectedCategory, priceTier, sortBy, showWatchlistOnly, watchlist]);
@@ -365,8 +367,8 @@ export function App() {
               Page Not Found
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our building-block
-              sets and giant plush teddy bears or visit our Contact page for assistance.
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin split
+              system, multi-split and VRV heat pumps or visit our Contact page for assistance.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -374,7 +376,7 @@ export function App() {
                 onClick={() => navigate('/')}
                 className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
               >
-                Return to Toy Collection
+                Return to Heat Pump Range
               </button>
               <button
                 type="button"
@@ -401,7 +403,7 @@ export function App() {
               }}
             />
 
-            {/* Main Toy Catalogue Section */}
+            {/* Main Heat Pump Catalogue Section */}
             <section
               id="vault-catalog"
               className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
@@ -410,11 +412,14 @@ export function App() {
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#9B6D16]">
-                    In Stock in NZ • {PRODUCTS.length} Curated Products
+                    {DISCOUNT_PERCENT}% Off Sale • {PRODUCTS.length} Daikin Products • Supply Only
                   </span>
                   <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-                    Building Blocks &amp; Giant Plush Teddy Bears
+                    Daikin Heat Pumps &amp; Air Conditioning
                   </h2>
+                  <p className="mt-1.5 text-xs text-[#6B7280]">
+                    All prices shown are already reduced by {DISCOUNT_PERCENT}% — the sale price is the price you pay.
+                  </p>
                 </div>
 
                 <div className="relative w-full md:w-80">
@@ -423,8 +428,8 @@ export function App() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search blocks, 204 pcs, teddy bear, pink..."
-                    aria-label="Search building blocks and plush toys"
+                    placeholder="Search Alira X, 3.5 kW, Cora, floor standing..."
+                    aria-label="Search Daikin heat pumps"
                     className="w-full rounded-full border border-[#DFDAD0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#111318] placeholder-[#9CA3AF] shadow-2xs focus:border-[#C9922B] focus:outline-none"
                   />
                 </div>
@@ -492,9 +497,9 @@ export function App() {
                       className="rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#111318] focus:border-[#C9922B] focus:outline-none"
                     >
                       <option value="all">All Prices</option>
-                      <option value="under-60">Under NZ$60</option>
-                      <option value="60-99">NZ$60 – NZ$99</option>
-                      <option value="100-plus">NZ$100+ (Free Shipping)</option>
+                      <option value="under-1000">Under NZ$1,000</option>
+                      <option value="1000-1999">NZ$1,000 – NZ$1,999</option>
+                      <option value="2000-plus">NZ$2,000+</option>
                     </select>
                   </div>
 
@@ -508,6 +513,8 @@ export function App() {
                     <option value="featured">Sort: Featured</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
+                    <option value="capacity-asc">Capacity: Low to High</option>
+                    <option value="capacity-desc">Capacity: High to Low</option>
                   </select>
                 </div>
               </div>

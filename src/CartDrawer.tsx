@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { CartItem } from './types';
-import { PRODUCTS, formatNzd } from './products';
+import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
 interface CartDrawerProps {
@@ -27,6 +27,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.product.priceNzd * item.quantity, 0);
+  const savings = items.reduce(
+    (sum, item) =>
+      sum + Math.max(0, (item.product.compareAtNzd ?? item.product.priceNzd) - item.product.priceNzd) * item.quantity,
+    0
+  );
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_COURIER_NZD;
   const total = subtotal + shipping;
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
@@ -98,14 +103,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your Vault Bag is empty
               </h3>
               <p className="mt-1 max-w-xs text-xs text-[#6B7280]">
-                Explore our {PRODUCTS.length} building-block sets and giant plush teddy bears.
+                Explore our {PRODUCTS.length} Daikin split system, multi-split and VRV heat pumps —
+                all {DISCOUNT_PERCENT}% off.
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F242D]"
               >
-                Browse Toy Catalogue
+                Browse Heat Pumps
               </button>
             </div>
           ) : (
@@ -213,6 +219,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span>Import Duties &amp; COD Fee</span>
                 <span className="font-mono text-[#15803D]">NZ$0</span>
               </div>
+              {savings > 0 && (
+                <div className="flex justify-between font-semibold text-[#B91C1C]">
+                  <span>You save ({DISCOUNT_PERCENT}% off sale)</span>
+                  <span className="font-mono">{formatNzd(savings)}</span>
+                </div>
+              )}
               <div className="flex justify-between border-t border-[#F0EDE6] pt-2.5 text-sm font-bold text-[#111318]">
                 <span>Total (NZD)</span>
                 <span className="font-mono text-base">{formatNzd(total)}</span>
@@ -230,7 +242,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
-              <span>30-Day Returns • NZ$0 Restocking Fee</span>
+              <span>Supply Only • 30-Day Returns (unused &amp; uninstalled)</span>
             </div>
           </div>
         )}

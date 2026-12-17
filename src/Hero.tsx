@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin, ShieldCheck, Sparkles, Tag } from 'lucide-react';
 import { Era, Product } from './types';
-import { PRODUCTS, formatNzd } from './products';
+import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
+
+const splitPrices = PRODUCTS.filter((p) => p.era === 'Split System Heat Pumps').map((p) => p.priceNzd);
+const splitFromPrice = splitPrices.length > 0 ? Math.min(...splitPrices) : 0;
+const capacities = PRODUCTS.map((p) => p.capacityKw).filter((kw) => kw > 0);
+const capacityRange =
+  capacities.length > 0 ? `${Math.min(...capacities)}–${Math.max(...capacities)} kW` : '—';
 
 interface HeroProps {
   featuredProducts: Product[];
@@ -42,18 +48,23 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E0D5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563] shadow-2xs">
             <MapPin className="h-3.5 w-3.5 text-[#C9922B]" />
-            <span>Auckland Studio • Fast NZ Dispatch • No Import Duties</span>
+            <span>Auckland Studio • Nationwide NZ Delivery • Supply Only</span>
+          </div>
+
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#DC2626] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-xs">
+            <Tag className="h-3.5 w-3.5" />
+            <span>{DISCOUNT_PERCENT}% off all Daikin heat pumps — prices already reduced</span>
           </div>
 
           <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#111318] sm:text-5xl lg:text-[54px]">
-            Creative Play &amp; Cuddles.{' '}
-            <span className="italic text-[#9B6D16]">Blocks &amp; Giant Plush Bears.</span>
+            Warm Winters, Cool Summers.{' '}
+            <span className="italic text-[#9B6D16]">Daikin Heat Pumps, {DISCOUNT_PERCENT}% Off.</span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-            Educational building-block sets for young builders alongside oversized 91–100 cm plush
-            teddy bears — priced transparently in NZD with no hidden import duties and shipped
-            across New Zealand from Auckland.
+            Brand-new Daikin split system heat pumps, multi-split systems and VRV outdoor units —
+            supplied (installation not included) with transparent NZD pricing, no hidden fees and
+            nationwide delivery from Auckland.
           </p>
 
           {/* Dual CTAs */}
@@ -69,27 +80,27 @@ export const Hero: React.FC<HeroProps> = ({
 
             <button
               type="button"
-              onClick={() => onFilterEra('Plush Teddy Bears')}
+              onClick={() => onFilterEra('Split System Heat Pumps')}
               className="inline-flex items-center gap-2 rounded-full border border-[#D8D3C8] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] transition-all hover:border-[#C9922B] hover:bg-[#FCFBF8]"
             >
               <Sparkles className="h-4 w-4 text-[#C9922B]" />
-              <span>Shop Plush Teddy Bears</span>
+              <span>Shop Split System Heat Pumps</span>
             </button>
           </div>
 
           {/* 3 Concise Studio Metrics */}
           <div className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-[#E9E5DC] pt-6">
             <div>
-              <div className="font-mono text-2xl font-bold text-[#111318]">NZ$39+</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Block Sets From</div>
+              <div className="font-mono text-2xl font-bold text-[#111318]">{formatNzd(splitFromPrice)}</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Split Systems From</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-bold text-[#9B6D16]">Up to 100cm</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Giant Plush Bears</div>
+              <div className="font-mono text-2xl font-bold text-[#DC2626]">{DISCOUNT_PERCENT}% Off</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Entire Daikin Range</div>
             </div>
             <div>
-              <div className="font-mono text-2xl font-bold text-[#111318]">1–3 Day</div>
-              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">NZ Delivery</div>
+              <div className="font-mono text-2xl font-bold text-[#111318]">{capacityRange}</div>
+              <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Capacity Range</div>
             </div>
           </div>
         </div>
@@ -106,10 +117,10 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#E5B85B]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  FEATURED TOY
+                  FEATURED HEAT PUMP
                 </span>
                 <span className="font-mono text-xs font-medium text-[#6B7280]">
-                  {activeProduct.specPill} • Ages {activeProduct.age}
+                  {activeProduct.specPill} • Supply Only
                 </span>
               </div>
 
@@ -137,9 +148,9 @@ export const Hero: React.FC<HeroProps> = ({
               <div key={activeProduct.id} className="animate-fade-up mt-4">
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#9B6D16]">
                   <span>{activeProduct.setName}</span>
-                  <span>{activeProduct.category}</span>
+                  <span>{activeProduct.badge}</span>
                 </div>
-                <h2 className="mt-1 line-clamp-1 font-serif text-xl font-semibold text-[#111318]">
+                <h2 className="mt-1 line-clamp-2 font-serif text-xl font-semibold text-[#111318]">
                   {activeProduct.name}
                 </h2>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#6B7280]">
@@ -148,10 +159,20 @@ export const Hero: React.FC<HeroProps> = ({
 
                 <div className="mt-4 flex items-center justify-between border-t border-[#F0EDE6] pt-4">
                   <div>
-                    <div className="font-mono text-2xl font-bold text-[#111318]">
-                      {formatNzd(activeProduct.priceNzd)}
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono text-2xl font-bold text-[#111318]">
+                        {formatNzd(activeProduct.priceNzd)}
+                      </span>
+                      {activeProduct.compareAtNzd > activeProduct.priceNzd && (
+                        <span className="font-mono text-sm text-[#9CA3AF] line-through">
+                          {formatNzd(activeProduct.compareAtNzd)}
+                        </span>
+                      )}
+                      <span className="rounded-full bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold text-white">
+                        {DISCOUNT_PERCENT}% OFF
+                      </span>
                     </div>
-                    <div className="text-[11px] text-[#6B7280]">NZD • No Hidden Fees</div>
+                    <div className="text-[11px] text-[#6B7280]">NZD • Sale price • No Hidden Fees</div>
                   </div>
                   <button
                     type="button"

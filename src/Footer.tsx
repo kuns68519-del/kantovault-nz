@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { Era } from './types';
-import { ERAS } from './products';
+import { DISCOUNT_PERCENT, ERAS } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
 interface FooterProps {
@@ -37,8 +37,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
               </span>
             </div>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#9CA3AF]">
-              Aotearoa&apos;s online store for educational building-block sets and oversized plush
-              teddy bears — shipped nationwide from Auckland.
+              Aotearoa&apos;s online store for Daikin split system, multi-split and VRV heat pumps —
+              supply only, {DISCOUNT_PERCENT}% off, delivered nationwide from Auckland.
             </p>
             <div className="mt-4 space-y-1.5 text-xs text-[#D1D5DB]">
               <div className="flex items-start gap-2 text-[#E5B85B]">
@@ -161,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#222630] pt-6 text-[11px] text-[#6B7280] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {STORE_CONFIG.storeName}. All rights reserved.</p>
-          <p>Independent New Zealand toy retailer.</p>
+          <p>Independent New Zealand heat pump &amp; air conditioning retailer. Supply only.</p>
         </div>
       </div>
     </footer>

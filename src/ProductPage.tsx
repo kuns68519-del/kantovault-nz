@@ -11,9 +11,10 @@ import {
   RefreshCw,
   ShieldCheck,
   Truck,
+  Wrench,
 } from 'lucide-react';
 import { Era, Product, ProductVariant } from './types';
-import { PRODUCTS, formatNzd } from './products';
+import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
 interface ProductPageProps {
@@ -112,13 +113,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       '@type': 'Product',
       name: displayName,
       sku: activeSku,
-      mpn: activeSku,
+      mpn: selectedVariant ? selectedVariant.sku : product.mpn,
       color: selectedVariant ? selectedVariant.name : product.color,
       image: feedImages,
       description: product.description,
       brand: {
         '@type': 'Brand',
-        name: 'KantoVault',
+        name: product.brand,
       },
       category: product.googleCategory,
       offers: {
@@ -126,7 +127,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         url: canonicalUrl,
         priceCurrency: STORE_CONFIG.shipping.currency,
         price: `${product.priceNzd}.00`,
-        availability: 'https://schema.org/InStock',
+        availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: {
           '@type': 'Organization',
@@ -174,7 +175,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     jsonLdEl.textContent = JSON.stringify(schema);
 
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Building Blocks & Giant Plush Toys NZ`;
+      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Air Conditioning NZ`;
       const existingScript = document.getElementById('product-jsonld');
       if (existingScript) existingScript.remove();
     };
@@ -281,18 +282,18 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <Truck className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">1–3 Day NZ Courier</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Tracked from Auckland</div>
+              <div className="mt-2 font-semibold text-[#111318]">Tracked NZ Delivery</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">Courier/freight from Auckland</div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <RefreshCw className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">30-Day Returns</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused original packaging</div>
+              <div className="mt-2 font-semibold text-[#111318]">{STORE_CONFIG.returns.windowDays}-Day Returns</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">Unused &amp; uninstalled</div>
             </div>
             <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">Local NZ Pricing</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">No import duties</div>
+              <div className="mt-2 font-semibold text-[#111318]">{DISCOUNT_PERCENT}% Off Sale</div>
+              <div className="mt-0.5 text-[11px] text-[#6B7280]">Price already reduced</div>
             </div>
           </div>
         </div>
@@ -319,14 +320,43 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <span className="font-mono text-3xl font-bold text-[#111318]">
               {formatNzd(product.priceNzd)}.00 NZD
             </span>
-            <span className="text-xs font-medium text-[#6B7280]">No GST charged • No hidden fees</span>
+            {product.compareAtNzd > product.priceNzd && (
+              <span className="font-mono text-lg text-[#9CA3AF] line-through">
+                {formatNzd(product.compareAtNzd)}
+              </span>
+            )}
+            <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-xs font-bold text-white">
+              {DISCOUNT_PERCENT}% OFF
+            </span>
+          </div>
+          <div className="mt-1.5 text-xs font-medium text-[#6B7280]">
+            {product.compareAtNzd > product.priceNzd && (
+              <span className="font-semibold text-[#B91C1C]">
+                You save {formatNzd(product.compareAtNzd - product.priceNzd)} •{' '}
+              </span>
+            )}
+            Sale price shown is the price you pay • No GST charged • No hidden fees
+          </div>
+
+          <p className="mt-3 text-sm text-[#374151]">
+            <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} • Model{' '}
+            <span className="font-mono">{product.mpn}</span>
+          </p>
+
+          {/* Supply Only Notice */}
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-3 text-xs text-[#78350F] sm:text-sm">
+            <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+            <span>
+              <strong>Supply only — installation not included.</strong> Heat pumps must be installed
+              by a licensed refrigeration/air-conditioning technician and electrician.
+            </span>
           </div>
 
           <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 text-[#C9922B]" />
             {qualifiesForFreeShipping ? (
               <span className="font-semibold text-[#15803D]">
-                Free Tracked NZ Shipping (dispatches from Auckland within 1 business day)
+                Free Tracked NZ Delivery (dispatches from Auckland within 1 business day)
               </span>
             ) : (
               <span>
@@ -448,7 +478,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="mt-6">
             <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111318]">
               <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-              What&apos;s Included
+              What&apos;s in the Box
             </h2>
             <ul className="mt-3 space-y-2">
               {product.contents.map((line) => (
@@ -482,10 +512,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="font-semibold text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
-              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Unused items in
-              original retail packaging can be returned by mail within{' '}
+              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Large items travel by
+              tracked courier or freight — please inspect your delivery on arrival. Unused,
+              uninstalled items in original manufacturer packaging can be returned within{' '}
               {STORE_CONFIG.returns.windowDays} days for a full refund (customer covers
-              change-of-mind return postage; NZ$0 restocking fee).{' '}
+              change-of-mind return freight; NZ$0 restocking fee). Faulty items are handled under
+              the Consumer Guarantees Act.{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {
@@ -527,7 +559,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to All Toys
+              Back to All Heat Pumps
             </a>
           </div>
 
@@ -555,13 +587,23 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   />
                 </div>
                 <div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
-                  {rel.specPill} • Ages {rel.age}
+                  {rel.specPill} • {rel.category}
                 </div>
                 <div className="mt-1 line-clamp-2 text-sm font-semibold text-[#111318] group-hover:text-[#8F6311]">
                   {rel.name}
                 </div>
-                <div className="mt-auto pt-2 font-mono text-base font-bold text-[#111318]">
-                  {formatNzd(rel.priceNzd)}
+                <div className="mt-auto flex flex-wrap items-baseline gap-1.5 pt-2">
+                  <span className="font-mono text-base font-bold text-[#111318]">
+                    {formatNzd(rel.priceNzd)}
+                  </span>
+                  {rel.compareAtNzd > rel.priceNzd && (
+                    <span className="font-mono text-xs text-[#9CA3AF] line-through">
+                      {formatNzd(rel.compareAtNzd)}
+                    </span>
+                  )}
+                  <span className="rounded bg-[#DC2626] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                    {DISCOUNT_PERCENT}% OFF
+                  </span>
                 </div>
               </a>
             ))}

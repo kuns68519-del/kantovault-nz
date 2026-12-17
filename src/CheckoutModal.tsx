@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { CartItem, OrderSummary } from './types';
-import { formatNzd } from './products';
+import { DISCOUNT_PERCENT, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
 interface CheckoutModalProps {
@@ -91,6 +91,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     : STORE_CONFIG.paymentMethods[0];
 
   const subtotal = items.reduce((s, i) => s + i.product.priceNzd * i.quantity, 0);
+  const savings = items.reduce(
+    (s, i) => s + Math.max(0, (i.product.compareAtNzd ?? i.product.priceNzd) - i.product.priceNzd) * i.quantity,
+    0
+  );
   const shipping =
     isPickup || subtotal >= STORE_CONFIG.shipping.freeThresholdNzd || subtotal === 0
       ? 0
@@ -352,10 +356,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <ol className="mt-1.5 list-decimal space-y-1 pl-4 leading-relaxed">
                     <li>
                       Orders placed before <strong>{STORE_CONFIG.shipping.cutoffTime}</strong>{' '}
-                      Monday–Friday are packed in double-walled cartons for same-day dispatch.
+                      Monday–Friday are dispatched same day in the original manufacturer packaging.
                     </li>
                     <li>
-                      Your parcel travels via <strong>{STORE_CONFIG.shipping.carrier}</strong>{' '}
+                      Your order travels via <strong>{STORE_CONFIG.shipping.carrier}</strong>{' '}
                       (estimated arrival:{' '}
                       <strong>{confirmation.estimatedDelivery ?? estimatedDelivery}</strong>).
                     </li>
@@ -718,6 +722,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         {estimatedDelivery}
                       </span>
                     </div>
+                    {savings > 0 && (
+                      <div className="flex justify-between font-semibold text-[#B91C1C]">
+                        <span>You save ({DISCOUNT_PERCENT}% off sale)</span>
+                        <span className="font-mono">{formatNzd(savings)}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between border-t border-[#F0EDE6] pt-2.5 text-sm font-bold text-[#111318]">
                       <span>{isPickup ? 'Due at Pickup (NZD)' : 'Due on Delivery (NZD)'}</span>
                       <span className="font-mono text-base">{formatNzd(total)}</span>
@@ -734,7 +744,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </div>
                     <p className="mt-1">
                       Includes NZD Order Receipt, tracked delivery from Auckland, and 30-day
-                      returns on unused items in original packaging.
+                      returns on unused, uninstalled items in original manufacturer packaging.
+                      Supply only — installation by a licensed refrigeration/air-conditioning
+                      technician and electrician is not included.
                     </p>
                   </div>
 

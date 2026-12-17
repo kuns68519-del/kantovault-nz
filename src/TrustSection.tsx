@@ -1,45 +1,54 @@
 import React, { useState } from 'react';
 import { Award, ChevronDown, Lock, Mail, PackageCheck, RefreshCw, Truck } from 'lucide-react';
+import { DISCOUNT_PERCENT } from './products';
 
 const PILLARS = [
   {
     icon: Truck,
-    title: 'Fast Auckland Dispatch',
-    body: 'Orders placed before 2:00 PM NZT ship same business day from our Auckland studio via Tracked NZ Courier—free on orders NZ$100+.',
+    title: 'Nationwide NZ Delivery',
+    body: 'Orders placed before 2:00 PM NZT are dispatched from Auckland via tracked courier or freight — free on orders NZ$100+, which covers every heat pump in our range.',
   },
   {
     icon: RefreshCw,
-    title: '30-Day Easy Returns',
-    body: 'Return any unused item in original retail packaging by mail within 30 days with NZ$0 restocking fee (customer covers change-of-mind return postage; free for faulty items).',
+    title: '30-Day Returns',
+    body: 'Return any unused, uninstalled unit in its original manufacturer packaging within 30 days with NZ$0 restocking fee (customer covers change-of-mind return freight; free for faulty or damaged items).',
   },
   {
     icon: Lock,
     title: 'Cash on Delivery & Pickup',
-    body: 'Pay smoothly in NZD with zero COD surcharge via Cash on Delivery on arrival or Cash / EFTPOS at our Auckland Studio.',
+    body: 'Pay in NZD with zero COD surcharge via Cash on Delivery on arrival, or Cash / EFTPOS when collecting from our Auckland Studio.',
   },
   {
     icon: PackageCheck,
-    title: 'Gift-Ready Packing',
-    body: 'Every building-block set and giant plush toy is cushioned inside sturdy double-walled outer cartons from Auckland to your doorstep.',
+    title: 'Brand-New Daikin Units',
+    body: 'Every heat pump is supplied brand new in its original Daikin packaging. Supply only — installation is arranged separately with a licensed installer.',
   },
 ];
 
 const FAQS = [
   {
-    q: 'Are your large building blocks compatible with standard big blocks?',
-    a: 'Yes. Our large learning and bulk block sets are moulded to fit smoothly alongside standard big building blocks, while our 200-piece classic brick pack fits standard smaller bricks.',
+    q: 'What size heat pump do I need?',
+    a: 'As a rough starting guide only: around 2.0–2.5 kW suits a small bedroom or study, 3.5 kW a larger bedroom or small living area, 5.0–6.0 kW a medium living room, and 7.0 kW+ a large open-plan space. The right size depends on room volume, insulation, glazing, ceiling height, sun exposure and your local climate, so we strongly recommend a heat-load assessment by your installer before purchasing.',
   },
   {
-    q: 'How big are your plush teddy bears and how are they packed?',
-    a: 'Our giant plush bears measure 91 cm (36") or 100 cm (39") tall. Each bear is hygienically sealed and packed carefully in a protective outer carton for tracked NZ delivery.',
+    q: 'Is installation included?',
+    a: 'No. All products are sold supply only — installation is not included. Heat pumps must be installed by a licensed refrigeration/air-conditioning technician and a registered electrician. Please arrange your installer before or at the time of ordering.',
   },
   {
-    q: 'How fast is delivery across New Zealand?',
-    a: 'Tracked courier delivery takes 1–3 business days nationwide across North and South Islands (1–4 business days total including handling), and shipping is free on all orders NZ$100+ (NZ$10 flat rate under NZ$100).',
+    q: 'How are large units delivered?',
+    a: 'Indoor and outdoor units are dispatched from Auckland by tracked courier or freight, nationwide across the North and South Islands. Larger outdoor and VRV units may travel by freight and can take a little longer. Please inspect the packaging on delivery and note any visible damage with the driver.',
   },
   {
-    q: 'Are there any hidden fees or overseas import duties?',
-    a: 'No. All stock is held locally in Auckland, all prices are listed in New Zealand Dollars (NZD), and there are zero COD surcharges or overseas customs fees.',
+    q: 'Can I return a heat pump?',
+    a: 'Yes — change-of-mind returns are accepted within 30 days provided the unit is unused, uninstalled and in its original manufacturer packaging. Faulty or damaged items are handled under the Consumer Guarantees Act; contact us and we will make it right.',
+  },
+  {
+    q: `Is the ${DISCOUNT_PERCENT}% discount already applied?`,
+    a: `Yes. Every price on our site already includes the ${DISCOUNT_PERCENT}% off sale — the struck-through figure is the regular price and the bold figure is what you pay. No codes needed.`,
+  },
+  {
+    q: 'Are there any hidden fees?',
+    a: 'No. All prices are listed in New Zealand Dollars (NZD), there are zero COD surcharges, and delivery is free on orders NZ$100+ (NZ$10 flat rate below that).',
   },
 ];
 
@@ -65,11 +74,12 @@ export const TrustSection: React.FC = () => {
             The KantoVault Promise
           </div>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-            Curated toys for Kiwi families.
+            Comfortable homes, transparent pricing.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
-            Whether you&apos;re picking up an alphabet building-block case or a 100 cm giant plush
-            teddy bear, every order ships locally from Auckland with transparent NZD pricing.
+            Whether you&apos;re heating a single bedroom with a compact split system or planning a
+            multi-room or VRV setup, every Daikin unit is supplied brand new with transparent NZD
+            pricing — now {DISCOUNT_PERCENT}% off across the range.
           </p>
         </div>
 
@@ -131,11 +141,11 @@ export const TrustSection: React.FC = () => {
                   NEW ARRIVALS
                 </span>
                 <h3 className="mt-4 font-serif text-2xl font-semibold">
-                  Be first to hear about new arrivals and restocks.
+                  Be first to hear about new models and restocks.
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
-                  Get Auckland restock updates when popular building-block packs and giant plush
-                  teddy bear colours arrive in stock.
+                  Get updates when popular Daikin split system, multi-split and VRV models are
+                  back in stock — ideal for planning ahead of winter.
                 </p>
               </div>
 
@@ -143,7 +153,7 @@ export const TrustSection: React.FC = () => {
                 {subscribed ? (
                   <div className="rounded-2xl border border-[#16A34A]/40 bg-[#16A34A]/15 px-4 py-3 text-xs font-medium text-[#86EFAC]">
                     You&apos;re on the KantoVault NZ update list. We&apos;ll email you when new
-                    toys and restocks land in Auckland.
+                    heat pump models and restocks arrive.
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2.5 sm:flex-row">
