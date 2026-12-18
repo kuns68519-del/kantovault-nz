@@ -2451,13 +2451,13 @@ export const APPLIANCE_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Genuine Magimix",
-    "imageUrl": "/home/kv-ha-magimix-le-mini-plus-black-01.jpg",
+    "imageUrl": "/home/kv-ha-magimix-le-mini-plus-black-01-hd.jpg",
     "gallery": [
-      "/home/kv-ha-magimix-le-mini-plus-black-01.jpg",
+      "/home/kv-ha-magimix-le-mini-plus-black-01-hd.jpg",
       "/home/kv-ha-magimix-le-mini-plus-black-02.jpg"
     ],
     "feedGallery": [
-      "/home/kv-ha-magimix-le-mini-plus-black-01.jpg",
+      "/home/kv-ha-magimix-le-mini-plus-black-01-hd.jpg",
       "/home/kv-ha-magimix-le-mini-plus-black-02.jpg"
     ]
   },
@@ -8743,13 +8743,13 @@ export const APPLIANCE_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Genuine Wisberg",
-    "imageUrl": "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01.jpg",
+    "imageUrl": "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01-hd.jpg",
     "gallery": [
-      "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01.jpg",
+      "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01-hd.jpg",
       "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-02.jpg"
     ],
     "feedGallery": [
-      "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01.jpg",
+      "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-01-hd.jpg",
       "/home/kv-ha-wisberg-wbttkv55cb-fridge-freezer-02.jpg"
     ]
   },
