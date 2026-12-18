@@ -56,9 +56,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
                 <span className="text-[17px] uppercase tracking-[0.14em]">{STORE_CONFIG.storeName}</span>
               </div>
               <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/60">
-                Aotearoa&apos;s online store for Daikin heat pumps &amp; air conditioning (supply only)
-                and genuine premium beauty tech &amp; skincare — {DISCOUNT_PERCENT}% off, delivered
-                nationwide from Auckland.
+                Aotearoa&apos;s online store for Daikin heat pumps &amp; air conditioning (supply only),
+                genuine premium beauty tech &amp; skincare, and home appliances &amp; smart home tech —
+                {DISCOUNT_PERCENT}% off, delivered nationwide from Auckland.
               </p>
               <div className="mt-5 space-y-2 text-[14px] text-white/70">
                 <div className="flex items-start gap-2">
@@ -191,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
           </div>
           <p>
             © {new Date().getFullYear()} {STORE_CONFIG.storeName}. Independent New Zealand retailer of heat pumps,
-            air conditioning &amp; beauty tech.
+            air conditioning, beauty tech &amp; home appliances.
           </p>
         </div>
       </div>

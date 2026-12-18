@@ -463,8 +463,8 @@ export function App() {
               Page Not Found
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4B4B4B]">
-              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin heat pumps
-              and premium beauty tech, or visit our Contact page for assistance.
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin heat pumps,
+              premium beauty tech and home appliances, or visit our Contact page for assistance.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <button type="button" onClick={() => navigate('/')} className="kv-btn-solid">
@@ -498,7 +498,7 @@ export function App() {
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                   <div>
                     <p className="kv-label text-[12px] text-[#9B6D16]">
-                      {DISCOUNT_PERCENT}% Off · Daikin &amp; Premium Beauty Tech
+                      {DISCOUNT_PERCENT}% Off · Heat Pumps, Beauty Tech &amp; Home Appliances
                     </p>
                     <h2 className="mt-3 text-[30px] uppercase leading-none tracking-[0.06em] text-[#0B0B0C] sm:text-[40px]">
                       {selectedEra === 'All' ? 'All Products' : selectedEra === 'Heat Pumps' ? 'Heat Pumps' : ERA_NAV_LABELS[selectedEra]}
@@ -514,8 +514,8 @@ export function App() {
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search Alira X, 3.5 kW, TRINITY+, LED mask…"
-                      aria-label="Search heat pumps and beauty tech"
+                      placeholder="Search Alira X, TRINITY+, Thermomix, fridge…"
+                      aria-label="Search heat pumps, beauty tech and home appliances"
                       className="w-full border-0 border-b border-[#0B0B0C] bg-transparent py-2.5 pl-7 pr-2 text-[15px] text-[#0B0B0C] placeholder-[#9A9A9A] focus:border-[#C9922B] focus:outline-none"
                     />
                   </div>

@@ -11,7 +11,7 @@ const PILLARS = [
   {
     icon: RefreshCw,
     title: '30-Day Returns',
-    body: 'Heat pumps: unused, uninstalled and in original packaging. Beauty tech & skincare: unopened, unused and sealed (hygiene). NZ$0 restocking fee; faulty items handled under the Consumer Guarantees Act.',
+    body: 'Heat pumps & home appliances: unused, uninstalled and in original packaging. Beauty tech & skincare: unopened, unused and sealed (hygiene). NZ$0 restocking fee; faulty items handled under the Consumer Guarantees Act.',
   },
   {
     icon: Lock,
@@ -21,7 +21,7 @@ const PILLARS = [
   {
     icon: PackageCheck,
     title: 'Genuine, Brand-New Stock',
-    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer) and genuine beauty tech from brands like NuFACE, FOREO, LYMA and Therabody, in original packaging.',
+    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer), genuine beauty tech from brands like NuFACE, FOREO, LYMA and Therabody, and home appliances from Bosch, Siemens, Samsung, Miele and more, in original packaging.',
   },
 ];
 
@@ -151,8 +151,8 @@ export const TrustSection: React.FC = () => {
                   Be first to hear about new models and restocks.
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#4B4B4B]">
-                  Get updates when popular Daikin heat pumps and beauty tech from NuFACE, FOREO,
-                  LYMA and more are back in stock.
+                  Get updates when popular Daikin heat pumps, beauty tech from NuFACE, FOREO and LYMA,
+                  and home appliances are back in stock.
                 </p>
               </div>
 

@@ -18,7 +18,7 @@ interface HeaderProps {
 
 const ANNOUNCEMENTS = [
   'Free tracked NZ delivery on orders NZ$100+',
-  `${DISCOUNT_PERCENT}% off Daikin & premium beauty tech`,
+  `${DISCOUNT_PERCENT}% off heat pumps, beauty tech & home appliances`,
   'Secure card checkout · NZD pricing · No hidden fees',
 ];
 
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
       <span className="flex flex-col leading-none">
         <span className="text-[19px] font-medium uppercase tracking-[0.14em] text-[#0B0B0C]">KantoVault</span>
         <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#6B6B6B] sm:block">
-          Climate &amp; Beauty Tech
+          Climate · Beauty · Home
         </span>
       </span>
     </a>
