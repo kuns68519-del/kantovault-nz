@@ -52,13 +52,45 @@ function parseConfirm(data: ConfirmResponse): ConfirmState {
   return { status: 'paid', orderNumber, email: data.email ?? data.customerEmail, totalNzd };
 }
 
+type GtagFn = (...args: unknown[]) => void;
+
+// Google Ads "Purchase" conversion. Fires once per Stripe session (deduplicated in localStorage
+// and by transaction_id on Google's side), with the real order value in NZD.
+function trackPurchaseConversion(
+  state: { orderNumber?: string; email?: string; totalNzd?: number },
+  sessionId: string,
+) {
+  try {
+    const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
+    if (typeof gtag !== 'function') return;
+    const transactionId = state.orderNumber || sessionId.slice(-40);
+    const key = `kv-conv-${transactionId}`;
+    if (transactionId && window.localStorage.getItem(key)) return;
+    if (state.email) {
+      // Enhanced conversions: gtag normalises and hashes the email before sending.
+      gtag('set', 'user_data', { email: state.email.trim().toLowerCase() });
+    }
+    gtag('event', 'conversion', {
+      send_to: STORE_CONFIG.googleAds.purchaseSendTo,
+      value: typeof state.totalNzd === 'number' && state.totalNzd > 0 ? state.totalNzd : 1.0,
+      currency: 'NZD',
+      transaction_id: transactionId,
+    });
+    if (transactionId) window.localStorage.setItem(key, '1');
+  } catch {
+    /* tracking must never break the confirmation page */
+  }
+}
+
 export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, onPaid }) => {
   const [state, setState] = useState<ConfirmState>({ status: 'loading' });
   const paidHandled = useRef(false);
+  const sessionRef = useRef<string>('');
 
   useEffect(() => {
     document.title = `Order Confirmation — ${STORE_CONFIG.storeName}`;
     const sessionId = new URLSearchParams(window.location.search).get('session_id');
+    sessionRef.current = sessionId || '';
     if (!sessionId) {
       setState({ status: 'error', message: 'No checkout session was found in this link.' });
       return;
@@ -97,9 +129,10 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
   useEffect(() => {
     if (state.status === 'paid' && !paidHandled.current) {
       paidHandled.current = true;
+      trackPurchaseConversion(state, sessionRef.current);
       onPaid();
     }
-  }, [state.status, onPaid]);
+  }, [state, onPaid]);
 
   const goHome = (e?: React.MouseEvent) => {
     if (e && (e.metaKey || e.ctrlKey)) return;

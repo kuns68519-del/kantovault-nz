@@ -34,4 +34,8 @@ export const STORE_CONFIG = {
     'Credit & debit card (Visa, Mastercard, American Express) via Stripe secure checkout',
   ],
   adminApiUrl: 'https://kantovault-admin.vercel.app',
+  googleAds: {
+    id: 'AW-18635253400',
+    purchaseSendTo: 'AW-18635253400/SyC7CL2yvs8dEJjN_bVF',
+  },
 } as const;
