@@ -90,9 +90,9 @@ function kantovaultGmcSeoPlugin(): Plugin {
         ],
       };
 
-      const homeTitle = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
+      const homeTitle = `${STORE_CONFIG.storeName} — Heat Pumps, Beauty Tech & Home Appliances NZ`;
       const homeDescription =
-        'Shop Daikin heat pumps & air conditioning (supply only) and genuine premium beauty tech — LED masks, microcurrent and facial devices from NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross and more — in New Zealand. 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
+        'Shop Daikin heat pumps & air conditioning (supply only), genuine premium beauty tech from NuFACE, FOREO, LYMA and Therabody, and home appliances & smart home from Bosch, Liebherr, Samsung, LG, Dyson and KitchenAid — in New Zealand. 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
       const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
       const ogImage = `${base}${ogProduct.imageUrl}`;
 
@@ -246,7 +246,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) and genuine premium beauty tech & skincare from leading brands, with nationwide NZ delivery and local customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) , genuine premium beauty tech & skincare and home appliances & smart home from leading brands, with nationwide NZ delivery and local customer care.`,
         },
         {
           slug: 'shipping-returns',
@@ -354,7 +354,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Daikin heat pumps &amp; air conditioning (supply only) and genuine premium beauty tech &amp; skincare, delivered nationwide in New Zealand from Auckland.</description>
+    <description>Daikin heat pumps &amp; air conditioning (supply only), genuine premium beauty tech &amp; skincare and home appliances &amp; smart home, delivered nationwide in New Zealand from Auckland.</description>
 ${feedItems.join('\n')}
   </channel>
 </rss>
