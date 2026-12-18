@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, ChevronDown, Lock, Mail, PackageCheck, RefreshCw, Truck } from 'lucide-react';
+import { Award, Lock, Mail, Minus, PackageCheck, Plus, RefreshCw, Truck } from 'lucide-react';
 import { DISCOUNT_PERCENT } from './products';
 
 const PILLARS = [
@@ -77,18 +77,19 @@ export const TrustSection: React.FC = () => {
   };
 
   return (
-    <section id="authentication" className="border-t border-[#ECEAE4] bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="authentication" className="border-t border-[#E3E3E3] bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Heading */}
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#9B6D16]">
-            <Award className="h-4 w-4" />
+        <div className="max-w-3xl">
+          <p className="kv-label inline-flex items-center gap-2 text-[12px] text-[#9B6D16]">
+            <Award className="h-4 w-4" strokeWidth={1.5} />
             The KantoVault Promise
-          </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#111318] sm:text-4xl">
-            Comfort at home, confidence in your skin.
+          </p>
+          <h2 className="mt-4 text-[28px] uppercase leading-tight tracking-[0.05em] text-[#0B0B0C] sm:text-[36px]">
+            Comfort at home,{' '}
+            <span className="font-serif normal-case italic tracking-normal text-[#9B6D16]">confidence in your skin.</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+          <p className="mt-4 text-[16px] leading-relaxed text-[#4B4B4B]">
             Whether you&apos;re heating a bedroom with a compact Daikin split system or adding an LED
             mask or microcurrent device to your routine, every product is brand new with transparent
             NZD pricing — now {DISCOUNT_PERCENT}% off across both ranges.
@@ -96,47 +97,42 @@ export const TrustSection: React.FC = () => {
         </div>
 
         {/* 4 Pillars */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px bg-[#E3E3E3] sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map(({ icon: Icon, title, body }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-6 transition-colors hover:border-[#C9922B]/50"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111318] text-[#E5B85B]">
-                <Icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-serif text-lg font-semibold text-[#111318]">{title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">{body}</p>
+            <div key={title} className="bg-[#F7F7F7] p-7">
+              <Icon className="h-6 w-6 text-[#9B6D16]" strokeWidth={1.25} />
+              <h3 className="kv-label mt-5 text-[14px] text-[#0B0B0C]">{title}</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#4B4B4B]">{body}</p>
             </div>
           ))}
         </div>
 
-        {/* FAQ + New Set Drops Alert */}
-        <div className="mt-14 grid gap-8 lg:grid-cols-12">
-          {/* FAQ Accordion */}
+        {/* FAQ + Restock alert */}
+        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <h3 className="font-serif text-2xl font-semibold text-[#111318]">
+            <h3 className="text-[22px] uppercase tracking-[0.06em] text-[#0B0B0C] sm:text-[26px]">
               Frequently Asked Questions
             </h3>
-            <div className="mt-4 divide-y divide-[#ECEAE4] rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8]">
+            <div className="mt-6 border-t border-[#0B0B0C]">
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q} className="px-5 py-4">
+                  <div key={item.q} className="border-b border-[#E3E3E3]">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold text-[#111318]"
+                      className="flex w-full items-center justify-between gap-6 py-5 text-left text-[15px] text-[#0B0B0C] sm:text-[16px]"
+                      aria-expanded={isOpen}
                     >
                       <span>{item.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#6B7280] transition-transform ${
-                          isOpen ? 'rotate-180 text-[#9B6D16]' : ''
-                        }`}
-                      />
+                      {isOpen ? (
+                        <Minus className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                      ) : (
+                        <Plus className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                      )}
                     </button>
                     {isOpen && (
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563]">{item.a}</p>
+                      <p className="animate-fade-up pb-6 pr-10 text-[15px] leading-relaxed text-[#4B4B4B]">{item.a}</p>
                     )}
                   </div>
                 );
@@ -144,43 +140,43 @@ export const TrustSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Drop Alert Card */}
           <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-[#111318] p-7 text-white shadow-lg">
+            <div className="flex h-full flex-col justify-between bg-[#F2F2F2] p-8 sm:p-10">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C9922B]/20 px-3 py-1 font-mono text-[11px] font-semibold text-[#E5B85B]">
-                  <Mail className="h-3.5 w-3.5" />
-                  NEW ARRIVALS
+                <span className="kv-label inline-flex items-center gap-2 bg-[#0B0B0C] px-3 py-1.5 text-[11px] text-[#E5B85B]">
+                  <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  New Arrivals
                 </span>
-                <h3 className="mt-4 font-serif text-2xl font-semibold">
+                <h3 className="mt-6 text-[24px] uppercase leading-tight tracking-[0.05em] text-[#0B0B0C]">
                   Be first to hear about new models and restocks.
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#B9BEC9]">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4B4B4B]">
                   Get updates when popular Daikin heat pumps and beauty tech from NuFACE, FOREO,
                   LYMA and more are back in stock.
                 </p>
               </div>
 
-              <form onSubmit={handleSubscribe} className="mt-6">
+              <form onSubmit={handleSubscribe} className="mt-8">
                 {subscribed ? (
-                  <div className="rounded-2xl border border-[#16A34A]/40 bg-[#16A34A]/15 px-4 py-3 text-xs font-medium text-[#86EFAC]">
+                  <div className="border border-[#0B0B0C] bg-white px-4 py-3 text-[14px] text-[#0B0B0C]">
                     You&apos;re on the KantoVault NZ update list. We&apos;ll email you when new
                     models and restocks arrive.
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-2.5 sm:flex-row">
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <label htmlFor="restock-email" className="sr-only">
+                      Email address
+                    </label>
                     <input
+                      id="restock-email"
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.co.nz"
-                      className="flex-1 rounded-full border border-[#2D323E] bg-[#1A1E27] px-4 py-3 text-xs text-white placeholder-[#7C8290] focus:border-[#C9922B] focus:outline-none"
+                      className="h-11 flex-1 border border-[#0B0B0C] bg-white px-4 text-[15px] text-[#0B0B0C] placeholder-[#9A9A9A] focus:outline-none"
                     />
-                    <button
-                      type="submit"
-                      className="rounded-full bg-[#C9922B] px-5 py-3 text-xs font-bold text-[#111318] transition-colors hover:bg-[#DDA53B]"
-                    >
+                    <button type="submit" className="kv-btn-solid h-11 min-h-11">
                       Notify Me
                     </button>
                   </div>

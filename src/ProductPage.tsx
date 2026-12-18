@@ -216,9 +216,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280]">
+      <nav aria-label="Breadcrumb" className="kv-label flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B6B6B]">
         <a
           href="/"
           onClick={(e) => {
@@ -243,32 +243,32 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           {product.era}
         </button>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-[#111318]">
+        <span className="font-medium text-[#111318]">
           {selectedVariant ? `${product.name} (${selectedVariant.name})` : product.name}
         </span>
       </nav>
 
       {/* Main 2-Column Product Showcase */}
-      <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-16">
         {/* Left: Product Image Gallery & Assurance Cards */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           <div
             key={`${product.id}-${activeImage}`}
             ref={imgWrapRef}
-            className="flex aspect-square items-center justify-center overflow-hidden rounded-3xl border border-[#ECEAE4] bg-white p-5 shadow-xs"
+            className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-[#F2F2F2] p-8 sm:aspect-square sm:p-12"
           >
             <img
               src={activeImage}
               alt={selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name}
               width={800}
               height={800}
-              className="h-full w-full object-contain"
+              className="kv-media animate-fade-up h-full w-full object-contain"
             />
           </div>
 
           {/* Thumbnail Strip */}
           {activeGallery.length > 1 && (
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <div className="mt-2 flex flex-wrap gap-2">
               {activeGallery.map((img, i) => {
                 const isActive = i === activeImgIdx;
                 return (
@@ -277,10 +277,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     type="button"
                     onClick={() => setActiveImgIdx(i)}
                     aria-label={`View photo ${i + 1}`}
-                    className={`h-20 w-20 overflow-hidden rounded-xl border-2 bg-white p-1.5 transition-all ${
-                      isActive
-                        ? 'border-[#111318] ring-2 ring-[#C9922B]/50'
-                        : 'border-[#ECEAE4] hover:border-[#C9922B]'
+                    aria-pressed={isActive}
+                    className={`h-20 w-20 overflow-hidden border bg-[#F2F2F2] p-1.5 transition-colors ${
+                      isActive ? 'border-[#0B0B0C]' : 'border-transparent hover:border-[#9A9A9A]'
                     }`}
                   >
                     <img
@@ -288,7 +287,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       alt={`${product.name} view ${i + 1}`}
                       width={80}
                       height={80}
-                      className="h-full w-full object-contain"
+                      className="kv-media h-full w-full object-contain"
                     />
                   </button>
                 );
@@ -296,33 +295,33 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#E5DEC9] bg-[#F7F3E7] px-4 py-3 text-xs">
-            <span className="inline-flex items-center gap-2 font-semibold text-[#7A5410]">
-              <ShieldCheck className="h-4 w-4 text-[#C9922B]" />
+          <div className="mt-4 flex items-center justify-between border border-[#E3E3E3] px-4 py-3 text-xs">
+            <span className="kv-label inline-flex items-center gap-2 text-[11px] text-[#0B0B0C]">
+              <ShieldCheck className="h-4 w-4 text-[#C9922B]" strokeWidth={1.5} />
               {product.condition}
             </span>
-            <span className="font-mono font-semibold text-[#4B5563]">SKU: {activeSku}</span>
+            <span className="font-mono text-[#6B6B6B]">SKU: {activeSku}</span>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
-              <Truck className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">Tracked NZ Delivery</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+          <div className="mt-px grid gap-px bg-[#E3E3E3] sm:grid-cols-3">
+            <div className="bg-[#F7F7F7] p-4 text-xs">
+              <Truck className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
+              <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">Tracked NZ Delivery</div>
+              <div className="mt-1 text-[12px] text-[#6B6B6B]">
                 {heatPump ? 'Courier/freight from Auckland' : 'Courier from Auckland'}
               </div>
             </div>
-            <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
-              <RefreshCw className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">{STORE_CONFIG.returns.windowDays}-Day Returns</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+            <div className="bg-[#F7F7F7] p-4 text-xs">
+              <RefreshCw className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
+              <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">{STORE_CONFIG.returns.windowDays}-Day Returns</div>
+              <div className="mt-1 text-[12px] text-[#6B6B6B]">
                 {heatPump ? 'Unused & uninstalled' : 'Unopened & unused'}
               </div>
             </div>
-            <div className="rounded-2xl border border-[#ECEAE4] bg-white p-3.5 text-xs">
-              <PackageCheck className="h-4 w-4 text-[#C9922B]" />
-              <div className="mt-2 font-semibold text-[#111318]">{DISCOUNT_PERCENT}% Off Sale</div>
-              <div className="mt-0.5 text-[11px] text-[#6B7280]">
+            <div className="bg-[#F7F7F7] p-4 text-xs">
+              <PackageCheck className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
+              <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">{DISCOUNT_PERCENT}% Off Sale</div>
+              <div className="mt-1 text-[12px] text-[#6B6B6B]">
                 {heatPump ? 'Across the Daikin range' : `Across the ${product.brand} range`}
               </div>
             </div>
@@ -330,43 +329,44 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         </div>
 
         {/* Right: Product Info, Colour Selector, Pricing, Actions & Specs */}
-        <div className="flex flex-col lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold text-[#E5B85B]">
+        <div className="flex flex-col lg:col-span-5">
+          <div className="flex flex-wrap items-center gap-px">
+            <span className="kv-label bg-[#0B0B0C] px-3 py-1.5 text-[11px] text-[#E5B85B]">
               {product.setName}
             </span>
-            <span className="rounded-full bg-[#C9922B]/15 px-3 py-1 text-[11px] font-bold text-[#8F6311]">
+            <span className="kv-label bg-[#EFE3C8] px-3 py-1.5 text-[11px] text-[#0B0B0C]">
               {product.badge}
             </span>
-            <span className="rounded-full border border-[#16A34A]/30 bg-[#16A34A]/10 px-3 py-1 text-[11px] font-semibold text-[#15803D]">
+            <span className="kv-label px-3 py-1.5 text-[11px] text-[#15803D]">
               In Stock in Auckland ({product.stock} available)
             </span>
           </div>
 
-          <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#111318] sm:text-4xl">
+          <p className="kv-label mt-5 text-[12px] text-[#6B6B6B]">{product.brand}</p>
+          <h1 className="mt-2 text-[24px] uppercase leading-tight tracking-[0.05em] text-[#0B0B0C] sm:text-[30px]">
             {product.name}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <span className="font-mono text-3xl font-bold text-[#111318]">
+          <div className="mt-5 flex flex-wrap items-baseline gap-3">
+            <span className="kv-price text-[30px] text-[#0B0B0C]">
               {formatNzd(product.priceNzd)}.00 NZD
             </span>
             {product.compareAtNzd > product.priceNzd && (
-              <span className="font-mono text-lg text-[#9CA3AF] line-through">
+              <span className="kv-price text-[18px] text-[#999999] line-through">
                 {formatNzd(product.compareAtNzd)}
               </span>
             )}
-            <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-xs font-bold text-white">
-              {DISCOUNT_PERCENT}% OFF
+            <span className="kv-label bg-[#0B0B0C] px-2.5 py-1 text-[11px] text-[#E5B85B]">
+              {DISCOUNT_PERCENT}% Off
             </span>
           </div>
-          <div className="mt-1.5 text-xs font-medium text-[#6B7280]">
+          <div className="mt-2 text-[13px] text-[#6B6B6B]">
             {product.compareAtNzd > product.priceNzd && (
-              <span className="font-semibold text-[#B91C1C]">
-                You save {formatNzd(product.compareAtNzd - product.priceNzd)} •{' '}
+              <span className="text-[#B91C1C]">
+                You save {formatNzd(product.compareAtNzd - product.priceNzd)} ·{' '}
               </span>
             )}
-            No GST charged • No hidden fees • Secure card payment
+            No GST charged · No hidden fees · Secure card payment
           </div>
 
           <p className="mt-3 text-sm text-[#374151]">
@@ -408,7 +408,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 text-[#C9922B]" />
             {qualifiesForFreeShipping ? (
-              <span className="font-semibold text-[#15803D]">
+              <span className="font-medium text-[#15803D]">
                 Free Tracked NZ Delivery (dispatches from Auckland within 1 business day)
               </span>
             ) : (
@@ -421,14 +421,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
           {/* Colour Swatch Selector */}
           {product.variants && product.variants.length > 0 && selectedVariant && (
-            <div className="mt-5 rounded-2xl border border-[#ECEAE4] bg-white p-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold uppercase tracking-wider text-[#6B7280]">
-                  Colour
-                </span>
-                <span className="font-semibold text-[#111318]">{selectedVariant.name}</span>
+            <div className="mt-6 border-t border-[#E3E3E3] pt-5">
+              <div className="flex items-center justify-between">
+                <span className="kv-label text-[12px] text-[#6B6B6B]">Colour</span>
+                <span className="text-[14px] text-[#0B0B0C]">{selectedVariant.name}</span>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2.5">
+              <div className="mt-3 flex flex-wrap gap-3">
                 {product.variants.map((variant) => {
                   const isActive = variant.id === selectedVariant.id;
                   return (
@@ -436,49 +434,43 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       key={variant.id}
                       type="button"
                       onClick={() => handleSelectVariant(variant)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all ${
-                        isActive
-                          ? 'border-[#111318] bg-[#111318] text-white shadow-xs'
-                          : 'border-[#E5E0D5] bg-[#FAFAF8] text-[#374151] hover:border-[#C9922B]'
+                      title={variant.name}
+                      aria-label={`Colour: ${variant.name}`}
+                      aria-pressed={isActive}
+                      className={`h-8 w-8 rounded-full border transition-shadow ${
+                        isActive ? 'border-[#0B0B0C] ring-1 ring-[#0B0B0C] ring-offset-2' : 'border-black/20 hover:border-[#0B0B0C]'
                       }`}
-                    >
-                      <span
-                        className="h-4 w-4 rounded-full border border-black/15"
-                        style={{ backgroundColor: variant.hex }}
-                      />
-                      <span>{variant.name}</span>
-                    </button>
+                      style={{ backgroundColor: variant.hex }}
+                    />
                   );
                 })}
               </div>
             </div>
           )}
 
-          <p className="mt-5 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+          <p className="mt-6 text-[15px] leading-relaxed text-[#3A3A3A]">
             {product.description}
           </p>
 
           {/* Quantity + Action Buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-y border-[#ECEAE4] py-5">
-            <div className="inline-flex items-center rounded-full border border-[#DCD7CB] bg-white px-2 py-1.5">
+          <div className="mt-7 flex flex-wrap items-stretch gap-2">
+            <div className="inline-flex h-12 items-center border border-[#0B0B0C]">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="rounded-full p-1.5 text-[#4B5563] hover:bg-[#F3F1EC] hover:text-[#111318]"
+                className="flex h-full w-11 items-center justify-center text-[#0B0B0C] hover:bg-[#F2F2F2]"
                 aria-label="Decrease quantity"
               >
-                <Minus className="h-4 w-4" />
+                <Minus className="h-4 w-4" strokeWidth={1.5} />
               </button>
-              <span className="w-9 text-center font-mono text-sm font-semibold text-[#111318]">
-                {quantity}
-              </span>
+              <span className="w-9 text-center text-[15px] text-[#0B0B0C]">{quantity}</span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                className="rounded-full p-1.5 text-[#4B5563] hover:bg-[#F3F1EC] hover:text-[#111318]"
+                className="flex h-full w-11 items-center justify-center text-[#0B0B0C] hover:bg-[#F2F2F2]"
                 aria-label="Increase quantity"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -489,54 +481,51 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 setJustAdded(true);
                 window.setTimeout(() => setJustAdded(false), 1400);
               }}
-              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all ${
-                justAdded
-                  ? 'animate-added-pop bg-[#C9922B] text-[#111318]'
-                  : 'bg-[#111318] text-white hover:bg-[#C9922B] hover:text-[#111318]'
-              }`}
+              className={`kv-btn-solid h-12 flex-1 ${justAdded ? 'bg-[#C9922B] border-[#C9922B] text-[#0B0B0C]' : ''}`}
             >
               {justAdded ? (
                 <>
                   <Check className="h-4 w-4" />
-                  <span>Added to Vault Bag</span>
+                  <span>Added to Bag</span>
                 </>
               ) : (
-                <span>Add to Vault Bag • {formatNzd(product.priceNzd * quantity)}</span>
+                <span>Add to Bag · {formatNzd(product.priceNzd * quantity)}</span>
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onBuyNow(product, quantity, selectedVariant)}
-              className="rounded-full border border-[#111318] bg-white px-5 py-3.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
-            >
-              Buy Now
             </button>
 
             <button
               type="button"
               onClick={() => onToggleWatchlist(product.id)}
               aria-label={isWatched ? 'Remove from watchlist' : 'Add to watchlist'}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-3.5 text-xs font-semibold transition-all ${
+              aria-pressed={isWatched}
+              className={`flex h-12 w-12 items-center justify-center border transition-colors ${
                 isWatched
-                  ? 'border-[#DC2626] bg-[#DC2626]/10 text-[#B91C1C]'
-                  : 'border-[#DCD7CB] bg-white text-[#374151] hover:border-[#C9922B]'
+                  ? 'border-[#DC2626] text-[#B91C1C]'
+                  : 'border-[#0B0B0C] text-[#0B0B0C] hover:bg-[#F2F2F2]'
               }`}
             >
-              <Heart className={`h-4 w-4 ${isWatched ? 'fill-[#DC2626] text-[#DC2626]' : ''}`} />
+              <Heart className={`h-4 w-4 ${isWatched ? 'fill-[#DC2626] text-[#DC2626]' : ''}`} strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onBuyNow(product, quantity, selectedVariant)}
+              className="kv-btn-outline h-12 w-full"
+            >
+              Buy Now
             </button>
           </div>
 
           {/* What's Included */}
-          <div className="mt-6">
-            <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111318]">
-              <PackageCheck className="h-4 w-4 text-[#C9922B]" />
+          <div className="mt-8 border-t border-[#0B0B0C] pt-5">
+            <h2 className="kv-label flex items-center gap-2 text-[13px] text-[#0B0B0C]">
+              <PackageCheck className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
               What&apos;s in the Box
             </h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-4 space-y-2">
               {product.contents.map((line) => (
-                <li key={line} className="flex items-start gap-2 text-xs text-[#374151] sm:text-sm">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                <li key={line} className="flex items-start gap-2 text-[14px] text-[#3A3A3A]">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6D16]" strokeWidth={1.5} />
                   <span>{line}</span>
                 </li>
               ))}
@@ -544,23 +533,23 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           </div>
 
           {/* Product Specifications Table */}
-          <div className="mt-6 overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white">
-            <div className="border-b border-[#F0EDE6] bg-[#FAF8F3] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#111318]">
+          <div className="mt-8 border border-[#E3E3E3]">
+            <div className="kv-label border-b border-[#E3E3E3] bg-[#F7F7F7] px-4 py-3 text-[12px] text-[#0B0B0C]">
               Product Specifications
             </div>
-            <dl className="divide-y divide-[#F3F1EC] text-xs">
+            <dl className="divide-y divide-[#E3E3E3] text-[13px]">
               {specRows.map((spec) => (
-                <div key={spec.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
-                  <dt className="text-[#6B7280]">{spec.label}</dt>
-                  <dd className="text-right font-medium text-[#111318]">{spec.value}</dd>
+                <div key={spec.label} className="flex items-center justify-between gap-4 px-4 py-3">
+                  <dt className="text-[#6B6B6B]">{spec.label}</dt>
+                  <dd className="text-right text-[#0B0B0C]">{spec.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
           {/* Shipping & Returns Summary */}
-          <div className="mt-5 rounded-2xl border border-[#ECEAE4] bg-white p-4 text-xs text-[#4B5563]">
-            <div className="font-semibold text-[#111318]">Shipping &amp; 30-Day Returns</div>
+          <div className="mt-5 rounded-2xl border border-[#E3E3E3] bg-white p-4 text-xs text-[#4B5563]">
+            <div className="font-medium text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
               from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}.{' '}
@@ -587,7 +576,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     onNavigate('/shipping-returns');
                   }
                 }}
-                className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                className="font-medium text-[#9B6D16] underline hover:text-[#111318]"
               >
                 Read full Shipping &amp; Returns Policy
               </a>
@@ -599,13 +588,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="mt-16 border-t border-[#ECEAE4] pt-12">
-          <div className="flex items-center justify-between">
+        <section className="mt-20 border-t border-[#E3E3E3] pt-12">
+          <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#9B6D16]">
-                More From KantoVault NZ
-              </span>
-              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#111318]">
+              <span className="kv-label text-[12px] text-[#9B6D16]">More From KantoVault NZ</span>
+              <h2 className="mt-2 text-[24px] uppercase tracking-[0.06em] text-[#0B0B0C] sm:text-[28px]">
                 You May Also Like
               </h2>
             </div>
@@ -617,14 +604,14 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   onNavigate('/');
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
+              className="kv-label inline-flex items-center gap-1.5 border-b border-[#0B0B0C] pb-1 text-[11px] text-[#0B0B0C] hover:text-[#9B6D16]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
               {heatPump ? 'Back to All Heat Pumps' : 'Back to All Products'}
             </a>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
             {relatedProducts.map((rel) => (
               <a
                 key={rel.id}
@@ -635,36 +622,36 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     onNavigate(`/product/${rel.id}`);
                   }
                 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#C9922B]/60 hover:shadow-md"
+                className="group flex flex-col bg-[#F2F2F2] text-center"
               >
-                <div className="aspect-square overflow-hidden rounded-xl border border-[#F3F1EC] bg-white p-3">
+                <div className="relative aspect-[4/5] overflow-hidden px-6 pb-3 pt-10">
+                  <span className="kv-label absolute left-1/2 top-0 -translate-x-1/2 bg-[#0B0B0C] px-3 py-1.5 text-[10px] text-[#E5B85B]">
+                    {DISCOUNT_PERCENT}% Off
+                  </span>
                   <img
                     src={rel.imageUrl}
                     alt={rel.name}
                     width={400}
-                    height={400}
+                    height={500}
                     loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="kv-media h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
-                  {rel.specPill} • {rel.category}
-                </div>
-                <div className="mt-1 line-clamp-2 text-sm font-semibold text-[#111318] group-hover:text-[#8F6311]">
-                  {rel.name}
-                </div>
-                <div className="mt-auto flex flex-wrap items-baseline gap-1.5 pt-2">
-                  <span className="font-mono text-base font-bold text-[#111318]">
-                    {formatNzd(rel.priceNzd)}
-                  </span>
-                  {rel.compareAtNzd > rel.priceNzd && (
-                    <span className="font-mono text-xs text-[#9CA3AF] line-through">
-                      {formatNzd(rel.compareAtNzd)}
-                    </span>
-                  )}
-                  <span className="rounded bg-[#DC2626] px-1.5 py-0.5 text-[9px] font-bold text-white">
-                    {DISCOUNT_PERCENT}% OFF
-                  </span>
+                <div className="flex flex-1 flex-col px-4 pb-5">
+                  <div className="kv-label truncate text-[11px] text-[#6B6B6B]">
+                    {rel.brand} · {rel.category}
+                  </div>
+                  <div className="mt-2 line-clamp-2 text-[14px] uppercase leading-5 tracking-[0.04em] text-[#0B0B0C] group-hover:underline group-hover:underline-offset-4">
+                    {rel.name}
+                  </div>
+                  <div className="mt-auto flex items-baseline justify-center gap-2 pt-3">
+                    <span className="kv-price text-[20px] text-[#0B0B0C]">{formatNzd(rel.priceNzd)}</span>
+                    {rel.compareAtNzd > rel.priceNzd && (
+                      <span className="kv-price text-[14px] text-[#999999] line-through">
+                        {formatNzd(rel.compareAtNzd)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </a>
             ))}

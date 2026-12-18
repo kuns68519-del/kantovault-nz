@@ -109,11 +109,11 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="rounded-3xl border border-[#ECEAE4] bg-white p-6 text-center shadow-xs sm:p-10">
+      <div className="rounded-3xl border border-[#E3E3E3] bg-white p-6 text-center shadow-xs sm:p-10">
         {state.status === 'loading' && (
           <div className="flex flex-col items-center py-8">
             <Loader2 className="h-10 w-10 animate-spin text-[#C9922B]" />
-            <h1 className="mt-4 font-serif text-2xl font-semibold text-[#111318]">Confirming your payment…</h1>
+            <h1 className="mt-4 uppercase tracking-[0.05em] text-2xl font-medium text-[#111318]">Confirming your payment…</h1>
             <p className="mt-2 text-sm text-[#6B7280]">This only takes a moment. Please don&apos;t close this page.</p>
           </div>
         )}
@@ -123,10 +123,10 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <p className="mt-4 font-mono text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+            <p className="mt-4 font-mono text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
               Payment received
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-[#111318]">
+            <h1 className="mt-1 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
               Thank you!{state.orderNumber ? ` Order #${state.orderNumber} confirmed` : ' Your order is confirmed'}
             </h1>
             <p className="mx-auto mt-2 max-w-lg text-sm text-[#4B5563]">
@@ -144,8 +144,8 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
               </p>
             )}
 
-            <div className="mx-auto mt-6 max-w-lg space-y-3 rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-5 text-left text-xs text-[#374151]">
-              <div className="font-semibold uppercase tracking-wider text-[#111318]">What happens next</div>
+            <div className="mx-auto mt-6 max-w-lg space-y-3 rounded-2xl border border-[#E3E3E3] bg-white p-5 text-left text-xs text-[#374151]">
+              <div className="font-medium uppercase tracking-wider text-[#111318]">What happens next</div>
               <div className="flex items-start gap-2.5">
                 <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#C9922B]" />
                 <span>
@@ -157,7 +157,7 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C9922B]" />
                 <span>
                   Questions about your order? Email{' '}
-                  <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-semibold text-[#9B6D16] underline">
+                  <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-medium text-[#9B6D16] underline">
                     {STORE_CONFIG.supportEmail}
                   </a>
                   {state.orderNumber ? ` with order #${state.orderNumber}` : ''}.
@@ -181,11 +181,11 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F59E0B]/15 text-[#D97706]">
               <Clock className="h-8 w-8" />
             </div>
-            <h1 className="mt-4 font-serif text-2xl font-semibold text-[#111318]">Payment not completed</h1>
+            <h1 className="mt-4 uppercase tracking-[0.05em] text-2xl font-medium text-[#111318]">Payment not completed</h1>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#4B5563]">
               We haven&apos;t received a completed payment for this checkout. Your bag is still saved — you can
               return to the store and try again. If you believe you were charged, email{' '}
-              <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-semibold text-[#9B6D16] underline">
+              <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-medium text-[#9B6D16] underline">
                 {STORE_CONFIG.supportEmail}
               </a>
               .
@@ -198,12 +198,12 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DC2626]/10 text-[#DC2626]">
               <AlertCircle className="h-8 w-8" />
             </div>
-            <h1 className="mt-4 font-serif text-2xl font-semibold text-[#111318]">
+            <h1 className="mt-4 uppercase tracking-[0.05em] text-2xl font-medium text-[#111318]">
               We couldn&apos;t confirm your order
             </h1>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#4B5563]">
               {state.message} If your card was charged, your order is safe — please email{' '}
-              <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-semibold text-[#9B6D16] underline">
+              <a href={`mailto:${STORE_CONFIG.supportEmail}`} className="font-medium text-[#9B6D16] underline">
                 {STORE_CONFIG.supportEmail}
               </a>{' '}
               and we&apos;ll confirm it for you.
@@ -216,7 +216,7 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
             <a
               href="/"
               onClick={goHome}
-              className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
+              className="kv-btn-solid"
             >
               {state.status === 'paid' ? 'Continue Browsing' : 'Return to Store'}
             </a>
@@ -228,7 +228,7 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
                   onNavigate('/contact');
                 }
               }}
-              className="rounded-full border border-[#D8D3C8] bg-white px-6 py-3 text-xs font-semibold text-[#111318] transition-colors hover:border-[#C9922B]"
+              className="rounded-none border border-[#E3E3E3] bg-white px-6 py-3 text-xs font-medium text-[#111318] transition-colors hover:border-[#C9922B]"
             >
               Contact Support
             </a>

@@ -47,46 +47,46 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="animate-slide-in-right flex h-full w-full max-w-md flex-col bg-[#FAFAF8] shadow-2xl"
+        className="animate-slide-in-right flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#ECEAE4] bg-white px-5 py-4">
+        <div className="flex h-16 items-center justify-between border-b border-[#E3E3E3] bg-white px-6">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 text-[#C9922B]" />
-            <h2 className="font-serif text-lg font-semibold text-[#111318]">
-              Your Vault Bag ({items.reduce((s, i) => s + i.quantity, 0)})
+            <ShoppingBag className="h-5 w-5 text-[#0B0B0C]" strokeWidth={1.5} />
+            <h2 className="kv-label text-[14px] text-[#0B0B0C]">
+              Your Bag ({items.reduce((s, i) => s + i.quantity, 0)})
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="rounded-full p-1.5 text-[#6B7280] hover:bg-[#F3F1EC] hover:text-[#111318]"
+            className="-mr-2 p-2 text-[#0B0B0C] hover:text-[#9B6D16]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Free Tracked NZ Shipping Progress Bar */}
-        <div className="border-b border-[#ECEAE4] bg-[#F6F3EB] px-5 py-3">
+        <div className="border-b border-[#E3E3E3] bg-[#F7F7F7] px-6 py-3.5">
           <div className="flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
             {subtotal === 0 ? (
               <span>Free tracked NZ shipping on orders NZ${FREE_SHIPPING_THRESHOLD}+</span>
             ) : remainingForFree === 0 ? (
-              <span className="font-semibold text-[#15803D]">
+              <span className="font-medium text-[#15803D]">
                 Unlocked: Free Tracked NZ Courier
               </span>
             ) : (
               <span>
-                Add <strong className="font-mono">{formatNzd(remainingForFree)}</strong> more for
+                Add <strong className="kv-price">{formatNzd(remainingForFree)}</strong> more for
                 free tracked NZ shipping
               </span>
             )}
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5DFD2]">
+          <div className="mt-2.5 h-0.5 w-full overflow-hidden bg-[#E3E3E3]">
             <div
-              className="h-full rounded-full bg-[#C9922B] transition-all duration-300"
+              className="h-full bg-[#C9922B] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -99,7 +99,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-xs">
                 <ShoppingBag className="h-6 w-6 text-[#9B6D16]" />
               </div>
-              <h3 className="mt-4 font-serif text-lg font-semibold text-[#111318]">
+              <h3 className="mt-4 uppercase tracking-[0.05em] text-lg font-medium text-[#111318]">
                 Your Vault Bag is empty
               </h3>
               <p className="mt-1 max-w-xs text-xs text-[#6B7280]">
@@ -109,7 +109,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-5 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1F242D]"
+                className="kv-btn-solid mt-6"
               >
                 Continue Shopping
               </button>
@@ -124,23 +124,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 return (
                   <li
                     key={key}
-                    className="flex gap-3.5 rounded-2xl border border-[#ECEAE4] bg-white p-3.5"
+                    className="flex gap-4 border-b border-[#E3E3E3] pb-4"
                   >
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#F3F1EC] bg-white p-1.5">
+                    <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden bg-[#F2F2F2] p-1.5">
                       <img
                         src={thumb}
                         alt={variantName ? `${product.name} — ${variantName}` : product.name}
-                        className="h-full w-full object-contain"
+                        className="kv-media h-full w-full object-contain"
                       />
                     </div>
 
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#9B6D16]">
-                            {product.setName} • {product.specPill}
+                          <div className="kv-label text-[10px] text-[#6B6B6B]">
+                            {product.brand} · {product.specPill}
                           </div>
-                          <h4 className="line-clamp-2 text-xs font-semibold text-[#111318]">
+                          <h4 className="mt-1 line-clamp-2 text-[13px] uppercase leading-snug tracking-[0.04em] text-[#0B0B0C]">
                             {product.name}
                           </h4>
                           {variantName && (
@@ -160,7 +160,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       </div>
 
                       <div className="mt-auto flex items-center justify-between pt-2.5">
-                        <div className="inline-flex items-center rounded-full border border-[#E5E0D5] bg-[#FAFAF8] px-1.5 py-0.5">
+                        <div className="inline-flex h-8 items-center border border-[#0B0B0C] bg-white px-1">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(product.id, -1, variantId)}
@@ -169,7 +169,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           >
                             <Minus className="h-3 w-3" />
                           </button>
-                          <span className="w-6 text-center font-mono text-xs font-semibold text-[#111318]">
+                          <span className="w-6 text-center font-mono text-xs font-medium text-[#111318]">
                             {quantity}
                           </span>
                           <button
@@ -183,7 +183,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           </button>
                         </div>
 
-                        <div className="font-mono text-sm font-bold text-[#111318]">
+                        <div className="kv-price text-[17px] font-medium text-[#111318]">
                           {formatNzd(product.priceNzd * quantity)}
                         </div>
                       </div>
@@ -197,18 +197,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Totals & Checkout */}
         {items.length > 0 && (
-          <div className="border-t border-[#ECEAE4] bg-white p-5">
+          <div className="border-t border-[#E3E3E3] bg-white p-5">
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-[#4B5563]">
                 <span>Subtotal (NZD)</span>
-                <span className="font-mono font-semibold text-[#111318]">
+                <span className="kv-price font-medium text-[#111318]">
                   {formatNzd(subtotal)}
                 </span>
               </div>
               <div className="flex justify-between text-[#4B5563]">
                 <span>Tracked NZ Courier</span>
                 <span
-                  className={`font-mono font-semibold ${
+                  className={`kv-price font-medium ${
                     shipping === 0 ? 'text-[#15803D]' : 'text-[#111318]'
                   }`}
                 >
@@ -220,24 +220,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span className="text-[#111318]">Secure card payment</span>
               </div>
               {savings > 0 && (
-                <div className="flex justify-between font-semibold text-[#B91C1C]">
+                <div className="flex justify-between font-medium text-[#B91C1C]">
                   <span>You save ({DISCOUNT_PERCENT}% off sale)</span>
-                  <span className="font-mono">{formatNzd(savings)}</span>
+                  <span className="kv-price">{formatNzd(savings)}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-[#F0EDE6] pt-2.5 text-sm font-bold text-[#111318]">
+              <div className="flex justify-between border-t border-[#E3E3E3] pt-2.5 text-sm font-medium text-[#111318]">
                 <span>Total (NZD)</span>
-                <span className="font-mono text-base">{formatNzd(total)}</span>
+                <span className="kv-price text-[20px]">{formatNzd(total)}</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={onProceedToCheckout}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#C9922B] hover:text-[#111318]"
+              className="kv-btn-solid mt-5 h-12 w-full"
             >
-              <span>Proceed to NZ Checkout</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Checkout</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-[#6B7280]">

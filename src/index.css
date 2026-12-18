@@ -2,16 +2,55 @@
 
 @theme {
   --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Jost", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Flat, editorial look: square corners everywhere (rounded-full stays for swatches/toggles). */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  /* No soft shadows on cards / buttons / header (overlays keep lg+). */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+
+  /* KantoVault palette */
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #111318;
+  --color-surface: #f2f2f2;
+  --color-surface-2: #f7f7f7;
+  --color-muted: #6b6b6b;
+  --color-strike: #999999;
+  --color-line: #e3e3e3;
+  --color-gold: #c9922b;
+  --color-gold-soft: #e5b85b;
+  --color-champagne: #efe3c8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAFAF8;
+    background-color: #ffffff;
     color: #111318;
+  }
+
+  body {
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  /* Accessible, on-brand focus ring */
+  :focus-visible {
+    outline: 2px solid #c9922b;
+    outline-offset: 2px;
   }
 
   ::-webkit-scrollbar {
@@ -20,17 +59,108 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #F3F1EB;
+    background: #f2f2f2;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D5CFC2;
-    border-radius: 9999px;
+    background: #cfcfcf;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #C9922B;
+    background: #c9922b;
   }
+}
+
+@layer components {
+  /* Uppercase tracked label used for nav, badges, buttons */
+  .kv-label {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kv-btn-solid,
+  .kv-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid #0b0b0c;
+    border-radius: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .kv-btn-solid {
+    background: #0b0b0c;
+    color: #ffffff;
+  }
+
+  .kv-btn-solid:hover {
+    background: #ffffff;
+    color: #0b0b0c;
+  }
+
+  .kv-btn-outline {
+    background: transparent;
+    color: #0b0b0c;
+  }
+
+  .kv-btn-outline:hover {
+    background: #0b0b0c;
+    color: #ffffff;
+  }
+
+  .kv-btn-solid:disabled,
+  .kv-btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Packshots on white blend into the grey product surface */
+  .kv-media {
+    mix-blend-mode: multiply;
+  }
+
+  .kv-price {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.38s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes tickerIn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.animate-ticker-in {
+  animation: tickerIn 0.18s ease-out both;
 }
 
 @keyframes fadeSlideUp {

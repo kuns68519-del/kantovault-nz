@@ -78,15 +78,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-in relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#E5E0D5] bg-[#FAFAF8] shadow-2xl"
+        className="animate-modal-in relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#E3E3E3] bg-white shadow-2xl"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product modal"
-          className="absolute right-4 top-4 z-10 rounded-full border border-[#E5E0D5] bg-white p-2 text-[#4B5563] transition-colors hover:text-[#111318]"
+          className="absolute right-3 top-3 z-10 p-2 text-[#0B0B0C] transition-colors hover:text-[#9B6D16]"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" strokeWidth={1.5} />
         </button>
 
         <div className="grid gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
@@ -95,40 +95,41 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div
               key={`${product.id}-${activeImage}`}
               ref={imgWrapRef}
-              className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white p-4"
+              className="flex aspect-square items-center justify-center overflow-hidden bg-[#F2F2F2] p-6"
             >
               <img
                 src={activeImage}
                 alt={selectedVariant ? `${product.name} — ${selectedVariant.name}` : product.name}
                 width={600}
                 height={600}
-                className="h-full w-full object-contain"
+                className="kv-media h-full w-full object-contain"
               />
             </div>
 
             {/* Thumbnails */}
             {activeGallery.length > 1 && (
-              <div className="mt-2.5 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-wrap gap-2">
                 {activeGallery.map((img, i) => (
                   <button
                     key={img}
                     type="button"
                     onClick={() => setActiveImgIdx(i)}
-                    className={`h-14 w-14 overflow-hidden rounded-lg border-2 bg-white p-1 transition-all ${
+                    aria-label={`View photo ${i + 1}`}
+                    className={`h-14 w-14 overflow-hidden border bg-[#F2F2F2] p-1 transition-colors ${
                       i === activeImgIdx
-                        ? 'border-[#111318] ring-1 ring-[#C9922B]'
-                        : 'border-[#ECEAE4] hover:border-[#C9922B]'
+                        ? 'border-[#0B0B0C]'
+                        : 'border-transparent hover:border-[#9A9A9A]'
                     }`}
                   >
-                    <img src={img} alt="" className="h-full w-full object-contain" />
+                    <img src={img} alt="" className="kv-media h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
             )}
 
             {/* Condition Ribbon */}
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-[#E5DEC9] bg-[#F7F3E7] px-3.5 py-2.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#7A5410]">
+            <div className="mt-3 flex items-center justify-between rounded-xl border border-[#E3E3E3] bg-[#F7F7F7] px-3.5 py-2.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#7A5410]">
                 <ShieldCheck className="h-4 w-4 text-[#C9922B]" />
                 {product.condition}
               </span>
@@ -141,7 +142,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     onNavigate(productUrl);
                   }
                 }}
-                className="font-mono text-[11px] font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                className="font-mono text-[11px] font-medium text-[#9B6D16] underline hover:text-[#111318]"
               >
                 {activeSku} • Full Page
               </a>
@@ -151,35 +152,36 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           {/* Right Inspection Details */}
           <div className="flex flex-col lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2 pr-8">
-              <span className="rounded-full bg-[#111318] px-3 py-1 text-[11px] font-semibold text-[#E5B85B]">
+              <span className="rounded-none bg-[#111318] px-3 py-1 text-[11px] font-medium text-[#E5B85B]">
                 {product.era}
               </span>
-              <span className="rounded-full bg-[#C9922B]/15 px-3 py-1 text-[11px] font-bold text-[#8F6311]">
+              <span className="rounded-none bg-[#C9922B]/15 px-3 py-1 text-[11px] font-medium text-[#8F6311]">
                 {product.badge}
               </span>
-              <span className="rounded-full border border-[#16A34A]/30 bg-[#16A34A]/10 px-3 py-1 text-[11px] font-semibold text-[#15803D]">
+              <span className="rounded-none border border-[#16A34A]/30 bg-[#16A34A]/10 px-3 py-1 text-[11px] font-medium text-[#15803D]">
                 In Stock in Auckland ({product.stock} available)
               </span>
             </div>
 
-            <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#111318] sm:text-3xl">
+            <p className="kv-label mt-4 text-[11px] text-[#6B6B6B]">{product.brand}</p>
+            <h2 className="mt-1.5 text-[22px] uppercase leading-snug tracking-[0.05em] text-[#0B0B0C] sm:text-[26px]">
               {product.name}
             </h2>
 
             <div className="mt-3 flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-3xl font-bold text-[#111318]">
+              <span className="kv-price text-[28px] text-[#0B0B0C]">
                 {formatNzd(product.priceNzd)}
               </span>
               {product.compareAtNzd > product.priceNzd && (
-                <span className="font-mono text-base text-[#9CA3AF] line-through">
+                <span className="kv-price text-[17px] text-[#999999] line-through">
                   {formatNzd(product.compareAtNzd)}
                 </span>
               )}
-              <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-[11px] font-bold text-white">
-                {DISCOUNT_PERCENT}% OFF
+              <span className="kv-label bg-[#0B0B0C] px-2.5 py-1 text-[11px] text-[#E5B85B]">
+                {DISCOUNT_PERCENT}% Off
               </span>
-              <span className="text-xs font-medium text-[#6B7280]">
-                NZD • Sale price • No Hidden Fees
+              <span className="text-[12px] text-[#6B6B6B]">
+                NZD · Sale price · No Hidden Fees
               </span>
             </div>
             <p className="mt-1.5 text-xs text-[#4B5563]">
@@ -189,7 +191,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Colour Swatches */}
             {product.variants && product.variants.length > 0 && selectedVariant && (
               <div className="mt-4">
-                <div className="text-xs font-semibold text-[#4B5563]">
+                <div className="text-xs font-medium text-[#4B5563]">
                   Colour: <strong className="text-[#111318]">{selectedVariant.name}</strong>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -203,10 +205,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                           setSelectedVariant(variant);
                           setActiveImgIdx(0);
                         }}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                        className={`inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5 text-xs font-medium transition-all ${
                           isActive
                             ? 'border-[#111318] bg-[#111318] text-white'
-                            : 'border-[#E5E0D5] bg-white text-[#374151] hover:border-[#C9922B]'
+                            : 'border-[#E3E3E3] bg-white text-[#374151] hover:border-[#C9922B]'
                         }`}
                       >
                         <span
@@ -225,7 +227,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             {/* What's Included */}
             <div className="mt-5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111318]">
+              <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[#111318]">
                 <PackageCheck className="h-4 w-4 text-[#C9922B]" />
                 What&apos;s in the Box
               </div>
@@ -269,7 +271,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             )}
 
             {/* NZ Dispatch Notice */}
-            <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
+            <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#E3E3E3] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
               <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
               <span>
                 Ships from <strong>Auckland</strong> via tracked NZ courier
@@ -278,26 +280,26 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
 
             {/* Quantity + Actions */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center rounded-full border border-[#DCD7CB] bg-white px-2 py-1">
+            <div className="mt-6 flex flex-wrap items-stretch gap-2">
+              <div className="inline-flex h-11 items-center border border-[#0B0B0C] bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="rounded-full p-1.5 text-[#4B5563] hover:bg-[#F3F1EC] hover:text-[#111318]"
+                  className="flex h-full w-10 items-center justify-center text-[#0B0B0C] hover:bg-[#F2F2F2]"
                   aria-label="Decrease quantity"
                 >
-                  <Minus className="h-3.5 w-3.5" />
+                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
-                <span className="w-8 text-center font-mono text-sm font-semibold text-[#111318]">
+                <span className="w-8 text-center text-[15px] text-[#0B0B0C]">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
-                  className="rounded-full p-1.5 text-[#4B5563] hover:bg-[#F3F1EC] hover:text-[#111318]"
+                  className="flex h-full w-10 items-center justify-center text-[#0B0B0C] hover:bg-[#F2F2F2]"
                   aria-label="Increase quantity"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
               </div>
 
@@ -307,21 +309,22 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   onAddToCart(product, quantity, imgWrapRef.current, selectedVariant);
                   onClose();
                 }}
-                className="flex-1 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#C9922B] hover:text-[#111318]"
+                className="kv-btn-solid h-11 flex-1"
               >
-                Add to Vault Bag • {formatNzd(product.priceNzd * quantity)}
+                Add to Bag · {formatNzd(product.priceNzd * quantity)}
               </button>
 
               <button
                 type="button"
                 onClick={() => onToggleWatchlist(product.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-3 text-xs font-semibold transition-all ${
+                aria-pressed={isWatched}
+                className={`kv-label inline-flex h-11 items-center gap-1.5 border px-4 text-[12px] transition-colors ${
                   isWatched
-                    ? 'border-[#DC2626] bg-[#DC2626]/10 text-[#B91C1C]'
-                    : 'border-[#DCD7CB] bg-white text-[#374151] hover:border-[#C9922B]'
+                    ? 'border-[#DC2626] text-[#B91C1C]'
+                    : 'border-[#0B0B0C] bg-white text-[#0B0B0C] hover:bg-[#F2F2F2]'
                 }`}
               >
-                <Heart className={`h-4 w-4 ${isWatched ? 'fill-[#DC2626] text-[#DC2626]' : ''}`} />
+                <Heart className={`h-4 w-4 ${isWatched ? 'fill-[#DC2626] text-[#DC2626]' : ''}`} strokeWidth={1.5} />
                 <span>{isWatched ? 'Saved' : 'Watchlist'}</span>
               </button>
             </div>

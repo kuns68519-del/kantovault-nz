@@ -65,7 +65,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             onNavigate('/');
           }
         }}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B6D16] hover:text-[#111318]"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9B6D16] hover:text-[#111318]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to the Store
@@ -85,10 +85,10 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   onNavigate(tab.path);
                 }
               }}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+              className={`rounded-none border px-4 py-2 text-xs font-medium transition-all ${
                 active
                   ? 'border-[#111318] bg-[#111318] text-white'
-                  : 'border-[#E5E0D5] bg-white text-[#4B5563] hover:border-[#C9922B]'
+                  : 'border-[#E3E3E3] bg-white text-[#4B5563] hover:border-[#C9922B]'
               }`}
             >
               {tab.label}
@@ -98,15 +98,15 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
       </div>
 
       {/* Main Content Card */}
-      <div className="mt-6 rounded-3xl border border-[#ECEAE4] bg-white p-6 shadow-xs sm:p-10">
+      <div className="mt-6 rounded-3xl border border-[#E3E3E3] bg-white p-6 shadow-xs sm:p-10">
         {path === '/about' && (
           <article className="space-y-8 text-sm leading-relaxed text-[#4B5563]">
             <header>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
                 <Award className="h-4 w-4" />
                 Auckland, New Zealand
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+              <h1 className="mt-2 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
                 About {STORE_CONFIG.storeName}
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
@@ -143,26 +143,26 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
                 <PackageCheck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Genuine, Brand-New Stock</div>
+                <div className="mt-2 font-medium text-[#111318]">Genuine, Brand-New Stock</div>
                 <p className="mt-1 text-xs">
                   Every Daikin heat pump and beauty tech product is checked before dispatch and shipped in
                   its original manufacturer packaging.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
                 <Truck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Nationwide NZ Delivery</div>
+                <div className="mt-2 font-medium text-[#111318]">Nationwide NZ Delivery</div>
                 <p className="mt-1 text-xs">
                   Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via tracked
                   courier (freight for large heat pump units), free on orders NZ$
                   {STORE_CONFIG.shipping.freeThresholdNzd}+.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
                 <CreditCard className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-semibold text-[#111318]">Secure Card Payments</div>
+                <div className="mt-2 font-medium text-[#111318]">Secure Card Payments</div>
                 <p className="mt-1 text-xs">
                   Pay by Visa, Mastercard, American Express, Apple Pay or Google Pay through
                   Stripe&apos;s secure checkout.
@@ -171,7 +171,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 Our Standards &amp; Consumer Protection
               </h2>
               <p>
@@ -185,7 +185,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                       onNavigate('/shipping-returns');
                     }
                   }}
-                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                  className="font-medium text-[#9B6D16] underline hover:text-[#111318]"
                 >
                   30-day return policy
                 </a>{' '}
@@ -204,14 +204,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                       onNavigate('/contact');
                     }
                   }}
-                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                  className="font-medium text-[#9B6D16] underline hover:text-[#111318]"
                 >
                   Contact page
                 </a>{' '}
                 or email{' '}
                 <a
                   href={`mailto:${STORE_CONFIG.supportEmail}`}
-                  className="font-semibold text-[#9B6D16] underline hover:text-[#111318]"
+                  className="font-medium text-[#9B6D16] underline hover:text-[#111318]"
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>
@@ -224,11 +224,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         {path === '/shipping-returns' && (
           <article className="space-y-8 text-sm leading-relaxed text-[#4B5563]">
             <header>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
                 <Truck className="h-4 w-4" />
                 New Zealand Delivery &amp; Returns
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+              <h1 className="mt-2 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
                 Shipping &amp; Returns Policy
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
@@ -238,9 +238,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </header>
 
             <section className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
-                <div className="font-semibold text-[#111318]">Free NZ Shipping</div>
-                <div className="mt-1 font-mono text-lg font-bold text-[#15803D]">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                <div className="font-medium text-[#111318]">Free NZ Shipping</div>
+                <div className="mt-1 font-mono text-lg font-medium text-[#15803D]">
                   Orders NZ${STORE_CONFIG.shipping.freeThresholdNzd}+
                 </div>
                 <p className="mt-1 text-xs">
@@ -248,17 +248,17 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.shipping.flatRateNzd}.00 tracked rate.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
-                <div className="font-semibold text-[#111318]">Dispatch &amp; Transit</div>
-                <div className="mt-1 font-mono text-lg font-bold text-[#111318]">1–3 Days</div>
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                <div className="font-medium text-[#111318]">Dispatch &amp; Transit</div>
+                <div className="mt-1 font-mono text-lg font-medium text-[#111318]">1–3 Days</div>
                 <p className="mt-1 text-xs">
                   Orders before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day via{' '}
                   {STORE_CONFIG.shipping.carrier}.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4">
-                <div className="font-semibold text-[#111318]">Return Window</div>
-                <div className="mt-1 font-mono text-lg font-bold text-[#9B6D16]">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                <div className="font-medium text-[#111318]">Return Window</div>
+                <div className="mt-1 font-mono text-lg font-medium text-[#9B6D16]">
                   {STORE_CONFIG.returns.windowDays} Days
                 </div>
                 <p className="mt-1 text-xs">
@@ -269,7 +269,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 1. Order Handling &amp; New Zealand Shipping Rates
               </h2>
               <p>
@@ -305,7 +305,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 2. 30-Day Change-of-Mind Returns — Heat Pumps &amp; Air Conditioning
               </h2>
               <p>
@@ -321,7 +321,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 3. 30-Day Change-of-Mind Returns — Beauty Tech &amp; Skincare
               </h2>
               <p>
@@ -342,21 +342,21 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 How to Return an Item
               </h2>
               <p>
                 To initiate a return, email{' '}
                 <a
                   href={`mailto:${STORE_CONFIG.supportEmail}`}
-                  className="font-semibold text-[#9B6D16] underline"
+                  className="font-medium text-[#9B6D16] underline"
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>{' '}
                 with your order number (shown on your order confirmation and email). Returns
                 should be sent via tracked courier or freight to:
               </p>
-              <div className="rounded-xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 font-mono text-xs text-[#111318]">
+              <div className="rounded-xl border border-[#E3E3E3] bg-white p-4 font-mono text-xs text-[#111318]">
                 {STORE_CONFIG.legalName} — Returns
                 <br />
                 {STORE_CONFIG.address.street}
@@ -367,7 +367,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 4. Damaged or Faulty Items, Refunds &amp; NZ Consumer Guarantees Act
               </h2>
               <p>
@@ -386,7 +386,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 5. Payment
               </h2>
               <p>
@@ -403,11 +403,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         {path === '/privacy' && (
           <article className="space-y-6 text-sm leading-relaxed text-[#4B5563]">
             <header>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
                 <ShieldCheck className="h-4 w-4" />
                 New Zealand Privacy Act 2020
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+              <h1 className="mt-2 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
                 Privacy Policy
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
@@ -416,7 +416,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </header>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 1. Information We Collect
               </h2>
               <p>
@@ -427,7 +427,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 2. How We Use &amp; Share Your Data
               </h2>
               <p>
@@ -441,7 +441,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 3. Browser Storage &amp; Preferences
               </h2>
               <p>
@@ -458,7 +458,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 4. Access &amp; Correction Rights
               </h2>
               <p>
@@ -467,7 +467,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Email{' '}
                 <a
                   href={`mailto:${STORE_CONFIG.supportEmail}`}
-                  className="font-semibold text-[#9B6D16] underline"
+                  className="font-medium text-[#9B6D16] underline"
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>{' '}
@@ -481,11 +481,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
         {path === '/terms' && (
           <article className="space-y-6 text-sm leading-relaxed text-[#4B5563]">
             <header>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
                 <FileText className="h-4 w-4" />
                 Store Terms &amp; Conditions
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+              <h1 className="mt-2 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
                 Terms of Service
               </h1>
               <p className="mt-2 text-xs text-[#6B7280]">
@@ -494,7 +494,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </header>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 1. Pricing &amp; Currency
               </h2>
               <p>
@@ -515,7 +515,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 2. Orders &amp; Card Payments
               </h2>
               <p>
@@ -529,7 +529,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 3. Heat Pumps: Supply Only &amp; Licensed Installation
               </h2>
               <p>
@@ -545,7 +545,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 4. Beauty Tech &amp; Skincare
               </h2>
               <p>
@@ -568,7 +568,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-serif text-xl font-semibold text-[#111318]">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                 5. Consumer Guarantees &amp; Governing Law
               </h2>
               <p>
@@ -585,11 +585,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#9B6D16]">
+                <div className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#9B6D16]">
                   <MapPin className="h-4 w-4" />
                   Auckland, New Zealand
                 </div>
-                <h1 className="mt-2 font-serif text-3xl font-semibold text-[#111318]">
+                <h1 className="mt-2 uppercase tracking-[0.05em] text-3xl font-medium text-[#111318]">
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
@@ -598,11 +598,11 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 </p>
               </div>
 
-              <div className="space-y-4 rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-5 text-xs">
+              <div className="space-y-4 rounded-2xl border border-[#E3E3E3] bg-white p-5 text-xs">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9922B]" />
                   <div>
-                    <div className="font-semibold text-[#111318]">{STORE_CONFIG.legalName}</div>
+                    <div className="font-medium text-[#111318]">{STORE_CONFIG.legalName}</div>
                     <div className="text-[#4B5563]">
                       {STORE_CONFIG.address.street}
                       <br />
@@ -616,7 +616,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   <Mail className="h-4 w-4 shrink-0 text-[#C9922B]" />
                   <a
                     href={`mailto:${STORE_CONFIG.supportEmail}`}
-                    className="font-semibold text-[#111318] hover:text-[#9B6D16]"
+                    className="font-medium text-[#111318] hover:text-[#9B6D16]"
                   >
                     {STORE_CONFIG.supportEmail}
                   </a>
@@ -628,8 +628,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-4 text-xs text-[#4B5563]">
-                <div className="flex items-center gap-1.5 font-semibold text-[#111318]">
+              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4 text-xs text-[#4B5563]">
+                <div className="flex items-center gap-1.5 font-medium text-[#111318]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#C9922B]" />
                   Customer Support
                 </div>
@@ -645,7 +645,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               {submittedRef ? (
                 <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-[#16A34A]/30 bg-[#16A34A]/8 p-8 text-center">
                   <CheckCircle2 className="h-10 w-10 text-[#16A34A]" />
-                  <h2 className="mt-3 font-serif text-2xl font-semibold text-[#111318]">
+                  <h2 className="mt-3 uppercase tracking-[0.05em] text-2xl font-medium text-[#111318]">
                     Inquiry Received
                   </h2>
                   <p className="mt-2 max-w-md text-sm text-[#4B5563]">
@@ -653,7 +653,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                     immediate email delivery to our Auckland team, click below or email{' '}
                     <a
                       href={`mailto:${STORE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${subject} (${submittedRef})`)}`}
-                      className="font-semibold text-[#9B6D16] underline"
+                      className="font-medium text-[#9B6D16] underline"
                     >
                       {STORE_CONFIG.supportEmail}
                     </a>{' '}
@@ -662,14 +662,14 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                     <a
                       href={`mailto:${STORE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${subject} (${submittedRef})`)}`}
-                      className="rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#C9922B] hover:text-[#111318]"
+                      className="rounded-none bg-[#111318] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#C9922B] hover:text-[#111318]"
                     >
                       Email Support Directly
                     </a>
                     <button
                       type="button"
                       onClick={() => setSubmittedRef(null)}
-                      className="rounded-full border border-[#D8D3C8] bg-white px-5 py-2.5 text-xs font-semibold text-[#111318] hover:border-[#C9922B]"
+                      className="rounded-none border border-[#E3E3E3] bg-white px-5 py-2.5 text-xs font-medium text-[#111318] hover:border-[#C9922B]"
                     >
                       Send Another Message
                     </button>
@@ -678,9 +678,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               ) : (
                 <form
                   onSubmit={handleInquiry}
-                  className="space-y-4 rounded-2xl border border-[#ECEAE4] bg-[#FAFAF8] p-6"
+                  className="space-y-4 rounded-2xl border border-[#E3E3E3] bg-white p-6"
                 >
-                  <h2 className="font-serif text-xl font-semibold text-[#111318]">
+                  <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
                     Send a Message
                   </h2>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -694,7 +694,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Aroha Wilson"
-                        className="mt-1 w-full rounded-xl border border-[#E2DDD2] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#E3E3E3] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -707,7 +707,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aroha@example.co.nz"
-                        className="mt-1 w-full rounded-xl border border-[#E2DDD2] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#E3E3E3] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -716,7 +716,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                     <select
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E2DDD2] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#E3E3E3] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
                     >
                       <option>Product &amp; Stock Inquiry</option>
                       <option>Order Status / Courier Tracking</option>
@@ -732,12 +732,12 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can our Auckland team help?"
-                      className="mt-1 w-full rounded-xl border border-[#E2DDD2] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#E3E3E3] bg-white px-3 py-2 text-sm focus:border-[#C9922B] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
+                    className="rounded-none bg-[#111318] px-6 py-3 text-xs font-medium text-white transition-colors hover:bg-[#C9922B] hover:text-[#111318]"
                   >
                     Submit Inquiry
                   </button>
