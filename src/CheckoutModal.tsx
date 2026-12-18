@@ -1,10 +1,42 @@
-import React, { useEffect, useState } from 'react';
-import { AlertCircle, BadgeCheck, CreditCard, Loader2, Lock, ShieldCheck, Truck, Wrench, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, ArrowLeft, BadgeCheck, CreditCard, Loader2, Lock, ShieldCheck, Truck, Wrench, X } from 'lucide-react';
 import { CartItem } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { sendEvent } from './tracker';
 import { isHeatPump } from './productUtils';
+
+// --- Minimal Stripe.js (v3) loader for Embedded Checkout (no npm dependency) ---
+interface EmbeddedCheckoutInstance {
+  mount: (el: HTMLElement | string) => void;
+  destroy: () => void;
+}
+interface StripeInstance {
+  initEmbeddedCheckout: (opts: { fetchClientSecret: () => Promise<string> }) => Promise<EmbeddedCheckoutInstance>;
+}
+type StripeCtor = (publishableKey: string) => StripeInstance;
+declare global {
+  interface Window {
+    Stripe?: StripeCtor;
+  }
+}
+let stripeJsPromise: Promise<StripeCtor> | null = null;
+function loadStripeJs(): Promise<StripeCtor> {
+  if (window.Stripe) return Promise.resolve(window.Stripe);
+  if (stripeJsPromise) return stripeJsPromise;
+  stripeJsPromise = new Promise<StripeCtor>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://js.stripe.com/v3/';
+    script.async = true;
+    script.onload = () => (window.Stripe ? resolve(window.Stripe) : reject(new Error('Stripe.js unavailable')));
+    script.onerror = () => {
+      stripeJsPromise = null;
+      reject(new Error('Stripe.js failed to load'));
+    };
+    document.head.appendChild(script);
+  });
+  return stripeJsPromise;
+}
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -17,12 +49,60 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [step, setStep] = useState<'review' | 'payment'>('review');
+  const [embedded, setEmbedded] = useState<{ clientSecret: string; publishableKey: string } | null>(null);
+  const [embedLoading, setEmbedLoading] = useState(false);
+  const [embedError, setEmbedError] = useState<string | null>(null);
+  const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
     setErrorMessage(null);
     setIsSubmitting(false);
+    setStep('review');
+    setEmbedded(null);
   }, [isOpen]);
+
+  // Mount Stripe Embedded Checkout inside the modal
+  useEffect(() => {
+    if (!isOpen || step !== 'payment' || !embedded || !mountRef.current) return;
+    let cancelled = false;
+    let instance: EmbeddedCheckoutInstance | null = null;
+    setEmbedLoading(true);
+    setEmbedError(null);
+    loadStripeJs()
+      .then(async (StripeCtor) => {
+        if (cancelled) return;
+        const stripe = StripeCtor(embedded.publishableKey);
+        instance = await stripe.initEmbeddedCheckout({ fetchClientSecret: async () => embedded.clientSecret });
+        if (cancelled) {
+          instance.destroy();
+          return;
+        }
+        if (mountRef.current) instance.mount(mountRef.current);
+        setEmbedLoading(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setEmbedLoading(false);
+        setEmbedError(
+          `The secure payment form couldn't load. Please check your connection and try again, or email ${STORE_CONFIG.supportEmail}.`
+        );
+      });
+    return () => {
+      cancelled = true;
+      try {
+        instance?.destroy();
+      } catch {
+        // ignore
+      }
+    };
+  }, [isOpen, step, embedded]);
+
+  const backToReview = () => {
+    setStep('review');
+    setEmbedded(null);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -81,19 +161,29 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          mode: 'embedded',
           items: items.map((i) => ({ id: i.product.id, variantId: i.variantId, qty: i.quantity })),
           email: email.trim() || undefined,
         }),
       });
 
-      let data: { url?: string; error?: string } = {};
+      let data: { url?: string; clientSecret?: string; publishableKey?: string; error?: string } = {};
       try {
         data = await res.json();
       } catch {
         data = {};
       }
 
+      if (data.clientSecret && data.publishableKey) {
+        // Show Stripe's payment form embedded inside this page
+        setEmbedded({ clientSecret: data.clientSecret, publishableKey: data.publishableKey });
+        setStep('payment');
+        setIsSubmitting(false);
+        return;
+      }
+
       if (data.url) {
+        // Fallback: Stripe-hosted checkout page
         window.location.href = data.url;
         return;
       }
@@ -110,6 +200,61 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
       setIsSubmitting(false);
     }
   };
+
+  if (step === 'payment' && embedded) {
+    return (
+      <div
+        className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-[#111318]/70 p-0 backdrop-blur-xs sm:p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Secure Payment"
+      >
+        <div className="animate-modal-in relative flex h-full max-h-none w-full max-w-5xl flex-col bg-white shadow-2xl sm:h-auto sm:max-h-[94vh]">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E3E3E3] px-4 py-3 sm:px-6">
+            <button
+              type="button"
+              onClick={backToReview}
+              className="kv-label inline-flex items-center gap-1.5 text-[12px] text-[#0B0B0C] hover:text-[#9B6D16]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to bag review
+            </button>
+            <div className="kv-label hidden items-center gap-1.5 text-[11px] text-[#9B6D16] sm:inline-flex">
+              <Lock className="h-3.5 w-3.5" />
+              Secure payment by Stripe
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close checkout"
+              className="p-1.5 text-[#4B5563] transition-colors hover:text-[#111318]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div className="relative min-h-[420px] flex-1 overflow-y-auto px-2 py-4 sm:px-6 sm:py-6">
+            {embedLoading && (
+              <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-[#6B7280]">
+                <Loader2 className="h-5 w-5 animate-spin text-[#C9922B]" />
+                Loading secure payment form…
+              </div>
+            )}
+            {embedError && (
+              <div
+                role="alert"
+                className="mx-auto mt-6 flex max-w-lg items-start gap-2 border border-[#DC2626]/30 bg-[#FEF2F2] px-3 py-2.5 text-[12px] text-[#991B1B]"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{embedError}</span>
+              </div>
+            )}
+            <div ref={mountRef} id="stripe-embedded-checkout" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -139,8 +284,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
           </div>
           <h2 className="mt-1 uppercase tracking-[0.05em] text-2xl font-medium text-[#111318]">Review Your Order</h2>
           <p className="mt-1 text-xs text-[#6B7280]">
-            You&apos;ll enter your delivery address and card details on Stripe&apos;s secure checkout
-            page.
+            You&apos;ll enter your delivery address and card details in the secure Stripe payment form
+            on the next step — without leaving this site.
           </p>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
@@ -201,7 +346,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                   className="mt-2 w-full border border-[#0B0B0C] bg-white px-3 py-2.5 text-[15px] focus:border-[#C9922B] focus:outline-none"
                 />
                 <p className="mt-1.5 text-[11px] text-[#6B7280]">
-                  You can also enter or change this on the Stripe checkout page.
+                  You can also enter or change this in the payment form.
                 </p>
               </div>
 
@@ -277,12 +422,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Redirecting to secure checkout…</span>
+                      <span>Opening secure payment…</span>
                     </>
                   ) : (
                     <>
                       <CreditCard className="h-4 w-4" />
-                      <span>Pay securely with card • {formatNzd(total)}</span>
+                      <span>Continue to secure payment • {formatNzd(total)}</span>
                     </>
                   )}
                 </button>
