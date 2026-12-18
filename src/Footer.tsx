@@ -5,6 +5,7 @@ import { Era } from './types';
 import { DISCOUNT_PERCENT, ERAS } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { ERA_NAV_LABELS } from './productUtils';
+import { openCookieSettings } from './CookieBanner';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -188,6 +189,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
                 {label}
               </a>
             ))}
+            <button type="button" onClick={openCookieSettings} className="kv-label text-[11px] hover:text-white">
+              Cookie settings
+            </button>
           </div>
           <p>
             © {new Date().getFullYear()} {STORE_CONFIG.storeName}. Independent New Zealand retailer of heat pumps,

@@ -13,6 +13,7 @@ import { CheckoutModal } from './CheckoutModal';
 import { CheckoutSuccess } from './CheckoutSuccess';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
+import { CookieBanner } from './CookieBanner';
 import { FilterDrawer, PRICE_TIER_OPTIONS, eraFilterLabel } from './FilterDrawer';
 import { sendEvent, startHeartbeat, trackPageView } from './tracker';
 import { ERA_NAV_LABELS, EraFilter, isHeatPump, matchesEraFilter } from './productUtils';
@@ -716,6 +717,9 @@ export function App() {
         onClose={() => setIsCheckoutOpen(false)}
         onNavigate={navigate}
       />
+
+      {/* Cookie consent bar */}
+      <CookieBanner onNavigate={navigate} />
 
       {/* Toast Notification */}
       {toastMessage && (

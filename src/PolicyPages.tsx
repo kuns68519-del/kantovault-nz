@@ -522,7 +522,9 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 Google in a hashed (scrambled) form for enhanced conversion measurement. Google
                 processes this data under its own privacy policy (policies.google.com/privacy). You
                 can manage personalised advertising at adssettings.google.com or block cookies in your
-                browser settings.
+                browser settings. Google advertising cookies are only used if you click &ldquo;Accept
+                all&rdquo; in our cookie bar; choose &ldquo;Necessary only&rdquo; to decline. You can
+                change your choice at any time via &ldquo;Cookie settings&rdquo; in the footer.
               </p>
             </section>
 
