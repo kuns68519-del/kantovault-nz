@@ -3,9 +3,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/admin", "destination": "https://kantovault-admin.vercel.app/admin" },
+    { "source": "/admin/:path*", "destination": "https://kantovault-admin.vercel.app/admin/:path*" },
+    { "source": "/api/admin/:path*", "destination": "https://kantovault-admin.vercel.app/api/admin/:path*" },
+    { "source": "/_next/:path*", "destination": "https://kantovault-admin.vercel.app/_next/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }
