@@ -1379,12 +1379,12 @@ export const SKINCARE_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Genuine Dr. Dennis Gross Skincare",
-    "imageUrl": "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle.png",
+    "imageUrl": "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle-v2.jpg",
     "gallery": [
-      "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle.png"
+      "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle-v2.jpg"
     ],
     "feedGallery": [
-      "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle.png"
+      "/skincare/kv-sk-dr-dennis-gross-eye-care-bundle-v2.jpg"
     ]
   },
   {

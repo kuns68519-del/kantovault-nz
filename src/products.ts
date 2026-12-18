@@ -298,13 +298,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-5mxm100rvma-01.jpg",
+    "imageUrl": "/hp/kv-hp-5mxm100rvma-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-5mxm100rvma-01.jpg",
+      "/hp/kv-hp-5mxm100rvma-01-800.jpg",
       "/hp/kv-hp-5mxm100rvma-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-5mxm100rvma-01.jpg",
+      "/hp/kv-hp-5mxm100rvma-01-800.jpg",
       "/hp/kv-hp-5mxm100rvma-02.jpg"
     ]
   },
@@ -2102,14 +2102,14 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-dtxf71tvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-dtxf71tvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-dtxf71tvma-02.jpg",
+      "/hp/kv-hp-dtxf71tvma-02-800.jpg",
       "/hp/kv-hp-dtxf71tvma-04.jpg",
       "/hp/kv-hp-dtxf71tvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-dtxf71tvma-02.jpg",
+      "/hp/kv-hp-dtxf71tvma-02-800.jpg",
       "/hp/kv-hp-dtxf71tvma-04.jpg",
       "/hp/kv-hp-dtxf71tvma-03.jpg"
     ]
@@ -2196,14 +2196,14 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-dtxf50tvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-dtxf50tvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-dtxf50tvma-02.jpg",
+      "/hp/kv-hp-dtxf50tvma-02-800.jpg",
       "/hp/kv-hp-dtxf50tvma-04.jpg",
       "/hp/kv-hp-dtxf50tvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-dtxf50tvma-02.jpg",
+      "/hp/kv-hp-dtxf50tvma-02-800.jpg",
       "/hp/kv-hp-dtxf50tvma-04.jpg",
       "/hp/kv-hp-dtxf50tvma-03.jpg"
     ]
@@ -2290,14 +2290,14 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-dtxf25tvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-dtxf25tvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-dtxf25tvma-02.jpg",
+      "/hp/kv-hp-dtxf25tvma-02-800.jpg",
       "/hp/kv-hp-dtxf25tvma-04.jpg",
       "/hp/kv-hp-dtxf25tvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-dtxf25tvma-02.jpg",
+      "/hp/kv-hp-dtxf25tvma-02-800.jpg",
       "/hp/kv-hp-dtxf25tvma-04.jpg",
       "/hp/kv-hp-dtxf25tvma-03.jpg"
     ]
@@ -2384,14 +2384,14 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-dtxf35tvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-dtxf35tvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-dtxf35tvma-02.jpg",
+      "/hp/kv-hp-dtxf35tvma-02-800.jpg",
       "/hp/kv-hp-dtxf35tvma-04.jpg",
       "/hp/kv-hp-dtxf35tvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-dtxf35tvma-02.jpg",
+      "/hp/kv-hp-dtxf35tvma-02-800.jpg",
       "/hp/kv-hp-dtxf35tvma-04.jpg",
       "/hp/kv-hp-dtxf35tvma-03.jpg"
     ]
@@ -2478,14 +2478,14 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-dtxf60tvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-dtxf60tvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-dtxf60tvma-02.jpg",
+      "/hp/kv-hp-dtxf60tvma-02-800.jpg",
       "/hp/kv-hp-dtxf60tvma-04.jpg",
       "/hp/kv-hp-dtxf60tvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-dtxf60tvma-02.jpg",
+      "/hp/kv-hp-dtxf60tvma-02-800.jpg",
       "/hp/kv-hp-dtxf60tvma-04.jpg",
       "/hp/kv-hp-dtxf60tvma-03.jpg"
     ]
@@ -3791,13 +3791,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-ctxm25rvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-ctxm25rvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-ctxm25rvma-02.jpg",
+      "/hp/kv-hp-ctxm25rvma-02-800.jpg",
       "/hp/kv-hp-ctxm25rvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-ctxm25rvma-02.jpg",
+      "/hp/kv-hp-ctxm25rvma-02-800.jpg",
       "/hp/kv-hp-ctxm25rvma-03.jpg"
     ]
   },
@@ -3874,13 +3874,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-ctxm20rvma-02.jpg",
+    "imageUrl": "/hp/kv-hp-ctxm20rvma-02-800.jpg",
     "gallery": [
-      "/hp/kv-hp-ctxm20rvma-02.jpg",
+      "/hp/kv-hp-ctxm20rvma-02-800.jpg",
       "/hp/kv-hp-ctxm20rvma-03.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-ctxm20rvma-02.jpg",
+      "/hp/kv-hp-ctxm20rvma-02-800.jpg",
       "/hp/kv-hp-ctxm20rvma-03.jpg"
     ]
   },
@@ -4290,13 +4290,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-ctxm95rvma-01.jpg",
+    "imageUrl": "/hp/kv-hp-ctxm95rvma-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-ctxm95rvma-01.jpg",
+      "/hp/kv-hp-ctxm95rvma-01-800.jpg",
       "/hp/kv-hp-ctxm95rvma-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-ctxm95rvma-01.jpg",
+      "/hp/kv-hp-ctxm95rvma-01-800.jpg",
       "/hp/kv-hp-ctxm95rvma-02.jpg"
     ]
   },
@@ -4369,13 +4369,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq4av4a-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq4av4a-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq4av4a-01.jpg",
+      "/hp/kv-hp-rxymq4av4a-01-800.jpg",
       "/hp/kv-hp-rxymq4av4a-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq4av4a-01.jpg",
+      "/hp/kv-hp-rxymq4av4a-01-800.jpg",
       "/hp/kv-hp-rxymq4av4a-02.jpg"
     ]
   },
@@ -4448,13 +4448,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq3av4a-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq3av4a-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq3av4a-01.jpg",
+      "/hp/kv-hp-rxymq3av4a-01-800.jpg",
       "/hp/kv-hp-rxymq3av4a-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq3av4a-01.jpg",
+      "/hp/kv-hp-rxymq3av4a-01-800.jpg",
       "/hp/kv-hp-rxymq3av4a-02.jpg"
     ]
   },
@@ -4606,13 +4606,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq9ay1-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq9ay1-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq9ay1-01.jpg",
+      "/hp/kv-hp-rxymq9ay1-01-800.jpg",
       "/hp/kv-hp-rxymq9ay1-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq9ay1-01.jpg",
+      "/hp/kv-hp-rxymq9ay1-01-800.jpg",
       "/hp/kv-hp-rxymq9ay1-02.jpg"
     ]
   },
@@ -4776,13 +4776,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq6av4a-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq6av4a-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq6av4a-01.jpg",
+      "/hp/kv-hp-rxymq6av4a-01-800.jpg",
       "/hp/kv-hp-rxymq6av4a-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq6av4a-01.jpg",
+      "/hp/kv-hp-rxymq6av4a-01-800.jpg",
       "/hp/kv-hp-rxymq6av4a-02.jpg"
     ]
   },
@@ -4851,13 +4851,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq8ay1-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq8ay1-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq8ay1-01.jpg",
+      "/hp/kv-hp-rxymq8ay1-01-800.jpg",
       "/hp/kv-hp-rxymq8ay1-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq8ay1-01.jpg",
+      "/hp/kv-hp-rxymq8ay1-01-800.jpg",
       "/hp/kv-hp-rxymq8ay1-02.jpg"
     ]
   },
@@ -4926,13 +4926,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Supply Only",
-    "imageUrl": "/hp/kv-hp-rxymq5bvm-01.jpg",
+    "imageUrl": "/hp/kv-hp-rxymq5bvm-01-800.jpg",
     "gallery": [
-      "/hp/kv-hp-rxymq5bvm-01.jpg",
+      "/hp/kv-hp-rxymq5bvm-01-800.jpg",
       "/hp/kv-hp-rxymq5bvm-02.jpg"
     ],
     "feedGallery": [
-      "/hp/kv-hp-rxymq5bvm-01.jpg",
+      "/hp/kv-hp-rxymq5bvm-01-800.jpg",
       "/hp/kv-hp-rxymq5bvm-02.jpg"
     ]
   }
