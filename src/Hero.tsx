@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Product } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
-import { BEAUTY_ERA, EraFilter, getProductTypeLabel, isBeauty, isHeatPump } from './productUtils';
+import { APPLIANCE_ERA, BEAUTY_ERA, EraFilter, getProductTypeLabel, isAppliance, isBeauty, isHeatPump } from './productUtils';
 
 const splitPrices = PRODUCTS.filter((p) => p.era === 'Split System Heat Pumps').map((p) => p.priceNzd);
 const splitFromPrice = splitPrices.length > 0 ? Math.min(...splitPrices) : 0;
@@ -10,6 +10,10 @@ const beautyPrices = PRODUCTS.filter((p) => isBeauty(p)).map((p) => p.priceNzd);
 const beautyFromPrice = beautyPrices.length > 0 ? Math.min(...beautyPrices) : 0;
 const heatPumpCount = PRODUCTS.filter((p) => isHeatPump(p)).length;
 const beautyCount = PRODUCTS.filter((p) => isBeauty(p)).length;
+const applianceCount = PRODUCTS.filter((p) => isAppliance(p)).length;
+const applianceTileProduct =
+  PRODUCTS.find((p) => isAppliance(p) && p.category === 'Kitchen Machines' && /kitchenaid/i.test(p.brand)) ??
+  PRODUCTS.find((p) => isAppliance(p));
 
 const heatTileProduct =
   PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS.find((p) => isHeatPump(p));
@@ -68,9 +72,10 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
           </h1>
 
           <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-[#4B4B4B] sm:text-[17px]">
-            Two specialist ranges, one New Zealand store: brand-new Daikin heat pumps and air
-            conditioning (supply only), and genuine beauty tech — LED masks, microcurrent and facial
-            devices from brands like NuFACE, FOREO, LYMA, Therabody and Dr. Dennis Gross — with
+            Three specialist ranges, one New Zealand store: brand-new Daikin heat pumps and air
+            conditioning (supply only), genuine beauty tech — LED masks, microcurrent and facial
+            devices from brands like NuFACE, FOREO, LYMA and Therabody — and home appliances &amp;
+            smart home from Bosch, Liebherr, Samsung, LG, Dyson, KitchenAid and more, with
             transparent NZD pricing and nationwide delivery from Auckland.
           </p>
 
@@ -85,6 +90,9 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
             <button type="button" onClick={() => onFilterEra(BEAUTY_ERA)} className="kv-btn-outline">
               Beauty Tech
             </button>
+            <button type="button" onClick={() => onFilterEra(APPLIANCE_ERA)} className="kv-btn-outline">
+              Home Appliances
+            </button>
           </div>
 
           <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-[#E3E3E3] pt-6">
@@ -97,7 +105,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
               <dd className="kv-price mt-2 text-[24px] text-[#0B0B0C]">{formatNzd(beautyFromPrice)}</dd>
             </div>
             <div className="border-l border-[#E3E3E3] pl-5">
-              <dt className="kv-label text-[11px] text-[#6B6B6B]">Both Ranges</dt>
+              <dt className="kv-label text-[11px] text-[#6B6B6B]">All Ranges</dt>
               <dd className="kv-price mt-2 text-[24px] text-[#9B6D16]">{DISCOUNT_PERCENT}% Off</dd>
             </div>
           </dl>
@@ -182,7 +190,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
       </div>
 
       {/* Shop by category split banner */}
-      <div className="mx-auto grid max-w-[1440px] gap-2 px-4 pb-6 sm:grid-cols-2 sm:gap-4 sm:px-6 lg:px-10">
+      <div className="mx-auto grid max-w-[1440px] gap-2 px-4 pb-6 sm:grid-cols-2 sm:gap-4 sm:px-6 lg:grid-cols-3 lg:px-10">
         {[
           {
             era: 'Heat Pumps' as EraFilter,
@@ -195,6 +203,12 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
             title: 'Beauty Tech',
             sub: `LED, microcurrent & facial devices · ${beautyCount} products`,
             product: beautyTileProduct,
+          },
+          {
+            era: APPLIANCE_ERA as EraFilter,
+            title: 'Home Appliances',
+            sub: `Fridges, kitchen, vacuums & smart home · ${applianceCount} products`,
+            product: applianceTileProduct,
           },
         ].map((tile) => (
           <button

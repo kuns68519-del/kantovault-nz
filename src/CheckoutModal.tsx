@@ -4,7 +4,7 @@ import { CartItem } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { sendEvent } from './tracker';
-import { isHeatPump } from './productUtils';
+import { isBeauty, isHeatPump } from './productUtils';
 
 // --- Minimal Stripe.js (v3) loader for Embedded Checkout (no npm dependency) ---
 interface EmbeddedCheckoutInstance {
@@ -136,9 +136,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
       : STORE_CONFIG.shipping.flatRateNzd;
   const total = subtotal + shipping;
   const hasHeatPump = items.some((i) => isHeatPump(i.product));
-  const hasBeauty = items.some((i) => !isHeatPump(i.product));
+  const hasBeauty = items.some((i) => isBeauty(i.product));
   const beautyBrands = Array.from(
-    new Set(items.filter((i) => !isHeatPump(i.product)).map((i) => i.product.brand))
+    new Set(items.filter((i) => isBeauty(i.product)).map((i) => i.product.brand))
   );
   const beautyBrandsLabel =
     beautyBrands.length === 1 ? beautyBrands[0] : 'brand-name products';

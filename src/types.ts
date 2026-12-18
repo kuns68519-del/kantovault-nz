@@ -1,4 +1,9 @@
-export type Era = 'Split System Heat Pumps' | 'Multi-Split Systems' | 'VRV Systems' | 'Beauty Tech & Skincare';
+export type Era =
+  | 'Split System Heat Pumps'
+  | 'Multi-Split Systems'
+  | 'VRV Systems'
+  | 'Beauty Tech & Skincare'
+  | 'Home Appliances & Smart Home';
 
 export type ProductCategory =
   | 'Alira X Series'
@@ -15,7 +20,20 @@ export type ProductCategory =
   | 'Skincare'
   | 'LED Light Therapy'
   | 'Facial Devices'
-  | 'Body & Wellness';
+  | 'Body & Wellness'
+  | 'Fridges & Freezers'
+  | 'Kitchen Machines'
+  | 'Smart Home & Audio'
+  | 'Vacuum Cleaners'
+  | 'Robot Vacuums'
+  | 'Microwaves'
+  | 'Air Fryers'
+  | 'Air Treatment'
+  | 'Laundry & Ironing'
+  | 'Coffee Machines'
+  | 'Built-in Appliances'
+  | 'Computer Accessories'
+  | 'Lighting';
 
 export interface ProductSpec {
   label: string;

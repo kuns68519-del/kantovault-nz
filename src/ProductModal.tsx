@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
-import { getCompatibilityNote, isHeatPump } from './productUtils';
+import { getCompatibilityNote, isAppliance, isHeatPump } from './productUtils';
 
 interface ProductModalProps {
   product: Product | null;
@@ -263,8 +263,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-2.5 text-xs text-[#14532D]">
                   <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
                   <span>
-                    <strong>Genuine {product.brand}.</strong> Brand new and sealed. For hygiene reasons,
-                    beauty items can only be returned unopened and unused.
+                    <strong>Genuine {product.brand}.</strong>{' '}
+                    {isAppliance(product)
+                      ? 'Brand new in original packaging. Please inspect your delivery and keep the packaging until you have checked the appliance.'
+                      : 'Brand new and sealed. For hygiene reasons, beauty items can only be returned unopened and unused.'}
                   </span>
                 </div>
               </>

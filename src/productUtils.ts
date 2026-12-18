@@ -1,6 +1,7 @@
 import { Era, Product } from './types';
 
 export const BEAUTY_ERA: Era = 'Beauty Tech & Skincare';
+export const APPLIANCE_ERA: Era = 'Home Appliances & Smart Home';
 export const HEAT_PUMP_ERAS: Era[] = ['Split System Heat Pumps', 'Multi-Split Systems', 'VRV Systems'];
 
 /** Catalog filter: a specific era, all products, or the whole heat pump group. */
@@ -17,14 +18,19 @@ export const ERA_NAV_LABELS: Record<Era, string> = {
   'Multi-Split Systems': 'Multi-Split',
   'VRV Systems': 'VRV',
   'Beauty Tech & Skincare': 'Beauty Tech',
+  'Home Appliances & Smart Home': 'Home Appliances',
 };
 
 export function isHeatPump(product: Product): boolean {
-  return product.era !== BEAUTY_ERA;
+  return HEAT_PUMP_ERAS.includes(product.era);
 }
 
 export function isBeauty(product: Product): boolean {
   return product.era === BEAUTY_ERA;
+}
+
+export function isAppliance(product: Product): boolean {
+  return product.era === APPLIANCE_ERA;
 }
 
 export function getSpec(product: Product, label: string): string | undefined {

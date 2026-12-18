@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
 import { ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Plus, ShoppingBag, X } from 'lucide-react';
 import { formatNzd, DISCOUNT_PERCENT } from './products';
-import { BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
+import { APPLIANCE_ERA, BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
 
 interface HeaderProps {
   cartCount: number;
@@ -186,6 +186,9 @@ export const Header: React.FC<HeaderProps> = ({
               <button type="button" onClick={() => goHomeAndScroll(BEAUTY_ERA)} className={navItem}>
                 {ERA_NAV_LABELS[BEAUTY_ERA]}
               </button>
+              <button type="button" onClick={() => goHomeAndScroll(APPLIANCE_ERA)} className={navItem}>
+                {ERA_NAV_LABELS[APPLIANCE_ERA]}
+              </button>
               <a href="/about" onClick={linkTo('/about')} className={navItem}>
                 About
               </a>
@@ -309,6 +312,13 @@ export const Header: React.FC<HeaderProps> = ({
                 className="kv-label flex w-full items-center justify-between border-b border-[#E3E3E3] py-4 text-left"
               >
                 {ERA_NAV_LABELS[BEAUTY_ERA]}
+              </button>
+              <button
+                type="button"
+                onClick={() => goHomeAndScroll(APPLIANCE_ERA)}
+                className="kv-label flex w-full items-center justify-between border-b border-[#E3E3E3] py-4 text-left"
+              >
+                {ERA_NAV_LABELS[APPLIANCE_ERA]}
               </button>
               {[
                 ['/about', 'About'],

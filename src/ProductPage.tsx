@@ -18,7 +18,7 @@ import {
 import { Era, Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
-import { getCompatibilityNote, isHeatPump } from './productUtils';
+import { getCompatibilityNote, isAppliance, isHeatPump } from './productUtils';
 
 interface ProductPageProps {
   product: Product;
@@ -196,6 +196,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
   const qualifiesForFreeShipping = product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd;
   const heatPump = isHeatPump(product);
+  const appliance = isAppliance(product);
   const compatibilityNote = getCompatibilityNote(product);
 
   const SKU_LABELS = ['SKU / MPN', 'Model / SKU', 'Model / MPN'];
@@ -397,9 +398,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D] sm:text-sm">
                 <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
                 <span>
-                  <strong>Genuine {product.brand}.</strong> Brand new and sealed. Please follow the
-                  manufacturer&apos;s instructions. For hygiene reasons, beauty items can only be
-                  returned unopened and unused.
+                  <strong>Genuine {product.brand}.</strong>{' '}
+                  {appliance
+                    ? 'Brand new in original packaging. Please follow the manufacturer\u2019s instructions, inspect your delivery on arrival and keep the packaging until you have checked the appliance.'
+                    : 'Brand new and sealed. Please follow the manufacturer\u2019s instructions. For hygiene reasons, beauty items can only be returned unopened and unused.'}
                 </span>
               </div>
             </>
@@ -553,10 +555,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
               from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}.{' '}
-              {heatPump ? (
+              {heatPump || appliance ? (
                 <>
                   Large items travel by tracked courier or freight — please inspect your delivery on
-                  arrival. Unused, uninstalled items in original manufacturer packaging can be
+                  arrival. Unused{heatPump ? ', uninstalled' : ''} items in original manufacturer packaging can be
                   returned within {STORE_CONFIG.returns.windowDays} days for a full refund (customer
                   covers change-of-mind return freight; NZ$0 restocking fee).
                 </>

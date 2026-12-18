@@ -1,9 +1,11 @@
 // AUTO-GENERATED product catalogue.
 // Heat pumps: Daikin, supply only. Beauty: NuFACE (productsBeauty.ts) + other beauty-tech brands (productsSkincare.ts).
+// Home appliances & smart home: productsAppliances.ts.
 // Prices: priceNzd = sale price (30% off), compareAtNzd = regular price.
 import { Era, Product, ProductCategory } from './types';
 import { BEAUTY_PRODUCTS } from './productsBeauty';
 import { SKINCARE_PRODUCTS } from './productsSkincare';
+import { APPLIANCE_PRODUCTS } from './productsAppliances';
 
 export const DISCOUNT_PERCENT = 30;
 
@@ -4938,11 +4940,11 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...HEAT_PUMP_PRODUCTS, ...BEAUTY_PRODUCTS, ...SKINCARE_PRODUCTS];
+export const PRODUCTS: Product[] = [...HEAT_PUMP_PRODUCTS, ...BEAUTY_PRODUCTS, ...SKINCARE_PRODUCTS, ...APPLIANCE_PRODUCTS];
 
-export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV Systems","Beauty Tech & Skincare"];
+export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV Systems","Beauty Tech & Skincare","Home Appliances & Smart Home"];
 
-export const CATEGORIES: ProductCategory[] = ["Alira X Series","Cora Series","Lite Series","DTXF-T Series","Floor Standing","XL Premium Series","Multi Outdoor Units","Multi Indoor Units","VRV IV-S Outdoor","Microcurrent Devices","LED Light Therapy","Facial Devices","Body & Wellness","Device Attachments","Skincare"];
+export const CATEGORIES: ProductCategory[] = ["Alira X Series","Cora Series","Lite Series","DTXF-T Series","Floor Standing","XL Premium Series","Multi Outdoor Units","Multi Indoor Units","VRV IV-S Outdoor","Microcurrent Devices","LED Light Therapy","Facial Devices","Body & Wellness","Device Attachments","Skincare","Fridges & Freezers","Kitchen Machines","Smart Home & Audio","Vacuum Cleaners","Robot Vacuums","Microwaves","Air Fryers","Air Treatment","Laundry & Ironing","Coffee Machines","Built-in Appliances","Computer Accessories","Lighting"];
 
 export function formatNzd(amount: number): string {
   return `NZ$${amount.toLocaleString('en-NZ')}`;
