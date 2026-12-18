@@ -11,6 +11,9 @@ import {
   PackageCheck,
   ShieldCheck,
   Truck,
+  Wind,
+  Sparkles,
+  House,
 } from 'lucide-react';
 import { STORE_CONFIG } from './storeConfig';
 import { DISCOUNT_PERCENT } from './products';
@@ -21,6 +24,30 @@ interface PolicyPagesProps {
   path: PolicySlug;
   onNavigate: (path: string) => void;
 }
+
+const ABOUT_RANGES = [
+  {
+    icon: Wind,
+    title: 'Heat Pumps & Air Conditioning',
+    body: 'Daikin split system heat pumps, multi-split indoor units and VRV outdoor units for New Zealand homes and light commercial spaces.',
+    brands: 'Daikin',
+    note: 'Heat pumps are sold supply only. Installation must be carried out by a licensed refrigeration/air-conditioning technician and a registered electrician.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Beauty Tech & Skincare',
+    body: 'LED light therapy, microcurrent and facial devices, body & wellness tech, device attachments and skincare.',
+    brands: 'NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare, MZ Skin, HigherDOSE and more',
+    note: 'For hygiene reasons, beauty items can only be returned for change of mind if unopened, unused and sealed.',
+  },
+  {
+    icon: House,
+    title: 'Home Appliances & Smart Home',
+    body: 'Fridges & freezers, kitchen machines, vacuums & robot vacuums, microwaves, air fryers, coffee machines, smart home security and audio.',
+    brands: 'Bosch, Siemens, Samsung, LG, Liebherr, Miele, KitchenAid, Dyson, Magimix, Ninja and more',
+    note: 'Some appliances are European-specification models — please check the plug type, voltage and specifications on each listing before ordering.',
+  },
+];
 
 const TABS: { path: PolicySlug; label: string; title: string }[] = [
   { path: '/about', label: 'About Us', title: 'About KantoVault NZ' },
@@ -42,7 +69,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
   useEffect(() => {
     document.title = `${activeTab.title} — ${STORE_CONFIG.storeName}`;
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
+      document.title = `${STORE_CONFIG.storeName} — Heat Pumps, Beauty Tech & Home Appliances NZ`;
     };
   }, [activeTab.title]);
 
@@ -115,58 +142,90 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               </p>
             </header>
 
-            <section className="space-y-3">
-              <p>
-                <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an
-                independent New Zealand retailer with two specialist ranges:
+            <section className="space-y-4">
+              <p className="text-[22px] font-light leading-snug text-[#111318] sm:text-[26px]">
+                Considered technology for the New Zealand home — and for you.
               </p>
-              <ul className="list-disc space-y-1.5 pl-5">
-                <li>
-                  <strong>Heat Pumps &amp; Air Conditioning</strong> — Daikin split system heat pumps,
-                  multi-split systems and VRV outdoor units. Heat pumps are sold{' '}
-                  <strong>supply only</strong>; installation is not included and must be carried out
-                  by a licensed refrigeration/air-conditioning technician and electrician.
-                </li>
-                <li>
-                  <strong>Beauty Tech &amp; Skincare</strong> — genuine LED light therapy, microcurrent
-                  and facial devices, body &amp; wellness tech, device attachments and skincare from
-                  brands including NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare, MZ Skin,
-                  HigherDOSE and more.
-                </li>
-              </ul>
               <p>
-                Operating out of Grey Lynn, Auckland, we focus on straightforward local fulfilment:
-                clear New Zealand Dollar (NZD) pricing with zero hidden checkout fees, brand-new
-                products in original manufacturer packaging, secure card payments and tracked
-                nationwide delivery designed for Kiwi households.
+                <strong>{STORE_CONFIG.storeName}</strong> ({STORE_CONFIG.legalName}) is an independent
+                online retailer based in Grey Lynn, Auckland. We bring three specialist ranges together
+                under one roof — <strong>climate</strong>, <strong>beauty</strong> and{' '}
+                <strong>home</strong> — and sell every one of them the same way: genuine, brand-new
+                products, clear New Zealand Dollar pricing and tracked delivery to your door, anywhere in
+                Aotearoa.
               </p>
             </section>
 
-            <section className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
-                <PackageCheck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-medium text-[#111318]">Genuine, Brand-New Stock</div>
-                <p className="mt-1 text-xs">
-                  Every Daikin heat pump and beauty tech product is checked before dispatch and shipped in
-                  its original manufacturer packaging.
-                </p>
+            <section className="space-y-4">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">Our Ranges</h2>
+              <div className="grid gap-4 md:grid-cols-3">
+                {ABOUT_RANGES.map((r) => (
+                  <div key={r.title} className="flex flex-col rounded-2xl border border-[#E3E3E3] bg-white p-5">
+                    <r.icon className="h-6 w-6 text-[#C9922B]" strokeWidth={1.5} />
+                    <div className="mt-3 text-[15px] font-medium text-[#111318]">{r.title}</div>
+                    <p className="mt-2 text-xs leading-relaxed">{r.body}</p>
+                    <p className="mt-3 text-[11px] uppercase tracking-[0.12em] text-[#9B6D16]">Brands include</p>
+                    <p className="mt-1 text-xs text-[#111318]">{r.brands}</p>
+                    <div className="mt-auto pt-4">
+                      <p className="border-t border-[#E3E3E3] pt-3 text-[11px] leading-relaxed text-[#6B7280]">
+                        <strong className="text-[#111318]">Good to know:</strong> {r.note}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
-                <Truck className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-medium text-[#111318]">Nationwide NZ Delivery</div>
-                <p className="mt-1 text-xs">
-                  Same-day weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} via tracked
-                  courier (freight for large heat pump units), free on orders NZ$
-                  {STORE_CONFIG.shipping.freeThresholdNzd}+.
-                </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">How We Work</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                  <PackageCheck className="h-5 w-5 text-[#C9922B]" />
+                  <div className="mt-2 font-medium text-[#111318]">Genuine, Brand-New Stock</div>
+                  <p className="mt-1 text-xs">
+                    Every product we sell is genuine and brand new, checked before dispatch and shipped in
+                    its original manufacturer packaging.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                  <Award className="h-5 w-5 text-[#C9922B]" />
+                  <div className="mt-2 font-medium text-[#111318]">Honest NZD Pricing</div>
+                  <p className="mt-1 text-xs">
+                    Prices are shown in New Zealand Dollars with our {DISCOUNT_PERCENT}% saving already
+                    applied and the regular price shown alongside — no hidden fees added at checkout.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                  <Truck className="h-5 w-5 text-[#C9922B]" />
+                  <div className="mt-2 font-medium text-[#111318]">Nationwide NZ Delivery</div>
+                  <p className="mt-1 text-xs">
+                    Weekday dispatch before {STORE_CONFIG.shipping.cutoffTime} by tracked courier, with
+                    freight for large items such as heat pump units and fridges. Free on orders NZ$
+                    {STORE_CONFIG.shipping.freeThresholdNzd}+.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
+                  <CreditCard className="h-5 w-5 text-[#C9922B]" />
+                  <div className="mt-2 font-medium text-[#111318]">Secure Card Payments</div>
+                  <p className="mt-1 text-xs">
+                    Pay by Visa, Mastercard, American Express, Apple Pay or Google Pay through
+                    Stripe&apos;s secure checkout — we never see or store your card details.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-2xl border border-[#E3E3E3] bg-white p-4">
-                <CreditCard className="h-5 w-5 text-[#C9922B]" />
-                <div className="mt-2 font-medium text-[#111318]">Secure Card Payments</div>
-                <p className="mt-1 text-xs">
-                  Pay by Visa, Mastercard, American Express, Apple Pay or Google Pay through
-                  Stripe&apos;s secure checkout.
-                </p>
+              <div>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      onNavigate('/');
+                    }
+                  }}
+                  className="kv-btn-solid inline-flex"
+                >
+                  Browse the Store
+                </a>
               </div>
             </section>
 
@@ -194,8 +253,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>Fair Trading Act 1986</strong>.
               </p>
               <p>
-                Have a question about heat pump sizing, delivery of large units or beauty device
-                compatibility? Visit our{' '}
+                Have a question about heat pump sizing, delivery of large items, beauty device compatibility
+                or appliance specifications? Visit our{' '}
                 <a
                   href="/contact"
                   onClick={(e) => {
@@ -262,8 +321,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   {STORE_CONFIG.returns.windowDays} Days
                 </div>
                 <p className="mt-1 text-xs">
-                  Zero restocking fees. Heat pumps: unused &amp; uninstalled. Beauty items: unopened
-                  &amp; sealed.
+                  Zero restocking fees. Heat pumps &amp; appliances: unused &amp; uninstalled. Beauty
+                  items: unopened &amp; sealed.
                 </p>
               </div>
             </section>
@@ -281,7 +340,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 (1–4 business days total including handling). Heat pump indoor and outdoor units
                 are large, bulky items and may be delivered by tracked courier or freight; larger
                 outdoor and VRV units can take longer to some rural and South Island addresses.
-                Beauty tech and skincare products are shipped by tracked courier.
+                Large home appliances such as fridges and freezers are also delivered by freight.
+                Beauty tech, skincare and smaller appliances are shipped by tracked courier.
               </p>
               <p>
                 <strong>Inspect on delivery:</strong> please check the packaging when your order
@@ -306,15 +366,15 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-3">
               <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
-                2. 30-Day Change-of-Mind Returns — Heat Pumps &amp; Air Conditioning
+                2. 30-Day Change-of-Mind Returns — Heat Pumps, Air Conditioning &amp; Home Appliances
               </h2>
               <p>
-                You may return any unused heat pump or accessory within{' '}
+                You may return any unused heat pump, home appliance or accessory within{' '}
                 <strong>{STORE_CONFIG.returns.windowDays} days</strong> of delivery for a full
                 refund or exchange, provided the item remains{' '}
                 {STORE_CONFIG.returns.condition.toLowerCase()}. Units that have been installed,
-                connected to refrigerant piping or powered on cannot be accepted as change-of-mind
-                returns. There is <strong>NZ$0</strong>{' '}
+                connected to refrigerant piping, plumbed in or powered on cannot be accepted as
+                change-of-mind returns. There is <strong>NZ$0</strong>{' '}
                 restocking fee. For change-of-mind returns, return courier/freight costs are the
                 customer&apos;s responsibility.
               </p>
@@ -442,7 +502,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
-                3. Browser Storage &amp; Preferences
+                3. Browser Storage, Cookies &amp; Advertising
               </h2>
               <p>
                 Our storefront uses browser{' '}
@@ -452,8 +512,17 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 strictly to remember items in your Vault Bag and Watchlist between page views. We
                 record basic, cookie-free visit statistics (pages viewed, referring site or
                 campaign, and add-to-bag events) to understand how the store is used; these are not
-                linked to your name or contact details. No third-party ad-tracking pixels are
-                active by default.
+                linked to your name or contact details.
+              </p>
+              <p>
+                <strong>Google Ads:</strong> we use the Google tag (gtag.js) to measure the
+                performance of our Google Ads campaigns. Google may set cookies or use similar
+                technologies to record ad clicks and completed purchases (order value and order
+                reference). When you complete a purchase, your email address may be shared with
+                Google in a hashed (scrambled) form for enhanced conversion measurement. Google
+                processes this data under its own privacy policy (policies.google.com/privacy). You
+                can manage personalised advertising at adssettings.google.com or block cookies in your
+                browser settings.
               </p>
             </section>
 
@@ -569,7 +638,23 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
 
             <section className="space-y-2">
               <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
-                5. Consumer Guarantees &amp; Governing Law
+                5. Home Appliances &amp; Smart Home
+              </h2>
+              <p>
+                Home appliances and smart home products are genuine and brand new in their original
+                packaging. Some models are European-specification products: plug type, voltage,
+                energy labelling, app/region settings and included accessories can differ from New
+                Zealand-market models. Each listing shows the specifications supplied by the
+                manufacturer — please check them (including dimensions for fridges, freezers and
+                built-in appliances) before ordering. Built-in, hard-wired or plumbed appliances must
+                be installed by a suitably qualified tradesperson where required by New Zealand
+                regulations.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="uppercase tracking-[0.05em] text-xl font-medium text-[#111318]">
+                6. Consumer Guarantees &amp; Governing Law
               </h2>
               <p>
                 Nothing in these terms limits your rights under the{' '}
@@ -593,8 +678,8 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                   Contact Us
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                  Questions about a heat pump model or capacity, a beauty device or attachment,
-                  payment, or delivery scheduling? Reach our local team directly.
+                  Questions about a heat pump model or capacity, a beauty device or attachment, an
+                  appliance, payment, or delivery scheduling? Reach our local team directly.
                 </p>
               </div>
 
