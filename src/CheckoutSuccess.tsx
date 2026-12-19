@@ -70,12 +70,16 @@ function trackPurchaseConversion(
       // Enhanced conversions: gtag normalises and hashes the email before sending.
       gtag('set', 'user_data', { email: state.email.trim().toLowerCase() });
     }
-    gtag('event', 'conversion', {
-      send_to: STORE_CONFIG.googleAds.purchaseSendTo,
-      value: typeof state.totalNzd === 'number' && state.totalNzd > 0 ? state.totalNzd : 1.0,
-      currency: 'NZD',
-      transaction_id: transactionId,
-    });
+    const value = typeof state.totalNzd === 'number' && state.totalNzd > 0 ? state.totalNzd : 1.0;
+    // One conversion event per Google Ads account (each has its own Purchase action).
+    for (const sendTo of STORE_CONFIG.googleAds.purchaseSendTo) {
+      gtag('event', 'conversion', {
+        send_to: sendTo,
+        value,
+        currency: 'NZD',
+        transaction_id: transactionId,
+      });
+    }
     if (transactionId) window.localStorage.setItem(key, '1');
   } catch {
     /* tracking must never break the confirmation page */
