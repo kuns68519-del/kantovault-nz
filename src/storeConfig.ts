@@ -35,9 +35,9 @@ export const STORE_CONFIG = {
   ],
   adminApiUrl: 'https://kantovault-admin.vercel.app',
   googleAds: {
-    // Google tag IDs configured in index.html (one per Google Ads account)
-    ids: ['AW-18635253400', 'AW-18645096148'],
-    // Purchase conversion actions: account "kantovault" + "KantoVault NZ Google Ads account 2" (683-823-5874)
-    purchaseSendTo: ['AW-18635253400/SyC7CL2yvs8dEJjN_bVF', 'AW-18645096148/SbABCPuNmtAdENSt1rpF'],
+    // Google tag ID configured in index.html ("KantoVault NZ Google Ads account 2", 683-823-5874)
+    ids: ['AW-18645096148'],
+    // Purchase conversion action "Achat" in account 683-823-5874
+    purchaseSendTo: ['AW-18645096148/SbABCPuNmtAdENSt1rpF'],
   },
 } as const;
