@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { PRODUCTS } from './src/products';
 import { STORE_CONFIG } from './src/storeConfig';
+import { COLLECTIONS } from './src/collections';
+import { matchesEraFilter } from './src/productUtils';
 
 function escapeHtml(value: string): string {
   return value
@@ -281,6 +283,61 @@ function kantovaultGmcSeoPlugin(): Plugin {
         );
       }
 
+      // 2b. Category landing pages (/heat-pumps, /beauty-tech, /home-appliances)
+      for (const c of COLLECTIONS) {
+        const canonicalUrl = `${base}${c.path}`;
+        const items = PRODUCTS.filter((p) => matchesEraFilter(p, c.era));
+        const collectionJsonLd = {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: c.title,
+          description: c.seoDescription,
+          url: canonicalUrl,
+          isPartOf: { '@type': 'WebSite', name: STORE_CONFIG.storeName, url: `${base}/` },
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+              { '@type': 'ListItem', position: 2, name: c.title, item: canonicalUrl },
+            ],
+          },
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: items.length,
+            itemListElement: items.slice(0, 100).map((p, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              url: `${base}/product/${p.id}`,
+              name: p.name,
+            })),
+          },
+        };
+        const ogImage = items[0]
+          ? `${base}${items[0].imageUrl.startsWith('/') ? '' : '/'}${items[0].imageUrl}`
+          : `${base}/favicon.svg`;
+        const extraHead = [
+          `<meta property="og:type" content="website" />`,
+          `<meta property="og:site_name" content="${escapeHtml(STORE_CONFIG.storeName)}" />`,
+          `<meta property="og:title" content="${escapeHtml(c.seoTitle)}" />`,
+          `<meta property="og:description" content="${escapeHtml(c.seoDescription)}" />`,
+          `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+          `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
+          `<script type="application/ld+json">${JSON.stringify(collectionJsonLd).replace(/</g, '\\u003c')}</script>`,
+        ].join('\n    ');
+        // Crawlable fallback content inside #root (replaced by the React app on load)
+        const fallback = `<div id="root"><main style="max-width:960px;margin:0 auto;padding:32px 16px;font-family:sans-serif"><h1>${escapeHtml(c.title)}</h1><p>${escapeHtml(c.intro)}</p><ul>${items
+          .slice(0, 100)
+          .map((p) => `<li><a href="/product/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a></li>`)
+          .join('')}</ul></main></div>`;
+        const html = injectHead(c.seoTitle, c.seoDescription, canonicalUrl, extraHead).replace(
+          '<div id="root"></div>',
+          fallback
+        );
+        const outDir = path.join(distDir, c.path.replace(/^\//, ''));
+        fs.mkdirSync(outDir, { recursive: true });
+        fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+      }
+
       // 3. Google Merchant Center RSS 2.0 XML Product Feed (/merchant-feed.xml)
       const feedItems: string[] = [];
       for (const p of PRODUCTS) {
@@ -400,6 +457,7 @@ ${feedItems.join('\n')}
       // 4. Sitemap & robots.txt
       const urls = [
         `${base}/`,
+        ...COLLECTIONS.map((c) => `${base}${c.path}`),
         ...policyPages.map((p) => `${base}/${p.slug}`),
         ...PRODUCTS.map((p) => `${base}/product/${p.id}`),
       ];
