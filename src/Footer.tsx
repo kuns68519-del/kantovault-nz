@@ -6,6 +6,7 @@ import { DISCOUNT_PERCENT, ERAS } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { ERA_NAV_LABELS } from './productUtils';
 import { openCookieSettings } from './CookieBanner';
+import { pathForEra } from './collections';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -88,6 +89,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
                     <button
                       type="button"
                       onClick={() => {
+                        const target = pathForEra(era);
+                        if (target) {
+                          onNavigate(target);
+                          return;
+                        }
                         onSelectEra(era);
                         onNavigate('/');
                         window.setTimeout(() => {

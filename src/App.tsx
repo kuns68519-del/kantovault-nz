@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Heart, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { CATEGORIES, DISCOUNT_PERCENT, ERAS, PRODUCTS, formatNzd } from './products';
 import { CartItem, Product, ProductCategory, ProductVariant } from './types';
@@ -14,6 +14,8 @@ import { CheckoutSuccess } from './CheckoutSuccess';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
 import { CookieBanner } from './CookieBanner';
+import { CollectionIntro } from './CollectionIntro';
+import { collectionForPath, pathForEra } from './collections';
 import { FilterDrawer, PRICE_TIER_OPTIONS, eraFilterLabel } from './FilterDrawer';
 import { sendEvent, startHeartbeat, trackPageView } from './tracker';
 import { ERA_NAV_LABELS, EraFilter, isHeatPump, matchesEraFilter } from './productUtils';
@@ -92,6 +94,24 @@ export function App() {
 
   // Analytics: heartbeat while the tab is visible
   useEffect(() => startHeartbeat(), []);
+
+  // Category landing pages: the URL decides the catalogue filter and the page title
+  const prevPathRef = useRef(loc.path);
+  useEffect(() => {
+    const c = collectionForPath(loc.path);
+    const cameFromCollection = !!collectionForPath(prevPathRef.current);
+    prevPathRef.current = loc.path;
+    if (!c) {
+      // Leaving a category page for the home page shows the full catalogue again
+      if (cameFromCollection && loc.path === '/') setSelectedEra('All');
+      return;
+    }
+    setSelectedEra(c.era);
+    setSelectedCategory('All');
+    setSelectedBrand('All');
+    setShowWatchlistOnly(false);
+    document.title = c.seoTitle;
+  }, [loc.path]);
 
   // Returning from a cancelled Stripe checkout: /?checkout=cancelled
   useEffect(() => {
@@ -418,6 +438,7 @@ export function App() {
 
   // Match route
   const isHome = loc.path === '/';
+  const matchedCollection = collectionForPath(loc.path);
   const matchedProduct = loc.path.startsWith('/product/')
     ? PRODUCTS.find((p) => p.id === loc.path.slice('/product/'.length))
     : undefined;
@@ -425,7 +446,7 @@ export function App() {
     ? (loc.path as PolicySlug)
     : null;
   const isCheckoutSuccess = loc.path === CHECKOUT_SUCCESS_PATH;
-  const isNotFound = !isHome && !matchedProduct && !matchedPolicy && !isCheckoutSuccess;
+  const isNotFound = !isHome && !matchedCollection && !matchedProduct && !matchedPolicy && !isCheckoutSuccess;
 
   return (
     <div className="min-h-screen bg-white text-[#111318]">
@@ -478,6 +499,13 @@ export function App() {
           </section>
         ) : (
           <>
+            {matchedCollection ? (
+              <CollectionIntro
+                collection={matchedCollection}
+                productCount={PRODUCTS.filter((p) => matchesEraFilter(p, matchedCollection.era)).length}
+                onNavigate={navigate}
+              />
+            ) : (
             <Hero
               featuredProducts={featuredProducts}
               onInspectProduct={(p) => navigate(`/product/${p.id}`)}
@@ -486,11 +514,17 @@ export function App() {
                 scrollToCatalog();
               }}
               onFilterEra={(era) => {
+                const target = pathForEra(era);
+                if (target) {
+                  navigate(target);
+                  return;
+                }
                 handleSelectEra(era);
                 setShowWatchlistOnly(false);
                 scrollToCatalog();
               }}
             />
+            )}
 
             {/* Main Catalogue Section */}
             <section id="vault-catalog" className="scroll-mt-28 bg-white">

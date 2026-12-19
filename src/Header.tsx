@@ -3,6 +3,7 @@ import { BrandMark } from './BrandMark';
 import { ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Plus, ShoppingBag, X } from 'lucide-react';
 import { formatNzd, DISCOUNT_PERCENT } from './products';
 import { APPLIANCE_ERA, BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
+import { pathForEra } from './collections';
 
 interface HeaderProps {
   cartCount: number;
@@ -93,6 +94,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   const goHomeAndScroll = (era?: EraFilter) => {
     setMobileOpen(false);
+    const target = era !== undefined ? pathForEra(era) : undefined;
+    if (target) {
+      onNavigate(target);
+      return;
+    }
     if (era !== undefined) onSelectEra(era);
     onNavigate('/');
     window.setTimeout(() => {
