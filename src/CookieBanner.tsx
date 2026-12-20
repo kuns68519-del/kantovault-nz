@@ -76,8 +76,9 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onNavigate }) => {
           <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-[#C9922B]" strokeWidth={1.5} />
           <p className="text-[13px] leading-relaxed text-[#4B4B4B]">
             <span className="font-medium text-[#0B0B0C]">We value your privacy.</span> We use essential storage to run
-            the store (your bag and watchlist) and, with your consent, Google cookies to measure our advertising. You
-            can change your choice at any time via &ldquo;Cookie settings&rdquo; in the footer.{' '}
+            the store (your bag and watchlist) and Google cookies to measure our advertising. Choose &ldquo;Necessary
+            only&rdquo; to opt out of advertising cookies — you can change your choice at any time via &ldquo;Cookie
+            settings&rdquo; in the footer.{' '}
             <a
               href="/privacy"
               onClick={(e) => {
