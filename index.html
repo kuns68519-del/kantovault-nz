@@ -14,22 +14,32 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      // Google Consent Mode v2: denied until the visitor accepts in the cookie bar.
+      // Google Consent Mode v2 (region-specific defaults):
+      //  - EEA, UK & Switzerland: denied until the visitor clicks "Accept all" (opt-in required there).
+      //  - Everywhere else (incl. New Zealand, NZ Privacy Act 2020): measurement on by default; visitors can opt out
+      //    with "Necessary only" in the cookie bar (choice saved in localStorage and re-applied below).
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
         wait_for_update: 500
+      });
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
       });
       try {
         var kvConsent = localStorage.getItem('kv-cookie-consent');
-        if (kvConsent === 'granted') {
+        if (kvConsent === 'granted' || kvConsent === 'denied') {
           gtag('consent', 'update', {
-            ad_storage: 'granted',
-            ad_user_data: 'granted',
-            ad_personalization: 'granted',
-            analytics_storage: 'granted'
+            ad_storage: kvConsent,
+            ad_user_data: kvConsent,
+            ad_personalization: kvConsent,
+            analytics_storage: kvConsent
           });
         }
       } catch (e) {}
