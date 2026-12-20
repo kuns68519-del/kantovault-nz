@@ -19,6 +19,8 @@ import { Era, Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { getCompatibilityNote, isAppliance, isHeatPump } from './productUtils';
+import { CHRISTMAS_OFFER, CHRISTMAS_OFFER_TEXT, isChristmasOfferProduct } from './offer';
+import { Gift } from 'lucide-react';
 
 interface ProductPageProps {
   product: Product;
@@ -367,8 +369,17 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 You save {formatNzd(product.compareAtNzd - product.priceNzd)} ·{' '}
               </span>
             )}
-            No GST charged · No hidden fees · Secure card payment
+            No hidden fees · Secure card payment
           </div>
+          {isChristmasOfferProduct(product) && (
+            <div className="mt-3 flex items-start gap-2 border border-[#C9922B]/40 bg-[#FBF6EC] px-3 py-2.5 text-[13px] text-[#0B0B0C]">
+              <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" strokeWidth={1.75} />
+              <span>
+                <strong>Christmas offer:</strong> {CHRISTMAS_OFFER_TEXT}. Add another item priced{' '}
+                {formatNzd(CHRISTMAS_OFFER.minItemPriceNzd)}+ to your bag and the discount applies automatically at checkout.
+              </span>
+            </div>
+          )}
 
           <p className="mt-3 text-sm text-[#374151]">
             <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} •{' '}

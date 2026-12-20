@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import { ArrowRight, Gift, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { CartItem } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
+import { CHRISTMAS_OFFER, christmasOfferFor } from './offer';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -33,7 +34,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     0
   );
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_COURIER_NZD;
-  const total = subtotal + shipping;
+  const offer = christmasOfferFor(items);
+  const total = Math.max(0, subtotal - offer.discountNzd) + shipping;
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
@@ -223,6 +225,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="flex justify-between font-medium text-[#B91C1C]">
                   <span>You save ({DISCOUNT_PERCENT}% off sale)</span>
                   <span className="kv-price">{formatNzd(savings)}</span>
+                </div>
+              )}
+              {offer.discountNzd > 0 && (
+                <div className="flex justify-between font-medium text-[#B91C1C]">
+                  <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name}</span>
+                  <span className="kv-price">−{formatNzd(offer.discountNzd)}</span>
+                </div>
+              )}
+              {offer.active && offer.discountNzd === 0 && offer.eligibleUnits > 0 && (
+                <div className="flex items-start gap-1.5 bg-[#FBF6EC] px-2.5 py-2 text-[11px] text-[#0B0B0C]">
+                  <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B91C1C]" />
+                  <span>
+                    Add {offer.unitsNeeded} more item{offer.unitsNeeded > 1 ? 's' : ''} priced {formatNzd(CHRISTMAS_OFFER.minItemPriceNzd)}+ to get{' '}
+                    <strong>{formatNzd(CHRISTMAS_OFFER.discountNzd)} off</strong> (Christmas offer).
+                  </span>
                 </div>
               )}
               <div className="flex justify-between border-t border-[#E3E3E3] pt-2.5 text-sm font-medium text-[#111318]">

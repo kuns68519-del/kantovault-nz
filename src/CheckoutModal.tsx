@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, ArrowLeft, BadgeCheck, CreditCard, Loader2, Lock, ShieldCheck, Truck, Wrench, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, BadgeCheck, CreditCard, Gift, Loader2, Lock, ShieldCheck, Truck, Wrench, X } from 'lucide-react';
 import { CartItem } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
+import { CHRISTMAS_OFFER, christmasOfferFor } from './offer';
 import { sendEvent } from './tracker';
 import { isBeauty, isHeatPump } from './productUtils';
 
@@ -134,7 +135,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
     subtotal === 0 || subtotal >= STORE_CONFIG.shipping.freeThresholdNzd
       ? 0
       : STORE_CONFIG.shipping.flatRateNzd;
-  const total = subtotal + shipping;
+  const offer = christmasOfferFor(items);
+  const total = Math.max(0, subtotal - offer.discountNzd) + shipping;
   const hasHeatPump = items.some((i) => isHeatPump(i.product));
   const hasBeauty = items.some((i) => isBeauty(i.product));
   const beautyBrands = Array.from(
@@ -396,6 +398,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                     <div className="flex justify-between font-medium text-[#B91C1C]">
                       <span>You save ({DISCOUNT_PERCENT}% off sale)</span>
                       <span className="kv-price">{formatNzd(savings)}</span>
+                    </div>
+                  )}
+                  {offer.discountNzd > 0 && (
+                    <div className="flex justify-between font-medium text-[#B91C1C]">
+                      <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name}</span>
+                      <span className="kv-price">−{formatNzd(offer.discountNzd)}</span>
                     </div>
                   )}
                   <div className="flex justify-between border-t border-[#E3E3E3] pt-2.5 text-sm font-medium text-[#111318]">

@@ -17,6 +17,9 @@ import {
 } from 'lucide-react';
 import { STORE_CONFIG } from './storeConfig';
 import { DISCOUNT_PERCENT } from './products';
+import { CHRISTMAS_OFFER } from './offer';
+
+const formatNzdPlain = (n: number) => `NZ$${n.toLocaleString('en-NZ')}`;
 
 export type PolicySlug = '/about' | '/shipping-returns' | '/privacy' | '/terms' | '/contact';
 
@@ -571,8 +574,7 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
               <p>
                 All prices listed on {STORE_CONFIG.domain} are in{' '}
                 <strong>New Zealand Dollars (NZD)</strong> with no hidden overseas import duties or
-                payment surcharges. {STORE_CONFIG.storeName} is not registered for New Zealand GST,
-                so no GST is charged on any order. Shipping fees (free for orders NZ$
+                payment surcharges. Shipping fees (free for orders NZ$
                 {STORE_CONFIG.shipping.freeThresholdNzd}+ or flat NZ$
                 {STORE_CONFIG.shipping.flatRateNzd}.00 under NZ$
                 {STORE_CONFIG.shipping.freeThresholdNzd}) are shown clearly before order
@@ -582,6 +584,16 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 <strong>{DISCOUNT_PERCENT}% off sale:</strong> where a product shows a
                 struck-through regular price alongside a sale price, the displayed sale price is
                 the price charged for your order. No discount code is required.
+              </p>
+              <p id="christmas-offer">
+                <strong>{CHRISTMAS_OFFER.name} ({formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} off):</strong> from 19 December
+                2026 until 11:59 PM NZDT on {CHRISTMAS_OFFER.endLabel}, orders that include at least{' '}
+                {CHRISTMAS_OFFER.minItems} items each priced {formatNzdPlain(CHRISTMAS_OFFER.minItemPriceNzd)} or more (sale
+                price, per item) receive {formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} off the order total. Two units of the
+                same product qualify. The discount is applied automatically at checkout, once per order, and is
+                not exchangeable for cash. If an item from a discounted order is returned and the remaining items
+                no longer meet the offer conditions, the {formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} discount is deducted from
+                the refund. This does not affect your rights under the Consumer Guarantees Act.
               </p>
             </section>
 

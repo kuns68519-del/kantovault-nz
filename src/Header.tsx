@@ -4,6 +4,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Plus, ShoppingBag,
 import { formatNzd, DISCOUNT_PERCENT } from './products';
 import { APPLIANCE_ERA, BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
 import { pathForEra } from './collections';
+import { CHRISTMAS_OFFER_TEXT, isChristmasOfferActive } from './offer';
 
 interface HeaderProps {
   cartCount: number;
@@ -18,6 +19,7 @@ interface HeaderProps {
 }
 
 const ANNOUNCEMENTS = [
+  ...(isChristmasOfferActive() ? [`Christmas offer: ${CHRISTMAS_OFFER_TEXT}`] : []),
   'Free tracked NZ delivery on orders NZ$100+',
   `${DISCOUNT_PERCENT}% off heat pumps, beauty tech & home appliances`,
   'Secure card checkout · NZD pricing · No hidden fees',

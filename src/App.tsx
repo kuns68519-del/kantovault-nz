@@ -15,6 +15,7 @@ import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
 import { CookieBanner } from './CookieBanner';
 import { CollectionIntro } from './CollectionIntro';
+import { ChristmasBanner } from './ChristmasBanner';
 import { collectionForPath, pathForEra } from './collections';
 import { FilterDrawer, PRICE_TIER_OPTIONS, eraFilterLabel } from './FilterDrawer';
 import { sendEvent, startHeartbeat, trackPageView } from './tracker';
@@ -499,6 +500,7 @@ export function App() {
           </section>
         ) : (
           <>
+            <ChristmasBanner onNavigate={navigate} />
             {matchedCollection ? (
               <CollectionIntro
                 collection={matchedCollection}
