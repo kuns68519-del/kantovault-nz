@@ -428,6 +428,19 @@ ${feedItems.join('\n')}
           minDays: STORE_CONFIG.shipping.transitDaysMin,
           maxDays: STORE_CONFIG.shipping.transitDaysMax,
         },
+        // Order-level promotions applied by the checkout server (same rule as src/offer.ts)
+        promotions: [
+          {
+            id: 'christmas-2026',
+            name: STORE_CONFIG.christmasOffer.name,
+            type: 'fixed_amount_min_items',
+            amountOff: STORE_CONFIG.christmasOffer.discountNzd,
+            minItemPrice: STORE_CONFIG.christmasOffer.minItemPriceNzd,
+            minItems: STORE_CONFIG.christmasOffer.minItems,
+            start: STORE_CONFIG.christmasOffer.start,
+            end: STORE_CONFIG.christmasOffer.end,
+          },
+        ],
         products: PRODUCTS.map((p) => ({
           id: p.id,
           name: p.name,
