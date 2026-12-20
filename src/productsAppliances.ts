@@ -183,15 +183,11 @@ export const APPLIANCE_PRODUCTS: Product[] = [
     "imageUrl": "/home/kv-ha-midea-portasplit-portable-split-air-01.webp",
     "gallery": [
       "/home/kv-ha-midea-portasplit-portable-split-air-01.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-02.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-03.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-04.webp"
+      "/home/kv-ha-midea-portasplit-portable-split-air-02.webp"
     ],
     "feedGallery": [
       "/home/kv-ha-midea-portasplit-portable-split-air-01.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-02.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-03.webp",
-      "/home/kv-ha-midea-portasplit-portable-split-air-04.webp"
+      "/home/kv-ha-midea-portasplit-portable-split-air-02.webp"
     ]
   },
   {
@@ -1615,17 +1611,11 @@ export const APPLIANCE_PRODUCTS: Product[] = [
       }
     ],
     "condition": "Brand New • Genuine Krups",
-    "imageUrl": "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-01.webp",
+    "imageUrl": "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-04.webp",
     "gallery": [
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-01.webp",
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-02.jpg",
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-03.jpg",
       "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-04.webp"
     ],
     "feedGallery": [
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-01.webp",
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-02.jpg",
-      "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-03.jpg",
       "/home/kv-ha-krups-prepandcook-xl-hp60a1-multifunction-04.webp"
     ]
   },
@@ -5005,12 +4995,10 @@ export const APPLIANCE_PRODUCTS: Product[] = [
     "condition": "Brand New • Genuine Ring",
     "imageUrl": "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-01.jpg",
     "gallery": [
-      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-01.jpg",
-      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-02.jpg"
+      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-01.jpg"
     ],
     "feedGallery": [
-      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-01.jpg",
-      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-02.jpg"
+      "/home/kv-ha-ring-outdoor-camera-battery-2nd-generation-01.jpg"
     ]
   },
   {
@@ -11209,12 +11197,10 @@ export const APPLIANCE_PRODUCTS: Product[] = [
     "condition": "Brand New • Genuine AEG",
     "imageUrl": "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-01.jpg",
     "gallery": [
-      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-01.jpg",
-      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-02.jpg"
+      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-01.jpg"
     ],
     "feedGallery": [
-      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-01.jpg",
-      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-02.jpg"
+      "/home/kv-ha-aeg-cx7-2-45an-cordless-vacuum-cleaner-01.jpg"
     ]
   },
   {
@@ -11737,12 +11723,10 @@ export const APPLIANCE_PRODUCTS: Product[] = [
     "condition": "Brand New • Genuine AEG",
     "imageUrl": "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-01.jpg",
     "gallery": [
-      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-01.jpg",
-      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-02.jpg"
+      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-01.jpg"
     ],
     "feedGallery": [
-      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-01.jpg",
-      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-02.jpg"
+      "/home/kv-ha-aeg-cx7-2-45mo-vacuum-cleaner-01.jpg"
     ]
   },
   {
