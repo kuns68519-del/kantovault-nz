@@ -94,7 +94,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
 
       const homeTitle = `${STORE_CONFIG.storeName} — Heat Pumps, Beauty Tech & Home Appliances NZ`;
       const homeDescription =
-        'Shop Daikin heat pumps & air conditioning (supply only), genuine premium beauty tech from NuFACE, FOREO, LYMA and Therabody, and home appliances & smart home from Bosch, Liebherr, Samsung, LG, Dyson and KitchenAid — in New Zealand. 30% off, transparent NZD pricing and nationwide delivery from Auckland.';
+        'Shop Daikin heat pumps & air conditioning (supply only), genuine premium beauty tech from NuFACE, FOREO, LYMA and Therabody, and home appliances & smart home from Bosch, Liebherr, Samsung, LG, Dyson and KitchenAid — in New Zealand. 10% off, transparent NZD pricing and nationwide delivery from Auckland.';
       const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
       const ogImage = `${base}${ogProduct.imageUrl}`;
 
