@@ -1,13 +1,13 @@
 // AUTO-GENERATED product catalogue.
 // Heat pumps: Daikin, supply only. Beauty: NuFACE (productsBeauty.ts) + other beauty-tech brands (productsSkincare.ts).
 // Home appliances & smart home: productsAppliances.ts.
-// Prices: priceNzd = sale price (30% off), compareAtNzd = regular price.
+// Prices: compareAtNzd = regular price; priceNzd is recalculated in PRODUCTS below as regular price − DISCOUNT_PERCENT.
 import { Era, Product, ProductCategory } from './types';
 import { BEAUTY_PRODUCTS } from './productsBeauty';
 import { SKINCARE_PRODUCTS } from './productsSkincare';
 import { APPLIANCE_PRODUCTS } from './productsAppliances';
 
-export const DISCOUNT_PERCENT = 30;
+export const DISCOUNT_PERCENT = 10;
 
 export const HEAT_PUMP_PRODUCTS: Product[] = [
   {
@@ -4940,7 +4940,13 @@ export const HEAT_PUMP_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = [...HEAT_PUMP_PRODUCTS, ...BEAUTY_PRODUCTS, ...SKINCARE_PRODUCTS, ...APPLIANCE_PRODUCTS];
+// Selling price = regular price minus DISCOUNT_PERCENT (applied here so the site, checkout, JSON-LD and the GMC feed all agree).
+const withStoreDiscount = (p: Product): Product => ({
+  ...p,
+  priceNzd: Math.round((p.compareAtNzd * (100 - DISCOUNT_PERCENT)) / 100),
+});
+
+export const PRODUCTS: Product[] = [...HEAT_PUMP_PRODUCTS, ...BEAUTY_PRODUCTS, ...SKINCARE_PRODUCTS, ...APPLIANCE_PRODUCTS].map(withStoreDiscount);
 
 export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV Systems","Beauty Tech & Skincare","Home Appliances & Smart Home"];
 

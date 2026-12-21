@@ -66,7 +66,7 @@ export interface Product {
   mpn: string;
   /** Manufacturer barcode (GTIN/UPC/EAN), when known. */
   gtin?: string;
-  /** Selling price in NZD (already 30% off the regular price). Used for cart, checkout, JSON-LD and the GMC feed. */
+  /** Selling price in NZD (regular price minus DISCOUNT_PERCENT). Used for cart, checkout, JSON-LD and the GMC feed. */
   priceNzd: number;
   /** Regular (pre-discount) price in NZD — shown struck-through on the website only. */
   compareAtNzd: number;
