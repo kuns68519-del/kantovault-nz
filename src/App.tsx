@@ -14,6 +14,7 @@ import { CheckoutSuccess } from './CheckoutSuccess';
 import { TrustSection } from './TrustSection';
 import { Footer } from './Footer';
 import { CookieBanner } from './CookieBanner';
+import { STORE_CONFIG } from './storeConfig';
 import { CollectionIntro } from './CollectionIntro';
 import { ChristmasBanner } from './ChristmasBanner';
 import { collectionForPath, pathForEra } from './collections';
@@ -95,6 +96,18 @@ export function App() {
 
   // Analytics: heartbeat while the tab is visible
   useEffect(() => startHeartbeat(), []);
+
+  // Google Ads tag validation: /?kv_tag_test=1 fires the Purchase conversion event with value 0.
+  // Visitors who didn't come from an ad click are never attributed, so this only validates the tag
+  // (it does not add conversions or value to Google Ads reports).
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('kv_tag_test') !== '1') return;
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag !== 'function') return;
+    for (const sendTo of STORE_CONFIG.googleAds.purchaseSendTo) {
+      gtag('event', 'conversion', { send_to: sendTo, value: 0, currency: 'NZD', transaction_id: `TAGTEST-${Date.now()}` });
+    }
+  }, []);
 
   // Category landing pages: the URL decides the catalogue filter and the page title
   const prevPathRef = useRef(loc.path);
