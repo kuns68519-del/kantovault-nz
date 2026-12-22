@@ -3,7 +3,7 @@ import type { CartItem, Product } from './types';
 
 export const CHRISTMAS_OFFER = STORE_CONFIG.christmasOffer;
 
-/** e.g. "NZ$120 off when you buy 2 items priced NZ$500+ each" */
+/** e.g. "NZ$180 off when you buy 2 items priced NZ$500+ each" */
 export const CHRISTMAS_OFFER_TEXT = `NZ$${CHRISTMAS_OFFER.discountNzd} off when you buy ${CHRISTMAS_OFFER.minItems} items priced NZ$${CHRISTMAS_OFFER.minItemPriceNzd}+ each`;
 
 export function isChristmasOfferActive(now: number = Date.now()): boolean {

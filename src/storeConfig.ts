@@ -40,11 +40,11 @@ export const STORE_CONFIG = {
     // Purchase conversion action "Achat" in account 683-823-5874
     purchaseSendTo: ['AW-18645096148/SbABCPuNmtAdENSt1rpF'],
   },
-  // Christmas offer: NZ$120 off an order containing at least 2 items priced NZ$500+ each (once per order).
+  // Christmas offer: NZ$180 off an order containing at least 2 items priced NZ$500+ each (once per order).
   // Also published in checkout-catalog.json so the checkout server applies exactly the same rule.
   christmasOffer: {
     name: 'Christmas Offer',
-    discountNzd: 120,
+    discountNzd: 180,
     minItemPriceNzd: 500,
     minItems: 2,
     start: '2026-12-19T00:00:00+13:00',
