@@ -4953,5 +4953,6 @@ export const ERAS: Era[] = ["Split System Heat Pumps","Multi-Split Systems","VRV
 export const CATEGORIES: ProductCategory[] = ["Alira X Series","Cora Series","Lite Series","DTXF-T Series","Floor Standing","XL Premium Series","Multi Outdoor Units","Multi Indoor Units","VRV IV-S Outdoor","Microcurrent Devices","LED Light Therapy","Facial Devices","Body & Wellness","Device Attachments","Skincare","Fridges & Freezers","Kitchen Machines","Smart Home & Audio","Vacuum Cleaners","Robot Vacuums","Microwaves","Air Fryers","Air Treatment","Laundry & Ironing","Coffee Machines","Built-in Appliances","Computer Accessories","Lighting"];
 
 export function formatNzd(amount: number): string {
-  return `NZ$${amount.toLocaleString('en-NZ')}`;
+  const cents = Math.round(amount * 100) % 100 !== 0;
+  return `NZ$${amount.toLocaleString('en-NZ', cents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : undefined)}`;
 }

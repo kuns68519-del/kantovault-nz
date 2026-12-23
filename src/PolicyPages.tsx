@@ -19,7 +19,6 @@ import { STORE_CONFIG } from './storeConfig';
 import { DISCOUNT_PERCENT } from './products';
 import { CHRISTMAS_OFFER } from './offer';
 
-const formatNzdPlain = (n: number) => `NZ$${n.toLocaleString('en-NZ')}`;
 
 export type PolicySlug = '/about' | '/shipping-returns' | '/privacy' | '/terms' | '/contact';
 
@@ -589,14 +588,15 @@ export const PolicyPages: React.FC<PolicyPagesProps> = ({ path, onNavigate }) =>
                 the price charged for your order. No discount code is required.
               </p>
               <p id="christmas-offer">
-                <strong>{CHRISTMAS_OFFER.name} ({formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} off):</strong> from 19 December
-                2026 until 11:59 PM NZDT on {CHRISTMAS_OFFER.endLabel}, orders that include at least{' '}
-                {CHRISTMAS_OFFER.minItems} items each priced {formatNzdPlain(CHRISTMAS_OFFER.minItemPriceNzd)} or more (sale
-                price, per item) receive {formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} off the order total. Two units of the
-                same product qualify. The discount is applied automatically at checkout, once per order, and is
-                not exchangeable for cash. If an item from a discounted order is returned and the remaining items
-                no longer meet the offer conditions, the {formatNzdPlain(CHRISTMAS_OFFER.discountNzd)} discount is deducted from
-                the refund. This does not affect your rights under the Consumer Guarantees Act.
+                <strong>{CHRISTMAS_OFFER.name} (extra {CHRISTMAS_OFFER.percentOff}% off):</strong> from 19 December
+                2026 until 11:59 PM NZDT on {CHRISTMAS_OFFER.endLabel}, orders containing{' '}
+                {CHRISTMAS_OFFER.minItems} or more items receive an additional {CHRISTMAS_OFFER.percentOff}% off the
+                merchandise subtotal, calculated on the displayed sale prices. Shipping charges are excluded. Two
+                units of the same product qualify. The discount is applied automatically at checkout, once per
+                order, cannot be combined with any other promotion and is not exchangeable for cash. If items from
+                a discounted order are returned and fewer than {CHRISTMAS_OFFER.minItems} items remain, the refund
+                is calculated on the discounted price paid and the bundle discount on the remaining item is
+                deducted from the refund. This does not affect your rights under the Consumer Guarantees Act.
               </p>
             </section>
 

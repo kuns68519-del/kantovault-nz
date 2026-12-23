@@ -229,7 +229,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               )}
               {offer.discountNzd > 0 && (
                 <div className="flex justify-between font-medium text-[#B91C1C]">
-                  <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name}</span>
+                  <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name} (extra {CHRISTMAS_OFFER.percentOff}%)</span>
                   <span className="kv-price">−{formatNzd(offer.discountNzd)}</span>
                 </div>
               )}
@@ -237,8 +237,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div className="flex items-start gap-1.5 bg-[#FBF6EC] px-2.5 py-2 text-[11px] text-[#0B0B0C]">
                   <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B91C1C]" />
                   <span>
-                    Add {offer.unitsNeeded} more item{offer.unitsNeeded > 1 ? 's' : ''} priced {formatNzd(CHRISTMAS_OFFER.minItemPriceNzd)}+ to get{' '}
-                    <strong>{formatNzd(CHRISTMAS_OFFER.discountNzd)} off</strong> (Christmas offer).
+                    Add {offer.unitsNeeded} more item{offer.unitsNeeded > 1 ? 's' : ''} to your bag and save an{' '}
+                    <strong>extra {CHRISTMAS_OFFER.percentOff}% on your entire order</strong> ({CHRISTMAS_OFFER.name}).
                   </span>
                 </div>
               )}

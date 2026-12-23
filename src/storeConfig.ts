@@ -40,12 +40,13 @@ export const STORE_CONFIG = {
     // Purchase conversion action "Achat" in account 479-763-4533
     purchaseSendTo: ['AW-18650338679/TqxVCNGVl9IdEPeqlr1F'],
   },
-  // Christmas offer: NZ$180 off an order containing at least 2 items priced NZ$500+ each (once per order).
+  // Christmas Bundle Offer: an extra 30% off the order (merchandise subtotal) when the bag holds 2 or more items.
   // Also published in checkout-catalog.json so the checkout server applies exactly the same rule.
   christmasOffer: {
-    name: 'Christmas Offer',
-    discountNzd: 180,
-    minItemPriceNzd: 500,
+    name: 'Christmas Bundle Offer',
+    /** Extra percentage off the merchandise subtotal (shipping excluded) once the bag holds minItems or more items */
+    percentOff: 30,
+    minItemPriceNzd: 0,
     minItems: 2,
     start: '2026-12-19T00:00:00+13:00',
     end: '2026-12-26T23:59:59+13:00',

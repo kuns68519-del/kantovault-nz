@@ -375,8 +375,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="mt-3 flex items-start gap-2 border border-[#C9922B]/40 bg-[#FBF6EC] px-3 py-2.5 text-[13px] text-[#0B0B0C]">
               <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" strokeWidth={1.75} />
               <span>
-                <strong>Christmas offer:</strong> {CHRISTMAS_OFFER_TEXT}. Add another item priced{' '}
-                {formatNzd(CHRISTMAS_OFFER.minItemPriceNzd)}+ to your bag and the discount applies automatically at checkout.
+                <strong>{CHRISTMAS_OFFER.name}:</strong> {CHRISTMAS_OFFER_TEXT}. Add one more item to your bag and
+                the extra {CHRISTMAS_OFFER.percentOff}% is applied automatically at checkout.
               </span>
             </div>
           )}

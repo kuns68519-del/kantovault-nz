@@ -402,7 +402,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                   )}
                   {offer.discountNzd > 0 && (
                     <div className="flex justify-between font-medium text-[#B91C1C]">
-                      <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name}</span>
+                      <span className="inline-flex items-center gap-1.5"><Gift className="h-3.5 w-3.5" /> {CHRISTMAS_OFFER.name} (extra {CHRISTMAS_OFFER.percentOff}%)</span>
                       <span className="kv-price">−{formatNzd(offer.discountNzd)}</span>
                     </div>
                   )}
