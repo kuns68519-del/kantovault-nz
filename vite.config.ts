@@ -431,10 +431,10 @@ ${feedItems.join('\n')}
         // Order-level promotions applied by the checkout server (same rule as src/offer.ts)
         promotions: [
           {
-            id: 'christmas-2026',
+            id: 'christmas-bundle-2026',
             name: STORE_CONFIG.christmasOffer.name,
-            type: 'fixed_amount_min_items',
-            amountOff: STORE_CONFIG.christmasOffer.discountNzd,
+            type: 'percent_min_items',
+            percentOff: STORE_CONFIG.christmasOffer.percentOff,
             minItemPrice: STORE_CONFIG.christmasOffer.minItemPriceNzd,
             minItems: STORE_CONFIG.christmasOffer.minItems,
             start: STORE_CONFIG.christmasOffer.start,
