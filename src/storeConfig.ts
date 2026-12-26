@@ -36,9 +36,9 @@ export const STORE_CONFIG = {
   adminApiUrl: 'https://kantovault-admin.vercel.app',
   googleAds: {
     // Google tag ID configured in index.html ("KantoVault NZ Google Ads account", 527-218-7991)
-    ids: ['AW-18656803754'],
+    ids: ['AW-18657203108'],
     // Purchase conversion action "Achat" in account 527-218-7991
-    purchaseSendTo: ['AW-18656803754/zgBbCLbn2NQdEKr3oMBF'],
+    purchaseSendTo: ['AW-18657203108/PWmdCI-08NQdEKSnucBF'],
   },
   // Christmas Bundle Offer: an extra 30% off the order (merchandise subtotal) when the bag holds 2 or more items.
   // Also published in checkout-catalog.json so the checkout server applies exactly the same rule.
