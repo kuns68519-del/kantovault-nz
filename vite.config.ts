@@ -5,8 +5,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { PRODUCTS } from './src/products';
 import { STORE_CONFIG } from './src/storeConfig';
-import { COLLECTIONS } from './src/collections';
-import { matchesEraFilter } from './src/productUtils';
+import { COLLECTIONS, ALL_APPLIANCES_PATH } from './src/collections';
+import { groupForProduct, matchesGroupFilter } from './src/productUtils';
 
 function escapeHtml(value: string): string {
   return value
@@ -92,10 +92,9 @@ function kantovaultGmcSeoPlugin(): Plugin {
         ],
       };
 
-      const homeTitle = `${STORE_CONFIG.storeName} — Heat Pumps, Beauty Tech & Home Appliances NZ`;
-      const homeDescription =
-        'Shop Daikin heat pumps & air conditioning (supply only), genuine premium beauty tech from NuFACE, FOREO, LYMA and Therabody, and home appliances & smart home from Bosch, Liebherr, Samsung, LG, Dyson and KitchenAid — in New Zealand. 10% off, transparent NZD pricing and nationwide delivery from Auckland.';
-      const ogProduct = PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS[0];
+      const homeTitle = STORE_CONFIG.homeTitle;
+      const homeDescription = STORE_CONFIG.homeDescription;
+      const ogProduct = PRODUCTS.find((p) => p.id === 'kv-ha-bosch-kin86add0-fridge-freezer') ?? PRODUCTS[0];
       const ogImage = `${base}${ogProduct.imageUrl}`;
 
       const homeExtraHead = [
@@ -248,12 +247,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'about',
           title: `About Us — ${STORE_CONFIG.storeName}`,
-          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of Daikin heat pumps & air conditioning (supply only) , genuine premium beauty tech & skincare and home appliances & smart home from leading brands, with nationwide NZ delivery and local customer care.`,
+          description: `Learn about ${STORE_CONFIG.legalName} in Grey Lynn, Auckland — independent New Zealand retailer of home appliances & smart home from leading brands, with nationwide NZ delivery and local customer care.`,
         },
         {
           slug: 'shipping-returns',
           title: `Shipping & Returns Policy — ${STORE_CONFIG.storeName}`,
-          description: `Nationwide New Zealand delivery by tracked courier/freight (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+) from Auckland, ${STORE_CONFIG.returns.windowDays}-day returns on unused, uninstalled heat pumps, and unopened, sealed beauty tech & skincare.`,
+          description: `Nationwide New Zealand delivery by tracked courier/freight (free on orders NZ$${STORE_CONFIG.shipping.freeThresholdNzd}+) from Auckland, and ${STORE_CONFIG.returns.windowDays}-day returns on unused, uninstalled items in original packaging.`,
         },
         {
           slug: 'privacy',
@@ -263,7 +262,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
         {
           slug: 'terms',
           title: `Terms of Service — ${STORE_CONFIG.storeName}`,
-          description: `Terms of Service, heat pump supply-only and licensed installation terms, beauty tech & skincare terms, transparent NZD sale pricing, secure card payments via Stripe, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
+          description: `Terms of Service, home appliance & smart home terms, transparent NZD sale pricing, secure card payments via Stripe, and NZ Consumer Guarantees Act notice for ${STORE_CONFIG.storeName}.`,
         },
         {
           slug: 'contact',
@@ -283,10 +282,19 @@ function kantovaultGmcSeoPlugin(): Plugin {
         );
       }
 
-      // 2b. Category landing pages (/heat-pumps, /beauty-tech, /home-appliances)
+      // 2b. Category landing pages (/home-appliances + one page per category group, see src/collections.ts)
+      const allAppliancesCollection = COLLECTIONS.find((c) => c.path === ALL_APPLIANCES_PATH);
       for (const c of COLLECTIONS) {
         const canonicalUrl = `${base}${c.path}`;
-        const items = PRODUCTS.filter((p) => matchesEraFilter(p, c.era));
+        const items = PRODUCTS.filter((p) => matchesGroupFilter(p, c.group));
+        // Group pages sit under the all-appliances page in the breadcrumb trail
+        const breadcrumbTrail = [
+          { name: 'Home', item: `${base}/` },
+          ...(c.group !== 'All' && allAppliancesCollection
+            ? [{ name: allAppliancesCollection.title, item: `${base}${allAppliancesCollection.path}` }]
+            : []),
+          { name: c.title, item: canonicalUrl },
+        ];
         const collectionJsonLd = {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
@@ -296,10 +304,12 @@ function kantovaultGmcSeoPlugin(): Plugin {
           isPartOf: { '@type': 'WebSite', name: STORE_CONFIG.storeName, url: `${base}/` },
           breadcrumb: {
             '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-              { '@type': 'ListItem', position: 2, name: c.title, item: canonicalUrl },
-            ],
+            itemListElement: breadcrumbTrail.map((b, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: b.name,
+              item: b.item,
+            })),
           },
           mainEntity: {
             '@type': 'ItemList',
@@ -339,6 +349,8 @@ function kantovaultGmcSeoPlugin(): Plugin {
       }
 
       // 3. Google Merchant Center RSS 2.0 XML Product Feed (/merchant-feed.xml)
+      // product_type: Home Appliances > {category group} > {sub-category}
+      const productTypeFor = (p: (typeof PRODUCTS)[number]) => `Home Appliances > ${groupForProduct(p)} > ${p.category}`;
       const feedItems: string[] = [];
       for (const p of PRODUCTS) {
         const shippingFee =
@@ -366,10 +378,10 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>${escapeXml(p.brand)}</g:brand>${v.sku ? `\n      <g:mpn>${escapeXml(v.sku)}</g:mpn>` : ''}${v.gtin ? `\n      <g:gtin>${escapeXml(v.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}
+      <g:brand>${escapeXml(p.brand)}</g:brand>${v.sku ? `\n      <g:mpn>${escapeXml(v.sku)}</g:mpn>` : ''}${v.gtin ? `\n      <g:gtin>${escapeXml(v.gtin)}</g:gtin>` : ''}
       <g:color>${escapeXml(v.name)}</g:color>
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
-      <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
+      <g:product_type>${escapeXml(productTypeFor(p))}</g:product_type>
       <g:shipping>
         <g:country>NZ</g:country>
         <g:service>Tracked NZ Courier</g:service>
@@ -394,9 +406,9 @@ function kantovaultGmcSeoPlugin(): Plugin {
       <g:availability>${availability}</g:availability>
       <g:price>${p.priceNzd}.00 NZD</g:price>
       <g:condition>new</g:condition>
-      <g:brand>${escapeXml(p.brand)}</g:brand>${p.mpn ? `\n      <g:mpn>${escapeXml(p.mpn)}</g:mpn>` : ''}${p.gtin ? `\n      <g:gtin>${escapeXml(p.gtin)}</g:gtin>` : ''}${p.era === 'Split System Heat Pumps' ? `\n      <g:is_bundle>yes</g:is_bundle>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
+      <g:brand>${escapeXml(p.brand)}</g:brand>${p.mpn ? `\n      <g:mpn>${escapeXml(p.mpn)}</g:mpn>` : ''}${p.gtin ? `\n      <g:gtin>${escapeXml(p.gtin)}</g:gtin>` : ''}${p.color ? `\n      <g:color>${escapeXml(p.color)}</g:color>` : ''}
       <g:google_product_category>${escapeXml(p.googleCategory)}</g:google_product_category>
-      <g:product_type>${escapeXml(`${p.era} > ${p.category}`)}</g:product_type>
+      <g:product_type>${escapeXml(productTypeFor(p))}</g:product_type>
       <g:shipping>
         <g:country>NZ</g:country>
         <g:service>Tracked NZ Courier</g:service>
@@ -411,7 +423,7 @@ function kantovaultGmcSeoPlugin(): Plugin {
   <channel>
     <title>${escapeXml(STORE_CONFIG.storeName)} Product Feed</title>
     <link>${escapeXml(base)}</link>
-    <description>Daikin heat pumps &amp; air conditioning (supply only), genuine premium beauty tech &amp; skincare and home appliances &amp; smart home, delivered nationwide in New Zealand from Auckland.</description>
+    <description>Home appliances &amp; smart home — fridges &amp; freezers, kitchen appliances, vacuums, smart home &amp; security, and laundry &amp; air care — delivered nationwide in New Zealand from Auckland.</description>
 ${feedItems.join('\n')}
   </channel>
 </rss>

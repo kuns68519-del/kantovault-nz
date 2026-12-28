@@ -2,6 +2,15 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/heat-pumps", "destination": "/home-appliances", "permanent": true },
+    { "source": "/heat-pumps/:path*", "destination": "/home-appliances", "permanent": true },
+    { "source": "/beauty-tech", "destination": "/home-appliances", "permanent": true },
+    { "source": "/beauty-tech/:path*", "destination": "/home-appliances", "permanent": true },
+    { "source": "/product/:id(kv-hp-.*)", "destination": "/home-appliances", "permanent": true },
+    { "source": "/product/:id(kv-nf-.*)", "destination": "/home-appliances", "permanent": true },
+    { "source": "/product/:id(kv-sk-.*)", "destination": "/home-appliances", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/admin", "destination": "https://kantovault-admin.vercel.app/admin" },
     { "source": "/admin/:path*", "destination": "https://kantovault-admin.vercel.app/admin/:path*" },

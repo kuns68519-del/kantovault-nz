@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "KantoVault NZ — Daikin Heat Pumps & Air Conditioning (supply only) for New Zealand",
+  "description": "KantoVault NZ: Home Appliances & Smart Home, NZ-wide delivery from Auckland",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
