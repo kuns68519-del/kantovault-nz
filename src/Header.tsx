@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
 import { ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Plus, ShoppingBag, X } from 'lucide-react';
 import { formatNzd, DISCOUNT_PERCENT } from './products';
-import { APPLIANCE_ERA, BEAUTY_ERA, ERA_NAV_LABELS, EraFilter, HEAT_PUMP_ERAS } from './productUtils';
-import { pathForEra } from './collections';
+import { ALL_APPLIANCES_PATH, GROUP_COLLECTIONS } from './collections';
+import { getGroupInfo } from './productUtils';
 import { CHRISTMAS_OFFER_TEXT, isChristmasOfferActive } from './offer';
 
 interface HeaderProps {
@@ -15,13 +15,12 @@ interface HeaderProps {
   onNavigate: (path: string) => void;
   onToggleWatchlistFilter: () => void;
   onOpenCart: () => void;
-  onSelectEra: (era: EraFilter) => void;
 }
 
 const ANNOUNCEMENTS = [
   ...(isChristmasOfferActive() ? [`Christmas offer: ${CHRISTMAS_OFFER_TEXT}`] : []),
   'Free tracked NZ delivery on orders NZ$100+',
-  `${DISCOUNT_PERCENT}% off heat pumps, beauty tech & home appliances`,
+  `${DISCOUNT_PERCENT}% off home appliances & smart home`,
   'Secure card checkout · NZD pricing · No hidden fees',
 ];
 
@@ -80,10 +79,9 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
   onToggleWatchlistFilter,
   onOpenCart,
-  onSelectEra,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileHeatOpen, setMobileHeatOpen] = useState(false);
+  const [mobileShopOpen, setMobileShopOpen] = useState(true);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -94,14 +92,13 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
 
-  const goHomeAndScroll = (era?: EraFilter) => {
+  const goTo = (path: string) => {
     setMobileOpen(false);
-    const target = era !== undefined ? pathForEra(era) : undefined;
-    if (target) {
-      onNavigate(target);
-      return;
-    }
-    if (era !== undefined) onSelectEra(era);
+    onNavigate(path);
+  };
+
+  const goHomeAndScroll = () => {
+    setMobileOpen(false);
     onNavigate('/');
     window.setTimeout(() => {
       document.getElementById('vault-catalog')?.scrollIntoView({ behavior: 'smooth' });
@@ -126,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
       <span className="flex flex-col leading-none">
         <span className="text-[19px] font-medium uppercase tracking-[0.14em] text-[#0B0B0C]">KantoVault</span>
         <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#6B6B6B] sm:block">
-          Climate · Beauty · Home
+          Home · Kitchen · Smart Home
         </span>
       </span>
     </a>
@@ -156,47 +153,43 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Desktop nav */}
             <nav className="hidden flex-1 items-center gap-8 pl-12 lg:flex" aria-label="Main">
-              <button type="button" onClick={() => goHomeAndScroll('All')} className={navItem}>
-                Shop All
-              </button>
               <div className="group relative">
-                <button
-                  type="button"
-                  onClick={() => goHomeAndScroll('Heat Pumps')}
+                <a
+                  href={ALL_APPLIANCES_PATH}
+                  onClick={linkTo(ALL_APPLIANCES_PATH)}
                   className={`${navItem} inline-flex items-center gap-1`}
                   aria-haspopup="true"
                 >
-                  Heat Pumps
+                  Shop All
                   <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
-                </button>
+                </a>
                 <div className="invisible absolute left-0 top-full z-50 pt-5 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="w-56 border border-[#E3E3E3] bg-white py-2">
-                    <button
-                      type="button"
-                      onClick={() => goHomeAndScroll('Heat Pumps')}
+                  <div className="w-64 border border-[#E3E3E3] bg-white py-2">
+                    <a
+                      href={ALL_APPLIANCES_PATH}
+                      onClick={linkTo(ALL_APPLIANCES_PATH)}
                       className="kv-label block w-full px-5 py-2.5 text-left text-[12px] text-[#0B0B0C] hover:bg-[#F7F7F7]"
                     >
-                      All Heat Pumps
-                    </button>
-                    {HEAT_PUMP_ERAS.map((era) => (
-                      <button
-                        key={era}
-                        type="button"
-                        onClick={() => goHomeAndScroll(era)}
+                      All Home Appliances
+                    </a>
+                    {GROUP_COLLECTIONS.map((c) => (
+                      <a
+                        key={c.path}
+                        href={c.path}
+                        onClick={linkTo(c.path)}
                         className="kv-label block w-full px-5 py-2.5 text-left text-[12px] text-[#0B0B0C] hover:bg-[#F7F7F7]"
                       >
-                        {ERA_NAV_LABELS[era]}
-                      </button>
+                        {c.title}
+                      </a>
                     ))}
                   </div>
                 </div>
               </div>
-              <button type="button" onClick={() => goHomeAndScroll(BEAUTY_ERA)} className={navItem}>
-                {ERA_NAV_LABELS[BEAUTY_ERA]}
-              </button>
-              <button type="button" onClick={() => goHomeAndScroll(APPLIANCE_ERA)} className={navItem}>
-                {ERA_NAV_LABELS[APPLIANCE_ERA]}
-              </button>
+              {GROUP_COLLECTIONS.map((c) => (
+                <a key={c.path} href={c.path} onClick={linkTo(c.path)} className={`${navItem} hidden whitespace-nowrap 2xl:inline`}>
+                  {getGroupInfo(c.group).navLabel}
+                </a>
+              ))}
               <a href="/about" onClick={linkTo('/about')} className={navItem}>
                 About
               </a>
@@ -275,59 +268,38 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
             <nav className="flex-1 overflow-y-auto px-5 py-2" aria-label="Mobile">
-              <button
-                type="button"
-                onClick={() => goHomeAndScroll('All')}
-                className="kv-label flex w-full items-center justify-between border-b border-[#E3E3E3] py-4 text-left"
-              >
-                Shop All
-              </button>
               <div className="border-b border-[#E3E3E3]">
                 <button
                   type="button"
-                  onClick={() => setMobileHeatOpen((v) => !v)}
+                  onClick={() => setMobileShopOpen((v) => !v)}
                   className="kv-label flex w-full items-center justify-between py-4 text-left"
-                  aria-expanded={mobileHeatOpen}
+                  aria-expanded={mobileShopOpen}
                 >
-                  Heat Pumps
-                  <Plus className={`h-4 w-4 transition-transform ${mobileHeatOpen ? 'rotate-45' : ''}`} strokeWidth={1.5} />
+                  Shop by Category
+                  <Plus className={`h-4 w-4 transition-transform ${mobileShopOpen ? 'rotate-45' : ''}`} strokeWidth={1.5} />
                 </button>
-                {mobileHeatOpen && (
+                {mobileShopOpen && (
                   <div className="pb-3">
                     <button
                       type="button"
-                      onClick={() => goHomeAndScroll('Heat Pumps')}
+                      onClick={() => goTo(ALL_APPLIANCES_PATH)}
                       className="block w-full py-2 pl-3 text-left text-[15px] text-[#3A3A3A]"
                     >
-                      All Heat Pumps
+                      All Home Appliances
                     </button>
-                    {HEAT_PUMP_ERAS.map((era) => (
+                    {GROUP_COLLECTIONS.map((c) => (
                       <button
-                        key={era}
+                        key={c.path}
                         type="button"
-                        onClick={() => goHomeAndScroll(era)}
+                        onClick={() => goTo(c.path)}
                         className="block w-full py-2 pl-3 text-left text-[15px] text-[#3A3A3A]"
                       >
-                        {ERA_NAV_LABELS[era]}
+                        {c.title}
                       </button>
                     ))}
                   </div>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => goHomeAndScroll(BEAUTY_ERA)}
-                className="kv-label flex w-full items-center justify-between border-b border-[#E3E3E3] py-4 text-left"
-              >
-                {ERA_NAV_LABELS[BEAUTY_ERA]}
-              </button>
-              <button
-                type="button"
-                onClick={() => goHomeAndScroll(APPLIANCE_ERA)}
-                className="kv-label flex w-full items-center justify-between border-b border-[#E3E3E3] py-4 text-left"
-              >
-                {ERA_NAV_LABELS[APPLIANCE_ERA]}
-              </button>
               {[
                 ['/about', 'About'],
                 ['/shipping-returns', 'Shipping & Returns'],

@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, ArrowLeft, BadgeCheck, CreditCard, Gift, Loader2, Lock, ShieldCheck, Truck, Wrench, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, BadgeCheck, CreditCard, Gift, Loader2, Lock, ShieldCheck, Truck, X } from 'lucide-react';
 import { CartItem } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 import { CHRISTMAS_OFFER, christmasOfferFor } from './offer';
 import { sendEvent } from './tracker';
-import { isBeauty, isHeatPump } from './productUtils';
 
 // --- Minimal Stripe.js (v3) loader for Embedded Checkout (no npm dependency) ---
 interface EmbeddedCheckoutInstance {
@@ -137,14 +136,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
       : STORE_CONFIG.shipping.flatRateNzd;
   const offer = christmasOfferFor(items);
   const total = Math.max(0, subtotal - offer.discountNzd) + shipping;
-  const hasHeatPump = items.some((i) => isHeatPump(i.product));
-  const hasBeauty = items.some((i) => isBeauty(i.product));
-  const beautyBrands = Array.from(
-    new Set(items.filter((i) => isBeauty(i.product)).map((i) => i.product.brand))
-  );
-  const beautyBrandsLabel =
-    beautyBrands.length === 1 ? beautyBrands[0] : 'brand-name products';
-  const hasAttachment = items.some((i) => i.product.category === 'Device Attachments');
 
   const openPolicy = (policyPath: string) => {
     onClose();
@@ -352,26 +343,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, items, onC
                 </p>
               </div>
 
-              {hasHeatPump && (
-                <div className="flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-3 text-xs text-[#78350F]">
-                  <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
-                  <span>
-                    <strong>Heat pumps are supply only — installation not included.</strong> Heat pumps
-                    must be installed by a licensed refrigeration/air-conditioning technician and
-                    electrician.
-                  </span>
-                </div>
-              )}
-              {hasBeauty && (
-                <div className="flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D]">
-                  <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>
-                    <strong>Genuine {beautyBrandsLabel}.</strong> For hygiene reasons, beauty devices, attachments
-                    and skincare can only be returned unopened and unused.
-                    {hasAttachment ? ' Please check attachment compatibility before ordering.' : ''}
-                  </span>
-                </div>
-              )}
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D]">
+                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                <span>
+                  <strong>Genuine, brand-new products.</strong> Some appliances are European-specification
+                  models — please check the plug type, voltage and specifications on each listing.
+                </span>
+              </div>
             </div>
 
             {/* Right: Summary + Pay */}

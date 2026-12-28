@@ -1,26 +1,7 @@
-export type Era =
-  | 'Split System Heat Pumps'
-  | 'Multi-Split Systems'
-  | 'VRV Systems'
-  | 'Beauty Tech & Skincare'
-  | 'Home Appliances & Smart Home';
+export type Era = 'Home Appliances & Smart Home';
 
+/** Product sub-category. Each one belongs to a top-level category group (see CATEGORY_GROUPS in productUtils.ts). */
 export type ProductCategory =
-  | 'Alira X Series'
-  | 'Cora Series'
-  | 'Lite Series'
-  | 'DTXF-T Series'
-  | 'Floor Standing'
-  | 'XL Premium Series'
-  | 'Multi Outdoor Units'
-  | 'Multi Indoor Units'
-  | 'VRV IV-S Outdoor'
-  | 'Microcurrent Devices'
-  | 'Device Attachments'
-  | 'Skincare'
-  | 'LED Light Therapy'
-  | 'Facial Devices'
-  | 'Body & Wellness'
   | 'Fridges & Freezers'
   | 'Kitchen Machines'
   | 'Smart Home & Audio'
@@ -57,7 +38,7 @@ export interface Product {
   code: number;
   name: string;
   setName: string;
-  /** Short capacity pill, e.g. "3.5 kW" */
+  /** Short spec pill shown on cards and in the bag */
   specPill: string;
   era: Era;
   category: ProductCategory;

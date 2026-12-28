@@ -13,12 +13,12 @@ import {
   RefreshCw,
   ShieldCheck,
   Truck,
-  Wrench,
 } from 'lucide-react';
-import { Era, Product, ProductVariant } from './types';
+import { Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
-import { getCompatibilityNote, isAppliance, isHeatPump } from './productUtils';
+import { groupForProduct } from './productUtils';
+import { pathForGroup } from './collections';
 import { CHRISTMAS_OFFER, CHRISTMAS_OFFER_TEXT, isChristmasOfferProduct } from './offer';
 import { Gift } from 'lucide-react';
 
@@ -27,7 +27,6 @@ interface ProductPageProps {
   initialColorId?: string;
   isWatched: boolean;
   onNavigate: (path: string) => void;
-  onSelectEra: (era: Era) => void;
   onToggleWatchlist: (id: string) => void;
   onAddToCart: (
     product: Product,
@@ -43,7 +42,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   initialColorId,
   isWatched,
   onNavigate,
-  onSelectEra,
   onToggleWatchlist,
   onAddToCart,
   onBuyNow,
@@ -61,15 +59,23 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   const activeImage = activeGallery[activeImgIdx] ?? (selectedVariant ? selectedVariant.imageUrl : product.imageUrl);
   const activeSku = selectedVariant ? selectedVariant.sku : product.sku;
 
+  const productGroup = groupForProduct(product);
+  const groupPath = pathForGroup(productGroup);
+
+  // Related products: same sub-category first, then the same category group, then by popularity
   const relatedProducts = useMemo(
     () =>
       PRODUCTS.filter((p) => p.id !== product.id)
         .sort((a, b) => {
-          const sameEraDiff = Number(b.era === product.era) - Number(a.era === product.era);
-          return sameEraDiff !== 0 ? sameEraDiff : b.demandScore - a.demandScore;
+          const sameCategoryDiff =
+            Number(b.category === product.category) - Number(a.category === product.category);
+          if (sameCategoryDiff !== 0) return sameCategoryDiff;
+          const sameGroupDiff =
+            Number(groupForProduct(b) === productGroup) - Number(groupForProduct(a) === productGroup);
+          return sameGroupDiff !== 0 ? sameGroupDiff : b.demandScore - a.demandScore;
         })
         .slice(0, 4),
-    [product.era, product.id]
+    [product.category, product.id, productGroup]
   );
 
   useEffect(() => {
@@ -183,7 +189,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     jsonLdEl.textContent = JSON.stringify(schema);
 
     return () => {
-      document.title = `${STORE_CONFIG.storeName} — Daikin Heat Pumps & Premium Beauty Tech`;
+      document.title = STORE_CONFIG.homeTitle;
       const existingScript = document.getElementById('product-jsonld');
       if (existingScript) existingScript.remove();
     };
@@ -197,9 +203,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   };
 
   const qualifiesForFreeShipping = product.priceNzd >= STORE_CONFIG.shipping.freeThresholdNzd;
-  const heatPump = isHeatPump(product);
-  const appliance = isAppliance(product);
-  const compatibilityNote = getCompatibilityNote(product);
 
   const SKU_LABELS = ['SKU / MPN', 'Model / SKU', 'Model / MPN'];
   const specRows = product.specs
@@ -235,16 +238,18 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           Home
         </a>
         <ChevronRight className="h-3.5 w-3.5" />
-        <button
-          type="button"
-          onClick={() => {
-            onSelectEra(product.era);
-            onNavigate('/');
+        <a
+          href={groupPath}
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey) {
+              e.preventDefault();
+              onNavigate(groupPath);
+            }
           }}
           className="font-medium transition-colors hover:text-[#111318]"
         >
-          {product.era}
-        </button>
+          {productGroup}
+        </a>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="font-medium text-[#111318]">
           {selectedVariant ? `${product.name} (${selectedVariant.name})` : product.name}
@@ -311,21 +316,21 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               <Truck className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
               <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">Tracked NZ Delivery</div>
               <div className="mt-1 text-[12px] text-[#6B6B6B]">
-                {heatPump ? 'Courier/freight from Auckland' : 'Courier from Auckland'}
+                {groupForProduct(product) === 'Fridges & Freezers' ? 'Courier/freight from Auckland' : 'Courier from Auckland'}
               </div>
             </div>
             <div className="bg-[#F7F7F7] p-4 text-xs">
               <RefreshCw className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
               <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">{STORE_CONFIG.returns.windowDays}-Day Returns</div>
               <div className="mt-1 text-[12px] text-[#6B6B6B]">
-                {heatPump ? 'Unused & uninstalled' : 'Unopened & unused'}
+                Unused &amp; in original packaging
               </div>
             </div>
             <div className="bg-[#F7F7F7] p-4 text-xs">
               <PackageCheck className="h-4 w-4 text-[#9B6D16]" strokeWidth={1.5} />
               <div className="kv-label mt-3 text-[11px] text-[#0B0B0C]">{DISCOUNT_PERCENT}% Off Sale</div>
               <div className="mt-1 text-[12px] text-[#6B6B6B]">
-                {heatPump ? 'Across the Daikin range' : `Across the ${product.brand} range`}
+                {`Across the ${product.brand} range`}
               </div>
             </div>
           </div>
@@ -383,40 +388,25 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
           <p className="mt-3 text-sm text-[#374151]">
             <strong className="font-mono">{product.specPill}</strong> • {product.shortSpec} •{' '}
-            {heatPump ? 'Model' : 'SKU'}{' '}
+            SKU{' '}
             <span className="font-mono">{selectedVariant ? selectedVariant.sku : product.mpn || product.sku}</span>
           </p>
 
-          {heatPump ? (
-            /* Supply Only Notice (heat pumps only) */
-            <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-4 py-3 text-xs text-[#78350F] sm:text-sm">
-              <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
-              <span>
-                <strong>Supply only — installation not included.</strong> Heat pumps must be installed
-                by a licensed refrigeration/air-conditioning technician and electrician.
-              </span>
-            </div>
-          ) : (
-            <>
-              {compatibilityNote && (
-                <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#6366F1]/30 bg-[#EEF2FF] px-4 py-3 text-xs text-[#3730A3] sm:text-sm">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4F46E5]" />
-                  <span>
-                    <strong>Compatibility:</strong> {compatibilityNote}
-                  </span>
-                </div>
-              )}
-              <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D] sm:text-sm">
-                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                <span>
-                  <strong>Genuine {product.brand}.</strong>{' '}
-                  {appliance
-                    ? 'Brand new in original packaging. Please follow the manufacturer\u2019s instructions, inspect your delivery on arrival and keep the packaging until you have checked the appliance.'
-                    : 'Brand new and sealed. Please follow the manufacturer\u2019s instructions. For hygiene reasons, beauty items can only be returned unopened and unused.'}
-                </span>
-              </div>
-            </>
-          )}
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] px-4 py-3 text-xs text-[#14532D] sm:text-sm">
+            <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+            <span>
+              <strong>Genuine {product.brand}.</strong> Brand new in original packaging. Please follow the
+              manufacturer&rsquo;s instructions, inspect your delivery on arrival and keep the packaging
+              until you have checked the appliance.
+            </span>
+          </div>
+          <div className="mt-3 flex items-start gap-2.5 rounded-2xl border border-[#E3E3E3] bg-[#F7F7F7] px-4 py-3 text-xs text-[#374151] sm:text-sm">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#9B6D16]" />
+            <span>
+              Some appliances are European-specification models — please check the plug type, voltage and
+              specifications below before ordering.
+            </span>
+          </div>
 
           <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-[#374151]">
             <Truck className="h-4 w-4 text-[#C9922B]" />
@@ -565,22 +555,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             <div className="font-medium text-[#111318]">Shipping &amp; 30-Day Returns</div>
             <p className="mt-1 leading-relaxed">
               Orders placed before {STORE_CONFIG.shipping.cutoffTime} dispatch same business day
-              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}.{' '}
-              {heatPump || appliance ? (
-                <>
-                  Large items travel by tracked courier or freight — please inspect your delivery on
-                  arrival. Unused{heatPump ? ', uninstalled' : ''} items in original manufacturer packaging can be
-                  returned within {STORE_CONFIG.returns.windowDays} days for a full refund (customer
-                  covers change-of-mind return freight; NZ$0 restocking fee).
-                </>
-              ) : (
-                <>
-                  For hygiene reasons, beauty devices, attachments and skincare can be returned
-                  within {STORE_CONFIG.returns.windowDays} days only if unopened, unused and still
-                  sealed (customer covers change-of-mind return postage; NZ$0 restocking fee).
-                </>
-              )}{' '}
-              Faulty items are handled under the Consumer Guarantees Act.{' '}
+              from {STORE_CONFIG.address.street}, {STORE_CONFIG.address.city}. Large items travel by
+              tracked courier or freight — please inspect your delivery on arrival. Unused, uninstalled
+              items in original manufacturer packaging can be returned within{' '}
+              {STORE_CONFIG.returns.windowDays} days for a full refund (customer covers change-of-mind
+              return freight; NZ$0 restocking fee). Faulty items are handled under the Consumer
+              Guarantees Act.{' '}
               <a
                 href="/shipping-returns"
                 onClick={(e) => {
@@ -610,17 +590,17 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               </h2>
             </div>
             <a
-              href="/"
+              href={groupPath}
               onClick={(e) => {
                 if (!e.metaKey && !e.ctrlKey) {
                   e.preventDefault();
-                  onNavigate('/');
+                  onNavigate(groupPath);
                 }
               }}
               className="kv-label inline-flex items-center gap-1.5 border-b border-[#0B0B0C] pb-1 text-[11px] text-[#0B0B0C] hover:text-[#9B6D16]"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              {heatPump ? 'Back to All Heat Pumps' : 'Back to All Products'}
+              {`Back to ${productGroup}`}
             </a>
           </div>
 

@@ -2,34 +2,43 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Product } from './types';
 import { DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
-import { APPLIANCE_ERA, BEAUTY_ERA, EraFilter, getProductTypeLabel, isAppliance, isBeauty, isHeatPump } from './productUtils';
+import { CATEGORY_GROUPS, CategoryGroup, getGroupInfo, groupForProduct } from './productUtils';
 
-const splitPrices = PRODUCTS.filter((p) => p.era === 'Split System Heat Pumps').map((p) => p.priceNzd);
-const splitFromPrice = splitPrices.length > 0 ? Math.min(...splitPrices) : 0;
-const beautyPrices = PRODUCTS.filter((p) => isBeauty(p)).map((p) => p.priceNzd);
-const beautyFromPrice = beautyPrices.length > 0 ? Math.min(...beautyPrices) : 0;
-const heatPumpCount = PRODUCTS.filter((p) => isHeatPump(p)).length;
-const beautyCount = PRODUCTS.filter((p) => isBeauty(p)).length;
-const applianceCount = PRODUCTS.filter((p) => isAppliance(p)).length;
-const applianceTileProduct =
-  PRODUCTS.find((p) => isAppliance(p) && p.category === 'Kitchen Machines' && /kitchenaid/i.test(p.brand)) ??
-  PRODUCTS.find((p) => isAppliance(p));
+const productsInGroup = (group: CategoryGroup) => PRODUCTS.filter((p) => groupForProduct(p) === group);
+const fromPrice = (group: CategoryGroup) => {
+  const prices = productsInGroup(group).map((p) => p.priceNzd);
+  return prices.length > 0 ? Math.min(...prices) : 0;
+};
+const fridgeFromPrice = fromPrice('Fridges & Freezers');
+const kitchenFromPrice = fromPrice('Kitchen Appliances');
 
-const heatTileProduct =
-  PRODUCTS.find((p) => p.id === 'kv-hp-ftxm35wvma') ?? PRODUCTS.find((p) => isHeatPump(p));
-const beautyTileProduct =
-  PRODUCTS.find((p) => isBeauty(p) && p.category === 'LED Light Therapy') ??
-  PRODUCTS.find((p) => p.id === 'kv-nf-trinity-plus-starter-kit') ??
-  PRODUCTS.find((p) => isBeauty(p));
+/** Short description of each category tile (sub-categories of the group). */
+const TILE_SUBTITLES: Record<CategoryGroup, string> = {
+  'Fridges & Freezers': 'Fridge freezers, side-by-side & compact',
+  'Kitchen Appliances': 'Kitchen machines, microwaves, air fryers & coffee',
+  'Vacuums & Floor Care': 'Cordless, cylinder & robot vacuums',
+  'Smart Home & Security': 'Cameras, doorbells, speakers & smart home',
+  'Laundry & Air Care': 'Ironing, clothing care & air treatment',
+};
+
+// Tile image: the most popular product of each group
+const categoryTiles = CATEGORY_GROUPS.map((g) => {
+  const items = productsInGroup(g.name);
+  const product = items.reduce<Product | undefined>(
+    (best, p) => (!best || p.demandScore > best.demandScore ? p : best),
+    undefined
+  );
+  return { group: g.name, title: g.name, sub: `${TILE_SUBTITLES[g.name]} · ${items.length} products`, product };
+});
 
 interface HeroProps {
   featuredProducts: Product[];
   onInspectProduct: (product: Product) => void;
   onExploreAll: () => void;
-  onFilterEra: (era: EraFilter) => void;
+  onSelectGroup: (group: CategoryGroup) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, onExploreAll, onFilterEra }) => {
+export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, onExploreAll, onSelectGroup }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -45,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
 
   // Preload all featured + category-tile images so slide switches are instant
   useEffect(() => {
-    const urls = [...featuredProducts.map((p) => p.imageUrl), heatTileProduct?.imageUrl, beautyTileProduct?.imageUrl];
+    const urls = [...featuredProducts.map((p) => p.imageUrl), ...categoryTiles.map((t) => t.product?.imageUrl)];
     urls.forEach((u) => {
       if (u) {
         const img = new Image();
@@ -65,18 +74,17 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
           </p>
 
           <h1 className="mt-6 text-[40px] uppercase leading-[1.02] tracking-[0.04em] text-[#0B0B0C] sm:text-[56px] xl:text-[68px]">
-            Comfort at home.
+            Home appliances.
             <span className="mt-2 block font-serif text-[38px] normal-case italic leading-[1.05] tracking-normal text-[#9B6D16] sm:text-[52px] xl:text-[62px]">
-              Confidence in your skin.
+              Smart home, sorted.
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-[#4B4B4B] sm:text-[17px]">
-            Three specialist ranges, one New Zealand store: brand-new Daikin heat pumps and air
-            conditioning (supply only), genuine beauty tech — LED masks, microcurrent and facial
-            devices from brands like NuFACE, FOREO, LYMA and Therabody — and home appliances &amp;
-            smart home from Bosch, Liebherr, Samsung, LG, Dyson, KitchenAid and more, with
-            transparent NZD pricing and nationwide delivery from Auckland.
+            Fridges &amp; freezers, kitchen appliances, vacuums &amp; floor care, smart home &amp; security,
+            and laundry &amp; air care from Bosch, Siemens, Samsung, LG, Liebherr, Miele, KitchenAid,
+            Dyson and more — brand new, with transparent NZD pricing and nationwide delivery from
+            Auckland.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -84,28 +92,24 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
               Shop All {PRODUCTS.length} Products
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
-            <button type="button" onClick={() => onFilterEra('Heat Pumps')} className="kv-btn-outline">
-              Heat Pumps
-            </button>
-            <button type="button" onClick={() => onFilterEra(BEAUTY_ERA)} className="kv-btn-outline">
-              Beauty Tech
-            </button>
-            <button type="button" onClick={() => onFilterEra(APPLIANCE_ERA)} className="kv-btn-outline">
-              Home Appliances
-            </button>
+            {CATEGORY_GROUPS.slice(0, 3).map((g) => (
+              <button key={g.name} type="button" onClick={() => onSelectGroup(g.name)} className="kv-btn-outline">
+                {g.navLabel}
+              </button>
+            ))}
           </div>
 
           <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-[#E3E3E3] pt-6">
             <div>
-              <dt className="kv-label text-[11px] text-[#6B6B6B]">Split Systems From</dt>
-              <dd className="kv-price mt-2 text-[24px] text-[#0B0B0C]">{formatNzd(splitFromPrice)}</dd>
+              <dt className="kv-label text-[11px] text-[#6B6B6B]">Fridges From</dt>
+              <dd className="kv-price mt-2 text-[24px] text-[#0B0B0C]">{formatNzd(fridgeFromPrice)}</dd>
             </div>
             <div className="border-l border-[#E3E3E3] pl-5">
-              <dt className="kv-label text-[11px] text-[#6B6B6B]">Beauty Tech From</dt>
-              <dd className="kv-price mt-2 text-[24px] text-[#0B0B0C]">{formatNzd(beautyFromPrice)}</dd>
+              <dt className="kv-label text-[11px] text-[#6B6B6B]">Kitchen From</dt>
+              <dd className="kv-price mt-2 text-[24px] text-[#0B0B0C]">{formatNzd(kitchenFromPrice)}</dd>
             </div>
             <div className="border-l border-[#E3E3E3] pl-5">
-              <dt className="kv-label text-[11px] text-[#6B6B6B]">All Ranges</dt>
+              <dt className="kv-label text-[11px] text-[#6B6B6B]">All Categories</dt>
               <dd className="kv-price mt-2 text-[24px] text-[#9B6D16]">{DISCOUNT_PERCENT}% Off</dd>
             </div>
           </dl>
@@ -121,10 +125,10 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
             >
               <div className="flex items-center justify-between px-5 pt-5 sm:px-7 sm:pt-6">
                 <span className="kv-label bg-[#0B0B0C] px-3 py-1.5 text-[11px] text-[#E5B85B]">
-                  {isHeatPump(activeProduct) ? 'Featured Heat Pump' : 'Featured Beauty Tech'}
+                  Featured · {getGroupInfo(groupForProduct(activeProduct)).navLabel}
                 </span>
                 <span className="kv-label text-[11px] text-[#6B6B6B]">
-                  {activeProduct.specPill} · {getProductTypeLabel(activeProduct)}
+                  {activeProduct.specPill} · Genuine {activeProduct.brand}
                 </span>
               </div>
 
@@ -189,45 +193,15 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
         </div>
       </div>
 
-      {/* Shop by category split banner */}
-      <div className="mx-auto grid max-w-[1440px] gap-2 px-4 pb-6 sm:grid-cols-2 sm:gap-4 sm:px-6 lg:grid-cols-3 lg:px-10">
-        {[
-          {
-            era: 'Heat Pumps' as EraFilter,
-            title: 'Heat Pumps',
-            sub: `Daikin split, multi-split & VRV · ${heatPumpCount} products`,
-            product: heatTileProduct,
-          },
-          {
-            era: BEAUTY_ERA as EraFilter,
-            title: 'Beauty Tech',
-            sub: `LED, microcurrent & facial devices · ${beautyCount} products`,
-            product: beautyTileProduct,
-          },
-          {
-            era: APPLIANCE_ERA as EraFilter,
-            title: 'Home Appliances',
-            sub: `Fridges, kitchen, vacuums & smart home · ${applianceCount} products`,
-            product: applianceTileProduct,
-          },
-        ].map((tile) => (
+      {/* Shop by category tiles */}
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-2 px-4 pb-6 sm:grid-cols-3 sm:gap-4 sm:px-6 lg:grid-cols-5 lg:px-10">
+        {categoryTiles.map((tile) => (
           <button
             key={tile.title}
             type="button"
-            onClick={() => onFilterEra(tile.era)}
-            className="group grid grid-cols-[1fr_auto] items-center gap-4 bg-[#F2F2F2] p-6 text-left sm:p-8"
+            onClick={() => onSelectGroup(tile.group)}
+            className="group flex flex-col items-center bg-[#F2F2F2] p-5 text-center sm:p-6"
           >
-            <div>
-              <p className="kv-label text-[11px] text-[#9B6D16]">Shop by category</p>
-              <h3 className="mt-2 text-[26px] uppercase tracking-[0.06em] text-[#0B0B0C] sm:text-[30px]">
-                {tile.title}
-              </h3>
-              <p className="mt-1.5 text-[14px] text-[#6B6B6B]">{tile.sub}</p>
-              <span className="kv-label mt-5 inline-flex items-center gap-2 border-b border-[#0B0B0C] pb-1 text-[12px] text-[#0B0B0C]">
-                Shop Now
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-              </span>
-            </div>
             {tile.product && (
               <img
                 src={tile.product.imageUrl}
@@ -235,9 +209,18 @@ export const Hero: React.FC<HeroProps> = ({ featuredProducts, onInspectProduct, 
                 width={220}
                 height={220}
                 loading="eager"
-                className="kv-media h-28 w-28 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-36 sm:w-36 lg:h-44 lg:w-44"
+                className="kv-media h-28 w-28 object-contain transition-transform duration-500 group-hover:scale-105 sm:h-36 sm:w-36"
               />
             )}
+            <p className="kv-label mt-4 text-[11px] text-[#9B6D16]">Shop by category</p>
+            <h3 className="mt-2 text-[18px] uppercase leading-tight tracking-[0.06em] text-[#0B0B0C] sm:text-[20px]">
+              {tile.title}
+            </h3>
+            <p className="mt-1.5 text-[13px] text-[#6B6B6B]">{tile.sub}</p>
+            <span className="kv-label mt-4 inline-flex items-center gap-2 border-b border-[#0B0B0C] pb-1 text-[12px] text-[#0B0B0C]">
+              Shop Now
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+            </span>
           </button>
         ))}
       </div>

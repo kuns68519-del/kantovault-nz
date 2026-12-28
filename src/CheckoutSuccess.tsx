@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock, Loader2, Mail, Truck, Wrench } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Loader2, Mail, PackageCheck, Truck } from 'lucide-react';
 import { formatNzd } from './products';
 import { STORE_CONFIG } from './storeConfig';
 
@@ -200,13 +200,12 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({ onNavigate, on
                   {state.orderNumber ? ` with order #${state.orderNumber}` : ''}.
                 </span>
               </div>
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFFBEB] p-3 text-[#78350F]">
-                <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#E3E3E3] bg-[#F7F7F7] p-3 text-[#374151]">
+                <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C9922B]" />
                 <span>
-                  <strong>Heat pump orders are supply only.</strong> If your order includes a heat pump, it
-                  must be installed by a licensed refrigeration/air-conditioning technician and
-                  electrician. Please inspect the packaging on delivery and keep it until installation.
-                  Beauty items can only be returned unopened and unused.
+                  <strong>Inspect on delivery.</strong> Please check the packaging when your order
+                  arrives, note any visible damage with the driver and keep the packaging until you
+                  have checked your items.
                 </span>
               </div>
             </div>

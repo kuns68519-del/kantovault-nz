@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Heart, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
-import { CATEGORIES, DISCOUNT_PERCENT, ERAS, PRODUCTS, formatNzd } from './products';
+import { CATEGORIES, DISCOUNT_PERCENT, PRODUCTS, formatNzd } from './products';
 import { CartItem, Product, ProductCategory, ProductVariant } from './types';
 import { Header } from './Header';
 import { Hero } from './Hero';
@@ -17,12 +17,20 @@ import { CookieBanner } from './CookieBanner';
 import { STORE_CONFIG } from './storeConfig';
 import { CollectionIntro } from './CollectionIntro';
 import { ChristmasBanner } from './ChristmasBanner';
-import { collectionForPath, pathForEra } from './collections';
-import { FilterDrawer, PRICE_TIER_OPTIONS, eraFilterLabel } from './FilterDrawer';
+import { collectionForPath, pathForGroup } from './collections';
+import { FilterDrawer, PRICE_TIER_OPTIONS } from './FilterDrawer';
 import { sendEvent, startHeartbeat, trackPageView } from './tracker';
-import { ERA_NAV_LABELS, EraFilter, isHeatPump, matchesEraFilter } from './productUtils';
+import {
+  CATEGORY_GROUPS,
+  CategoryGroup,
+  GroupFilter,
+  categoriesForGroup,
+  groupFilterLabel,
+  groupForProduct,
+  matchesGroupFilter,
+} from './productUtils';
 
-type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'capacity-asc' | 'capacity-desc';
+type SortOption = 'featured' | 'price-desc' | 'price-asc';
 type PriceTier = 'all' | 'under-500' | '500-999' | '1000-1999' | '2000-plus';
 
 const CART_STORAGE_KEY = 'kantovault_nz_cart_v4';
@@ -56,7 +64,7 @@ export function App() {
     splitLocation(`${window.location.pathname}${window.location.search}`)
   );
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedEra, setSelectedEra] = useState<EraFilter>('All');
+  const [selectedGroup, setSelectedGroup] = useState<GroupFilter>('All');
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'All'>('All');
   const [selectedBrand, setSelectedBrand] = useState<string>('All');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -117,10 +125,10 @@ export function App() {
     prevPathRef.current = loc.path;
     if (!c) {
       // Leaving a category page for the home page shows the full catalogue again
-      if (cameFromCollection && loc.path === '/') setSelectedEra('All');
+      if (cameFromCollection && loc.path === '/') setSelectedGroup('All');
       return;
     }
-    setSelectedEra(c.era);
+    setSelectedGroup(c.group);
     setSelectedCategory('All');
     setSelectedBrand('All');
     setShowWatchlistOnly(false);
@@ -204,40 +212,49 @@ export function App() {
     return () => window.clearTimeout(t);
   }, [toastMessage]);
 
+  // Hero spotlight: the most popular product from three category groups
   const featuredProducts = useMemo(() => {
-    const spotlightIds = ['kv-hp-ftxm35wvma', 'kv-nf-trinity-plus-starter-kit', 'kv-hp-ftxv25wvma'];
-    return spotlightIds
-      .map((id) => PRODUCTS.find((p) => p.id === id))
+    const spotlightGroups: CategoryGroup[] = ['Fridges & Freezers', 'Kitchen Appliances', 'Vacuums & Floor Care'];
+    return spotlightGroups
+      .map((g) =>
+        PRODUCTS.filter((p) => groupForProduct(p) === g).reduce<Product | undefined>(
+          (best, p) => (!best || p.demandScore > best.demandScore ? p : best),
+          undefined
+        )
+      )
       .filter((p): p is Product => Boolean(p));
   }, []);
 
-  const eraCounts = useMemo(() => {
-    const counts: Record<string, number> = {
-      All: PRODUCTS.length,
-      'Heat Pumps': PRODUCTS.filter((p) => isHeatPump(p)).length,
-    };
-    for (const era of ERAS) {
-      counts[era] = PRODUCTS.filter((p) => p.era === era).length;
+  const groupCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: PRODUCTS.length };
+    for (const g of CATEGORY_GROUPS) {
+      counts[g.name] = PRODUCTS.filter((p) => groupForProduct(p) === g.name).length;
     }
     return counts;
   }, []);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of PRODUCTS) counts[p.category] = (counts[p.category] ?? 0) + 1;
+    return counts;
+  }, []);
+
   const visibleCategories = useMemo(
-    () => CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c && matchesEraFilter(p, selectedEra))),
-    [selectedEra]
+    () => CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c && matchesGroupFilter(p, selectedGroup))),
+    [selectedGroup]
   );
 
   const visibleBrands = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of PRODUCTS) {
-      if (!matchesEraFilter(p, selectedEra)) continue;
+      if (!matchesGroupFilter(p, selectedGroup)) continue;
       if (selectedCategory !== 'All' && p.category !== selectedCategory) continue;
       counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1);
     }
     return Array.from(counts, ([brand, count]) => ({ brand, count })).sort((a, b) =>
       a.brand.localeCompare(b.brand)
     );
-  }, [selectedEra, selectedCategory]);
+  }, [selectedGroup, selectedCategory]);
 
   // Drop a brand selection that no longer exists in the current tab/category.
   useEffect(() => {
@@ -246,8 +263,8 @@ export function App() {
     }
   }, [visibleBrands, selectedBrand]);
 
-  const handleSelectEra = useCallback((era: EraFilter) => {
-    setSelectedEra(era);
+  const handleSelectGroup = useCallback((group: GroupFilter) => {
+    setSelectedGroup(group);
     setSelectedCategory('All');
     setSelectedBrand('All');
   }, []);
@@ -255,7 +272,7 @@ export function App() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
-      if (!matchesEraFilter(p, selectedEra)) return false;
+      if (!matchesGroupFilter(p, selectedGroup)) return false;
       if (selectedBrand !== 'All' && p.brand !== selectedBrand) return false;
       if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
       if (showWatchlistOnly && !watchlist.includes(p.id)) return false;
@@ -267,30 +284,18 @@ export function App() {
 
       if (q) {
         const variantText = p.variants?.map((v) => `${v.name} ${v.sku} ${v.gtin ?? ''}`).join(' ') ?? '';
-        const capacityText = p.capacityKw > 0 ? `${p.capacityKw} kw ${p.capacityKw}kw` : '';
-        const hay = `${p.name} ${p.setName} ${p.era} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantText} ${p.brand} ${p.mpn} ${p.gtin ?? ''} ${capacityText} ${p.shortSpec} ${p.sku} ${p.badge}`.toLowerCase();
+        const hay = `${p.name} ${p.setName} ${groupForProduct(p)} ${p.category} ${p.specPill} ${p.color ?? ''} ${variantText} ${p.brand} ${p.mpn} ${p.gtin ?? ''} ${p.shortSpec} ${p.sku} ${p.badge}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    // Capacity sorts only make sense for heat pumps: items without a kW rating go last.
-    const byCapacity = (a: Product, b: Product, dir: 1 | -1) => {
-      const aHas = a.capacityKw > 0;
-      const bHas = b.capacityKw > 0;
-      if (aHas !== bHas) return aHas ? -1 : 1;
-      if (!aHas) return b.demandScore - a.demandScore;
-      return dir * (a.capacityKw - b.capacityKw) || dir * (a.priceNzd - b.priceNzd);
-    };
-
     return [...list].sort((a, b) => {
       if (sortBy === 'price-desc') return b.priceNzd - a.priceNzd;
       if (sortBy === 'price-asc') return a.priceNzd - b.priceNzd;
-      if (sortBy === 'capacity-asc') return byCapacity(a, b, 1);
-      if (sortBy === 'capacity-desc') return byCapacity(a, b, -1);
       return b.demandScore - a.demandScore || b.priceNzd - a.priceNzd;
     });
-  }, [searchQuery, selectedEra, selectedCategory, selectedBrand, priceTier, sortBy, showWatchlistOnly, watchlist]);
+  }, [searchQuery, selectedGroup, selectedCategory, selectedBrand, priceTier, sortBy, showWatchlistOnly, watchlist]);
 
   const activeFilterCount =
     (selectedCategory !== 'All' ? 1 : 0) +
@@ -430,14 +435,42 @@ export function App() {
     });
   };
 
+  // Match route
+  const isHome = loc.path === '/';
+  const matchedCollection = collectionForPath(loc.path);
+  const matchedProduct = loc.path.startsWith('/product/')
+    ? PRODUCTS.find((p) => p.id === loc.path.slice('/product/'.length))
+    : undefined;
+  const matchedPolicy = POLICY_SLUGS.includes(loc.path as PolicySlug)
+    ? (loc.path as PolicySlug)
+    : null;
+  const isCheckoutSuccess = loc.path === CHECKOUT_SUCCESS_PATH;
+  const isNotFound = !isHome && !matchedCollection && !matchedProduct && !matchedPolicy && !isCheckoutSuccess;
+  /** Category group fixed by the current landing page ('All' on the home page and /home-appliances). */
+  const routeGroup: GroupFilter = matchedCollection?.group ?? 'All';
+  const subCategories = selectedGroup === 'All' ? [] : categoriesForGroup(selectedGroup);
+
   const handleResetFilters = () => {
     setSearchQuery('');
-    setSelectedEra('All');
+    setSelectedGroup(routeGroup);
     setSelectedCategory('All');
     setSelectedBrand('All');
     setPriceTier('all');
     setSortBy('featured');
     setShowWatchlistOnly(false);
+  };
+
+  // Switching category group from the catalogue: on a landing page, go to that group's page so the
+  // URL, intro and filter stay in sync; on the home page, filter in place.
+  const handleCatalogGroupSelect = (group: GroupFilter) => {
+    if (matchedCollection) {
+      const target = pathForGroup(group);
+      if (target !== loc.path) {
+        navigate(target);
+        return;
+      }
+    }
+    handleSelectGroup(group);
   };
 
   const handleCheckoutPaid = useCallback(() => {
@@ -450,18 +483,6 @@ export function App() {
     document.getElementById('vault-catalog')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Match route
-  const isHome = loc.path === '/';
-  const matchedCollection = collectionForPath(loc.path);
-  const matchedProduct = loc.path.startsWith('/product/')
-    ? PRODUCTS.find((p) => p.id === loc.path.slice('/product/'.length))
-    : undefined;
-  const matchedPolicy = POLICY_SLUGS.includes(loc.path as PolicySlug)
-    ? (loc.path as PolicySlug)
-    : null;
-  const isCheckoutSuccess = loc.path === CHECKOUT_SUCCESS_PATH;
-  const isNotFound = !isHome && !matchedCollection && !matchedProduct && !matchedPolicy && !isCheckoutSuccess;
-
   return (
     <div className="min-h-screen bg-white text-[#111318]">
       <Header
@@ -473,7 +494,6 @@ export function App() {
         onNavigate={navigate}
         onToggleWatchlistFilter={() => setShowWatchlistOnly((v) => !v)}
         onOpenCart={() => setIsCartOpen(true)}
-        onSelectEra={handleSelectEra}
       />
 
       <main>
@@ -483,7 +503,6 @@ export function App() {
             initialColorId={loc.color}
             isWatched={watchlist.includes(matchedProduct.id)}
             onNavigate={navigate}
-            onSelectEra={handleSelectEra}
             onToggleWatchlist={handleToggleWatchlist}
             onAddToCart={addItemsToCart}
             onBuyNow={handleBuyNow}
@@ -499,12 +518,15 @@ export function App() {
               Page Not Found
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4B4B4B]">
-              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our Daikin heat pumps,
-              premium beauty tech and home appliances, or visit our Contact page for assistance.
+              The page you requested doesn&apos;t exist on KantoVault NZ. Browse our home appliances and
+              smart home range, or visit our Contact page for assistance.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <button type="button" onClick={() => navigate('/')} className="kv-btn-solid">
                 Return to the Store
+              </button>
+              <button type="button" onClick={() => navigate(pathForGroup('All'))} className="kv-btn-outline">
+                Shop Home Appliances
               </button>
               <button type="button" onClick={() => navigate('/contact')} className="kv-btn-outline">
                 Contact Support
@@ -517,7 +539,7 @@ export function App() {
             {matchedCollection ? (
               <CollectionIntro
                 collection={matchedCollection}
-                productCount={PRODUCTS.filter((p) => matchesEraFilter(p, matchedCollection.era)).length}
+                productCount={groupCounts[matchedCollection.group]}
                 onNavigate={navigate}
               />
             ) : (
@@ -528,16 +550,7 @@ export function App() {
                 handleResetFilters();
                 scrollToCatalog();
               }}
-              onFilterEra={(era) => {
-                const target = pathForEra(era);
-                if (target) {
-                  navigate(target);
-                  return;
-                }
-                handleSelectEra(era);
-                setShowWatchlistOnly(false);
-                scrollToCatalog();
-              }}
+              onSelectGroup={(group) => navigate(pathForGroup(group))}
             />
             )}
 
@@ -548,10 +561,10 @@ export function App() {
                 <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                   <div>
                     <p className="kv-label text-[12px] text-[#9B6D16]">
-                      {DISCOUNT_PERCENT}% Off · Heat Pumps, Beauty Tech &amp; Home Appliances
+                      {DISCOUNT_PERCENT}% Off · Home Appliances &amp; Smart Home
                     </p>
                     <h2 className="mt-3 text-[30px] uppercase leading-none tracking-[0.06em] text-[#0B0B0C] sm:text-[40px]">
-                      {selectedEra === 'All' ? 'All Products' : selectedEra === 'Heat Pumps' ? 'Heat Pumps' : ERA_NAV_LABELS[selectedEra]}
+                      {selectedGroup === 'All' ? 'All Products' : selectedGroup}
                     </h2>
                     {selectedCategory !== 'All' && (
                       <p className="mt-3 text-[15px] text-[#6B6B6B]">{selectedCategory}</p>
@@ -564,23 +577,23 @@ export function App() {
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search Alira X, TRINITY+, Thermomix, fridge…"
-                      aria-label="Search heat pumps, beauty tech and home appliances"
+                      placeholder="Search fridge, Thermomix, Dyson, doorbell…"
+                      aria-label="Search home appliances and smart home products"
                       className="w-full border-0 border-b border-[#0B0B0C] bg-transparent py-2.5 pl-7 pr-2 text-[15px] text-[#0B0B0C] placeholder-[#9A9A9A] focus:border-[#C9922B] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Quick collection tabs */}
+                {/* Quick category tabs */}
                 <div className="-mx-4 mt-8 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                   <div className="flex min-w-max gap-7 border-b border-[#E3E3E3]">
-                    {(['All', 'Heat Pumps', ...ERAS] as EraFilter[]).map((era) => {
-                      const active = selectedEra === era;
+                    {(['All', ...CATEGORY_GROUPS.map((g) => g.name)] as GroupFilter[]).map((group) => {
+                      const active = selectedGroup === group;
                       return (
                         <button
-                          key={era}
+                          key={group}
                           type="button"
-                          onClick={() => handleSelectEra(era)}
+                          onClick={() => handleCatalogGroupSelect(group)}
                           className={`kv-label -mb-px border-b-2 pb-3 text-[12px] transition-colors ${
                             active
                               ? 'border-[#0B0B0C] text-[#0B0B0C]'
@@ -588,13 +601,42 @@ export function App() {
                           }`}
                           aria-pressed={active}
                         >
-                          {eraFilterLabel(era)}
-                          <span className="ml-1.5 text-[11px] text-[#9A9A9A]">{eraCounts[era]}</span>
+                          {groupFilterLabel(group)}
+                          <span className="ml-1.5 text-[11px] text-[#9A9A9A]">{groupCounts[group]}</span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
+
+                {/* Sub-category chips for the selected category group */}
+                {selectedGroup !== 'All' && subCategories.length > 1 && (
+                  <div className="-mx-4 mt-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                    <div className="flex min-w-max gap-2" role="group" aria-label={`${selectedGroup} product types`}>
+                      {(['All', ...subCategories] as (ProductCategory | 'All')[]).map((cat) => {
+                        const active = selectedCategory === cat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            onClick={() => setSelectedCategory(cat)}
+                            className={`kv-label border px-3.5 py-2 text-[11px] transition-colors ${
+                              active
+                                ? 'border-[#0B0B0C] bg-[#0B0B0C] text-white'
+                                : 'border-[#E3E3E3] text-[#0B0B0C] hover:border-[#0B0B0C]'
+                            }`}
+                            aria-pressed={active}
+                          >
+                            {cat === 'All' ? `All ${selectedGroup}` : cat}
+                            <span className={`ml-1.5 ${active ? 'text-white/70' : 'text-[#9A9A9A]'}`}>
+                              {cat === 'All' ? groupCounts[selectedGroup] : categoryCounts[cat] ?? 0}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Control bar */}
@@ -628,8 +670,6 @@ export function App() {
                         <option value="featured">Featured</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
-                        <option value="capacity-asc">Heat Pump Capacity: Low to High</option>
-                        <option value="capacity-desc">Heat Pump Capacity: High to Low</option>
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-0 h-4 w-4 text-[#0B0B0C]" strokeWidth={1.5} />
                     </label>
@@ -681,16 +721,16 @@ export function App() {
                   <div className="bg-[#F7F7F7] px-6 py-20 text-center">
                     <p className="text-[20px] uppercase tracking-[0.06em] text-[#0B0B0C]">No products match those filters</p>
                     <p className="mt-2 text-[15px] text-[#6B6B6B]">
-                      Try broadening your collection, price range, or search keyword.
+                      Try broadening your category, price range, or search keyword.
                     </p>
                     <button type="button" onClick={handleResetFilters} className="kv-btn-solid mt-7">
                       <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
-                      Show All {PRODUCTS.length} Products
+                      Show All {groupCounts[routeGroup]} Products
                     </button>
                   </div>
                 ) : (
                   <div
-                    key={selectedEra + selectedCategory + selectedBrand + priceTier + sortBy}
+                    key={selectedGroup + selectedCategory + selectedBrand + priceTier + sortBy}
                     className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4"
                   >
                     {filteredProducts.map((product, i) => (
@@ -714,9 +754,9 @@ export function App() {
               isOpen={isFilterOpen}
               onClose={() => setIsFilterOpen(false)}
               resultCount={filteredProducts.length}
-              selectedEra={selectedEra}
-              onSelectEra={handleSelectEra}
-              eraCounts={eraCounts}
+              selectedGroup={selectedGroup}
+              onSelectGroup={handleCatalogGroupSelect}
+              groupCounts={groupCounts}
               categories={visibleCategories}
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
@@ -736,7 +776,7 @@ export function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} onSelectEra={handleSelectEra} />
+      <Footer onNavigate={navigate} />
 
       {/* Modals & Drawers */}
       <ProductModal

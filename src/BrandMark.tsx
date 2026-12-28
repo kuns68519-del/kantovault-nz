@@ -1,4 +1,4 @@
-// KantoVault brand mark — airflow swirl (heat pumps) + sparkle (beauty tech).
+// KantoVault brand mark — swirl + sparkle.
 export function BrandMark({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">

@@ -3,18 +3,16 @@ import {
   BadgeCheck,
   CheckCircle2,
   Heart,
-  Info,
   Minus,
   PackageCheck,
   Plus,
   ShieldCheck,
   Truck,
-  Wrench,
   X,
 } from 'lucide-react';
 import { Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
-import { getCompatibilityNote, isAppliance, isHeatPump } from './productUtils';
+import { groupForProduct } from './productUtils';
 
 interface ProductModalProps {
   product: Product | null;
@@ -66,7 +64,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const productUrl = selectedVariant
     ? `/product/${product.id}?color=${selectedVariant.id}`
     : `/product/${product.id}`;
-  const compatibilityNote = getCompatibilityNote(product);
 
   return (
     <div
@@ -153,7 +150,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           <div className="flex flex-col lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2 pr-8">
               <span className="rounded-none bg-[#111318] px-3 py-1 text-[11px] font-medium text-[#E5B85B]">
-                {product.era}
+                {groupForProduct(product)}
               </span>
               <span className="rounded-none bg-[#C9922B]/15 px-3 py-1 text-[11px] font-medium text-[#8F6311]">
                 {product.badge}
@@ -241,43 +238,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </ul>
             </div>
 
-            {isHeatPump(product) ? (
-              /* Supply Only Notice (heat pumps only) */
-              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFFBEB] px-3.5 py-2.5 text-xs text-[#78350F]">
-                <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
-                <span>
-                  <strong>Supply only — installation not included.</strong> Heat pumps must be installed
-                  by a licensed refrigeration/air-conditioning technician and electrician.
-                </span>
-              </div>
-            ) : (
-              <>
-                {compatibilityNote && (
-                  <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#6366F1]/30 bg-[#EEF2FF] px-3.5 py-2.5 text-xs text-[#3730A3]">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#4F46E5]" />
-                    <span>
-                      <strong>Compatibility:</strong> {compatibilityNote}
-                    </span>
-                  </div>
-                )}
-                <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-2.5 text-xs text-[#14532D]">
-                  <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
-                  <span>
-                    <strong>Genuine {product.brand}.</strong>{' '}
-                    {isAppliance(product)
-                      ? 'Brand new in original packaging. Please inspect your delivery and keep the packaging until you have checked the appliance.'
-                      : 'Brand new and sealed. For hygiene reasons, beauty items can only be returned unopened and unused.'}
-                  </span>
-                </div>
-              </>
-            )}
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#16A34A]/25 bg-[#F0FDF4] px-3.5 py-2.5 text-xs text-[#14532D]">
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+              <span>
+                <strong>Genuine {product.brand}.</strong> Brand new in original packaging. Please inspect
+                your delivery and keep the packaging until you have checked the appliance.
+              </span>
+            </div>
 
             {/* NZ Dispatch Notice */}
             <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#E3E3E3] bg-white px-3.5 py-2.5 text-xs text-[#374151]">
               <Truck className="h-4 w-4 shrink-0 text-[#C9922B]" />
               <span>
-                Ships from <strong>Auckland</strong> via tracked NZ courier
-                {isHeatPump(product) ? '/freight' : ''} (Free on orders NZ$100+, otherwise NZ$10).
+                Ships from <strong>Auckland</strong> via tracked NZ courier (Free on orders NZ$100+,
+                otherwise NZ$10).
               </span>
             </div>
 

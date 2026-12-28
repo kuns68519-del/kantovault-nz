@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
 import { ProductCategory } from './types';
-import { ERAS } from './products';
-import { ERA_NAV_LABELS, EraFilter } from './productUtils';
+import { CATEGORY_GROUPS, GroupFilter, groupFilterLabel } from './productUtils';
 
 export type PriceTierValue = 'all' | 'under-500' | '500-999' | '1000-1999' | '2000-plus';
 
@@ -14,19 +13,13 @@ export const PRICE_TIER_OPTIONS: { value: PriceTierValue; label: string }[] = [
   { value: '2000-plus', label: 'NZ$2,000+' },
 ];
 
-export function eraFilterLabel(era: EraFilter): string {
-  if (era === 'All') return 'All Products';
-  if (era === 'Heat Pumps') return 'All Heat Pumps';
-  return ERA_NAV_LABELS[era];
-}
-
 interface FilterDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   resultCount: number;
-  selectedEra: EraFilter;
-  onSelectEra: (era: EraFilter) => void;
-  eraCounts: Record<string, number>;
+  selectedGroup: GroupFilter;
+  onSelectGroup: (group: GroupFilter) => void;
+  groupCounts: Record<string, number>;
   categories: ProductCategory[];
   selectedCategory: ProductCategory | 'All';
   onSelectCategory: (cat: ProductCategory | 'All') => void;
@@ -89,9 +82,9 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   isOpen,
   onClose,
   resultCount,
-  selectedEra,
-  onSelectEra,
-  eraCounts,
+  selectedGroup,
+  onSelectGroup,
+  groupCounts,
   categories,
   selectedCategory,
   onSelectCategory,
@@ -121,7 +114,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
 
   if (!isOpen) return null;
 
-  const eraOptions: EraFilter[] = ['All', 'Heat Pumps', ...ERAS];
+  const groupOptions: GroupFilter[] = ['All', ...CATEGORY_GROUPS.map((g) => g.name)];
 
   return (
     <div
@@ -143,15 +136,15 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-10">
-          <Section title="Collection">
-            {eraOptions.map((era) => (
+          <Section title="Category">
+            {groupOptions.map((group) => (
               <Option
-                key={era}
+                key={group}
                 name="kv-collection"
-                checked={selectedEra === era}
-                onSelect={() => onSelectEra(era)}
-                label={eraFilterLabel(era)}
-                count={eraCounts[era]}
+                checked={selectedGroup === group}
+                onSelect={() => onSelectGroup(group)}
+                label={group === 'All' ? groupFilterLabel(group) : group}
+                count={groupCounts[group]}
               />
             ))}
           </Section>

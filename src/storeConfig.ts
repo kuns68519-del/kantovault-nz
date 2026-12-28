@@ -1,6 +1,11 @@
 export const STORE_CONFIG = {
   storeName: 'KantoVault NZ',
   legalName: 'KantoVault NZ Studio',
+  /** Home page <title> (also used in index.html and the prerendered home page) */
+  homeTitle: 'KantoVault NZ — Home Appliances & Smart Home, NZ-Wide Delivery from Auckland',
+  /** Home page meta description (also used in index.html and the prerendered home page) */
+  homeDescription:
+    'Shop home appliances & smart home in New Zealand: fridges & freezers, kitchen appliances, vacuums, smart home & security, and laundry & air care from Bosch, Liebherr, Samsung, LG, Dyson, KitchenAid and more. 10% off, transparent NZD pricing and NZ-wide delivery from Auckland.',
   domain: 'https://www.kantovault.store',
   supportEmail: 'supportagent@kantovault.store',
   address: {

@@ -1,55 +1,78 @@
-import { Era, Product } from './types';
+import { Product, ProductCategory } from './types';
 
-export const BEAUTY_ERA: Era = 'Beauty Tech & Skincare';
-export const APPLIANCE_ERA: Era = 'Home Appliances & Smart Home';
-export const HEAT_PUMP_ERAS: Era[] = ['Split System Heat Pumps', 'Multi-Split Systems', 'VRV Systems'];
+/** Top-level home appliance categories. Each one groups existing product categories and has its own landing page. */
+export type CategoryGroup =
+  | 'Fridges & Freezers'
+  | 'Kitchen Appliances'
+  | 'Vacuums & Floor Care'
+  | 'Smart Home & Security'
+  | 'Laundry & Air Care';
 
-/** Catalog filter: a specific era, all products, or the whole heat pump group. */
-export type EraFilter = Era | 'All' | 'Heat Pumps';
-
-export function matchesEraFilter(product: Product, filter: EraFilter): boolean {
-  if (filter === 'All') return true;
-  if (filter === 'Heat Pumps') return isHeatPump(product);
-  return product.era === filter;
+export interface CategoryGroupInfo {
+  name: CategoryGroup;
+  /** Short label for the header navigation. */
+  navLabel: string;
+  /** Sub-categories (existing ProductCategory values), in display order. */
+  categories: ProductCategory[];
 }
 
-export const ERA_NAV_LABELS: Record<Era, string> = {
-  'Split System Heat Pumps': 'Split Systems',
-  'Multi-Split Systems': 'Multi-Split',
-  'VRV Systems': 'VRV',
-  'Beauty Tech & Skincare': 'Beauty Tech',
-  'Home Appliances & Smart Home': 'Home Appliances',
+export const CATEGORY_GROUPS: CategoryGroupInfo[] = [
+  { name: 'Fridges & Freezers', navLabel: 'Fridges', categories: ['Fridges & Freezers'] },
+  {
+    name: 'Kitchen Appliances',
+    navLabel: 'Kitchen',
+    categories: ['Kitchen Machines', 'Microwaves', 'Air Fryers', 'Coffee Machines', 'Built-in Appliances'],
+  },
+  { name: 'Vacuums & Floor Care', navLabel: 'Vacuums', categories: ['Vacuum Cleaners', 'Robot Vacuums'] },
+  {
+    name: 'Smart Home & Security',
+    navLabel: 'Smart Home',
+    categories: ['Smart Home & Audio', 'Computer Accessories', 'Lighting'],
+  },
+  { name: 'Laundry & Air Care', navLabel: 'Laundry & Air', categories: ['Laundry & Ironing', 'Air Treatment'] },
+];
+
+/** Every product category belongs to exactly one group (checked at compile time by the Record type). */
+const GROUP_OF_CATEGORY: Record<ProductCategory, CategoryGroup> = {
+  'Fridges & Freezers': 'Fridges & Freezers',
+  'Kitchen Machines': 'Kitchen Appliances',
+  Microwaves: 'Kitchen Appliances',
+  'Air Fryers': 'Kitchen Appliances',
+  'Coffee Machines': 'Kitchen Appliances',
+  'Built-in Appliances': 'Kitchen Appliances',
+  'Vacuum Cleaners': 'Vacuums & Floor Care',
+  'Robot Vacuums': 'Vacuums & Floor Care',
+  'Smart Home & Audio': 'Smart Home & Security',
+  'Computer Accessories': 'Smart Home & Security',
+  Lighting: 'Smart Home & Security',
+  'Laundry & Ironing': 'Laundry & Air Care',
+  'Air Treatment': 'Laundry & Air Care',
 };
 
-export function isHeatPump(product: Product): boolean {
-  return HEAT_PUMP_ERAS.includes(product.era);
+/** Catalogue filter: one category group or all products. */
+export type GroupFilter = CategoryGroup | 'All';
+
+export function groupForCategory(category: ProductCategory): CategoryGroup {
+  return GROUP_OF_CATEGORY[category];
 }
 
-export function isBeauty(product: Product): boolean {
-  return product.era === BEAUTY_ERA;
+export function groupForProduct(product: Product): CategoryGroup {
+  return GROUP_OF_CATEGORY[product.category];
 }
 
-export function isAppliance(product: Product): boolean {
-  return product.era === APPLIANCE_ERA;
+export function getGroupInfo(group: CategoryGroup): CategoryGroupInfo {
+  return CATEGORY_GROUPS.find((g) => g.name === group) ?? CATEGORY_GROUPS[0];
 }
 
-export function getSpec(product: Product, label: string): string | undefined {
-  const target = label.toLowerCase();
-  return product.specs.find((s) => s.label.toLowerCase() === target)?.value;
+export function matchesGroupFilter(product: Product, filter: GroupFilter): boolean {
+  return filter === 'All' || groupForProduct(product) === filter;
 }
 
-/** Compatibility notice for device attachments (derived from the 'Compatible with' spec). */
-export function getCompatibilityNote(product: Product): string | null {
-  if (!isBeauty(product)) return null;
-  const compatible = getSpec(product, 'Compatible with');
-  if (!compatible) return null;
-  const notCompatible = getSpec(product, 'Not compatible with');
-  return `Compatible with ${compatible}${notCompatible ? ` — not compatible with ${notCompatible}` : ''}.${
-    product.category === 'Device Attachments' ? ' Attachment only; the device is sold separately.' : ''
-  }`;
+export function groupFilterLabel(filter: GroupFilter): string {
+  return filter === 'All' ? 'All Products' : filter;
 }
 
-/** Short trust label shown next to the category on cards. */
-export function getProductTypeLabel(product: Product): string {
-  return isHeatPump(product) ? 'Supply Only' : `Genuine ${product.brand}`;
+/** Sub-categories of one group (or of every group for 'All'), in display order. */
+export function categoriesForGroup(filter: GroupFilter): ProductCategory[] {
+  return filter === 'All' ? CATEGORY_GROUPS.flatMap((g) => g.categories) : getGroupInfo(filter).categories;
 }

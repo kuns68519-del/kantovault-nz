@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { BrandMark } from './BrandMark';
 import { ArrowRight, Mail, MapPin, Plus } from 'lucide-react';
-import { Era } from './types';
-import { DISCOUNT_PERCENT, ERAS } from './products';
+import { DISCOUNT_PERCENT } from './products';
 import { STORE_CONFIG } from './storeConfig';
-import { ERA_NAV_LABELS } from './productUtils';
 import { openCookieSettings } from './CookieBanner';
-import { pathForEra } from './collections';
+import { ALL_APPLIANCES_PATH, GROUP_COLLECTIONS } from './collections';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
-  onSelectEra: (era: Era) => void;
 }
 
 const FooterColumn: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => {
@@ -31,7 +28,7 @@ const FooterColumn: React.FC<{ title: string; children: React.ReactNode }> = ({ 
   );
 };
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -58,9 +55,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
                 <span className="text-[17px] uppercase tracking-[0.14em]">{STORE_CONFIG.storeName}</span>
               </div>
               <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/60">
-                Aotearoa&apos;s online store for Daikin heat pumps &amp; air conditioning (supply only),
-                genuine premium beauty tech &amp; skincare, and home appliances &amp; smart home tech —
-                {DISCOUNT_PERCENT}% off, delivered nationwide from Auckland.
+                Aotearoa&apos;s online store for home appliances &amp; smart home — fridges &amp;
+                freezers, kitchen appliances, vacuums, smart home &amp; security, and laundry &amp; air
+                care — {DISCOUNT_PERCENT}% off, delivered nationwide from Auckland.
               </p>
               <div className="mt-5 space-y-2 text-[14px] text-white/70">
                 <div className="flex items-start gap-2">
@@ -84,26 +81,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
           <div className="lg:col-span-2 lg:col-start-5">
             <FooterColumn title="Shop">
               <ul className="space-y-3">
-                {ERAS.map((era) => (
-                  <li key={era}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const target = pathForEra(era);
-                        if (target) {
-                          onNavigate(target);
-                          return;
-                        }
-                        onSelectEra(era);
-                        onNavigate('/');
-                        window.setTimeout(() => {
-                          document.getElementById('vault-catalog')?.scrollIntoView({ behavior: 'smooth' });
-                        }, 60);
-                      }}
-                      className={`${linkClass} text-left`}
-                    >
-                      {ERA_NAV_LABELS[era]}
-                    </button>
+                {[{ path: ALL_APPLIANCES_PATH, title: 'All Home Appliances' }, ...GROUP_COLLECTIONS].map((c) => (
+                  <li key={c.path}>
+                    <a href={c.path} onClick={(e) => handleLinkClick(e, c.path)} className={linkClass}>
+                      {c.title}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -200,8 +182,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectEra }) => {
             </button>
           </div>
           <p>
-            © {new Date().getFullYear()} {STORE_CONFIG.storeName}. Independent New Zealand retailer of heat pumps,
-            air conditioning, beauty tech &amp; home appliances.
+            © {new Date().getFullYear()} {STORE_CONFIG.storeName}. Independent New Zealand retailer of home
+            appliances &amp; smart home.
           </p>
         </div>
       </div>

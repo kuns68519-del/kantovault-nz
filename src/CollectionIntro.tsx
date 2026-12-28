@@ -9,7 +9,7 @@ interface CollectionIntroProps {
   onNavigate: (path: string) => void;
 }
 
-// Header band for category landing pages (/heat-pumps, /beauty-tech, /home-appliances).
+// Header band for category landing pages (/home-appliances and one page per category group, see collections.ts).
 export const CollectionIntro: React.FC<CollectionIntroProps> = ({ collection, productCount, onNavigate }) => {
   const link = (path: string) => (e: React.MouseEvent) => {
     if (!e.metaKey && !e.ctrlKey) {

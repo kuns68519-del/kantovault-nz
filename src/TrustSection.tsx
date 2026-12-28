@@ -6,12 +6,12 @@ const PILLARS = [
   {
     icon: Truck,
     title: 'Nationwide NZ Delivery',
-    body: 'Orders placed before 2:00 PM NZT are dispatched from Auckland by tracked courier (large heat pump units may travel by freight) — free on orders NZ$100+, which covers every product in our range.',
+    body: 'Orders placed before 2:00 PM NZT are dispatched from Auckland by tracked courier (large appliances such as fridges and freezers travel by freight) — free on orders NZ$100+.',
   },
   {
     icon: RefreshCw,
     title: '30-Day Returns',
-    body: 'Heat pumps & home appliances: unused, uninstalled and in original packaging. Beauty tech & skincare: unopened, unused and sealed (hygiene). NZ$0 restocking fee; faulty items handled under the Consumer Guarantees Act.',
+    body: 'Change-of-mind returns on items that are unused, uninstalled and in original packaging. NZ$0 restocking fee; faulty items handled under the Consumer Guarantees Act.',
   },
   {
     icon: Lock,
@@ -21,38 +21,26 @@ const PILLARS = [
   {
     icon: PackageCheck,
     title: 'Genuine, Brand-New Stock',
-    body: 'Brand-new Daikin heat pumps (supply only — installed separately by a licensed installer), genuine beauty tech from brands like NuFACE, FOREO, LYMA and Therabody, and home appliances from Bosch, Siemens, Samsung, Miele and more, in original packaging.',
+    body: 'Genuine, brand-new home appliances and smart home tech from Bosch, Siemens, Samsung, LG, Liebherr, Miele, Dyson, KitchenAid and more, in original manufacturer packaging.',
   },
 ];
 
 const FAQS = [
   {
-    q: 'What size heat pump do I need?',
-    a: 'As a rough starting guide only: around 2.0–2.5 kW suits a small bedroom or study, 3.5 kW a larger bedroom or small living area, 5.0–6.0 kW a medium living room, and 7.0 kW+ a large open-plan space. The right size depends on room volume, insulation, glazing, ceiling height, sun exposure and your local climate, so we strongly recommend a heat-load assessment by your installer before purchasing.',
+    q: 'Are your appliances genuine and brand new?',
+    a: 'Yes. Every appliance and smart home product we sell is genuine and brand new, checked before dispatch and shipped in its original manufacturer packaging. Please follow the manufacturer’s instructions supplied with each product.',
   },
   {
-    q: 'Is heat pump installation included?',
-    a: 'No. Heat pumps are sold supply only — installation is not included. They must be installed by a licensed refrigeration/air-conditioning technician and a registered electrician. Please arrange your installer before or at the time of ordering.',
+    q: 'Are any appliances European-specification models?',
+    a: 'Yes — some appliances are European-specification models. Plug type, voltage, energy labelling, app/region settings and included accessories can differ from New Zealand-market models, so please check the specifications on each listing (including dimensions for fridges, freezers and built-in appliances) before ordering. If you are unsure, email us before you buy.',
   },
   {
-    q: 'How are large heat pump units delivered?',
-    a: 'Indoor and outdoor units are dispatched from Auckland by tracked courier or freight, nationwide across the North and South Islands. Larger outdoor and VRV units may travel by freight and can take a little longer. Please inspect the packaging on delivery and note any visible damage with the driver.',
-  },
-  {
-    q: 'Which NuFACE attachments fit my device?',
-    a: 'Attachments are device-specific. Trinity Classic attachments (e.g. the Trinity Classic LED Wrinkle Reducer and Lip & Eye attachment) fit the original NuFACE Trinity only. TRINITY+ attachments fit the TRINITY+ device only. Neither fits the MINI+. Each attachment listing shows a compatibility notice — please check it before ordering.',
-  },
-  {
-    q: 'Are your beauty tech products genuine?',
-    a: 'Yes. All beauty devices, attachments and skincare we sell — from NuFACE, FOREO, LYMA, Therabody, Dr. Dennis Gross Skincare and the other brands in our range — are genuine, brand-new products in their original sealed packaging. Please follow the manufacturer’s instructions supplied with each product.',
-  },
-  {
-    q: 'How should I use an LED light therapy mask or device?',
-    a: 'Always read and follow the manufacturer’s instructions, including recommended session length, frequency and eye-safety guidance. LED devices are not suitable for everyone — do not use them if you are photosensitive or taking photosensitising medication, and check with your doctor first if you are pregnant, have a medical condition or are unsure whether a device is right for you.',
+    q: 'How are large appliances delivered?',
+    a: 'Smaller appliances and smart home products are dispatched from Auckland by tracked courier. Large appliances such as fridges and freezers are delivered by freight nationwide across the North and South Islands and can take a little longer to some rural addresses. Please inspect the packaging on delivery and note any visible damage with the driver.',
   },
   {
     q: 'Can I return a product?',
-    a: 'Change-of-mind returns are accepted within 30 days. Heat pumps must be unused, uninstalled and in their original manufacturer packaging. For hygiene reasons, beauty devices, attachments and skincare can only be returned unopened, unused and sealed. Faulty or damaged items are handled under the Consumer Guarantees Act; contact us and we will make it right.',
+    a: 'Change-of-mind returns are accepted within 30 days for items that are unused, uninstalled and in their original manufacturer packaging, with an NZ$0 restocking fee (change-of-mind return freight is the customer’s responsibility). Faulty or damaged items are handled under the Consumer Guarantees Act; contact us and we will make it right.',
   },
   {
     q: `How does the ${DISCOUNT_PERCENT}% off sale work?`,
@@ -86,13 +74,13 @@ export const TrustSection: React.FC = () => {
             The KantoVault Promise
           </p>
           <h2 className="mt-4 text-[28px] uppercase leading-tight tracking-[0.05em] text-[#0B0B0C] sm:text-[36px]">
-            Comfort at home,{' '}
-            <span className="font-serif normal-case italic tracking-normal text-[#9B6D16]">confidence in your skin.</span>
+            Better appliances,{' '}
+            <span className="font-serif normal-case italic tracking-normal text-[#9B6D16]">smarter home.</span>
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-[#4B4B4B]">
-            Whether you&apos;re heating a bedroom with a compact Daikin split system or adding an LED
-            mask or microcurrent device to your routine, every product is brand new with transparent
-            NZD pricing — now {DISCOUNT_PERCENT}% off across both ranges.
+            Whether you&apos;re replacing a fridge, upgrading your kitchen or adding a video doorbell,
+            every product is brand new with transparent NZD pricing — now {DISCOUNT_PERCENT}% off
+            across the range.
           </p>
         </div>
 
@@ -151,8 +139,8 @@ export const TrustSection: React.FC = () => {
                   Be first to hear about new models and restocks.
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#4B4B4B]">
-                  Get updates when popular Daikin heat pumps, beauty tech from NuFACE, FOREO and LYMA,
-                  and home appliances are back in stock.
+                  Get updates when popular fridges, kitchen machines, vacuums and smart home products
+                  are back in stock.
                 </p>
               </div>
 

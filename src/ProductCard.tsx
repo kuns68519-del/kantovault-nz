@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import { Check, Eye, Heart, ShieldCheck } from 'lucide-react';
 import { Product, ProductVariant } from './types';
 import { DISCOUNT_PERCENT, formatNzd } from './products';
-import { isHeatPump } from './productUtils';
 
 interface ProductCardProps {
   product: Product;
@@ -126,7 +125,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Details */}
       <div className="flex flex-1 flex-col px-4 pb-4 pt-1 text-center sm:px-5 sm:pb-5">
         <p className="kv-label truncate text-[11px] text-[#6B6B6B]">
-          {product.brand} · {isHeatPump(product) ? 'Supply Only' : product.category}
+          {product.brand} · {product.category}
         </p>
 
         <h3 className="mt-2 line-clamp-3 min-h-[3.75rem] text-[14px] uppercase leading-5 tracking-[0.04em] text-[#0B0B0C] sm:text-[15px]">
